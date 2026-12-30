@@ -1,5 +1,26 @@
 [
   {
+    "day": "2026-12-23",
+    "tags": [
+      "glm-54",
+      "glm",
+      "zhipu"
+    ],
+    "title": "智谱在 Hugging Face 公开 GLM-5.4 模型文件",
+    "publisher": "Z.ai",
+    "url": "https://huggingface.co/zai-org/GLM-5.4/commits/main"
+  },
+  {
+    "day": "2026-12-15",
+    "tags": [
+      "pixverse",
+      "video"
+    ],
+    "title": "PixVerse 发布视频生成模型 V7",
+    "publisher": "PixVerse",
+    "url": "https://pixverse.ai/en/blog/pixverse-unveils-v7"
+  },
+  {
     "day": "2026-06-11",
     "tags": [
       "midjourney",
@@ -30,6 +51,16 @@
     "title": "Cursor 3 引入集中管理智能体的工作区",
     "publisher": "Cursor",
     "url": "https://cursor.com/blog/cursor-3"
+  },
+  {
+    "day": "2026-03-30",
+    "tags": [
+      "pixverse",
+      "video"
+    ],
+    "title": "PixVerse 推出第六代视频生成模型",
+    "publisher": "PixVerse",
+    "url": "https://pixverse.ai/en/blog/pixverse-launches-v6-advancing-ai-video-generation"
   },
   {
     "day": "2025-12-15",
@@ -65,6 +96,16 @@
     "url": "https://cursor.com/blog/plan-mode"
   },
   {
+    "day": "2025-10-01",
+    "tags": [
+      "thinking-machines",
+      "training"
+    ],
+    "title": "Thinking Machines Lab 发布模型微调服务 Tinker",
+    "publisher": "Thinking Machines Lab",
+    "url": "https://thinkingmachines.ai/news/announcing-tinker/"
+  },
+  {
     "day": "2025-09-30",
     "tags": [
       "openai",
@@ -75,6 +116,25 @@
     "title": "Sora 2 发布，视频生成加入同步音频",
     "publisher": "OpenAI",
     "url": "https://openai.com/index/sora-2/"
+  },
+  {
+    "day": "2025-09-01",
+    "tags": [
+      "meituan"
+    ],
+    "title": "美团 LongCat 团队公开 LongCat-Flash 技术报告",
+    "publisher": "Meituan LongCat Team",
+    "url": "https://arxiv.org/abs/2509.01322"
+  },
+  {
+    "day": "2025-08-26",
+    "tags": [
+      "shengshu",
+      "video"
+    ],
+    "title": "生数科技介绍用 Vidu Q1 生成二维动画的方法",
+    "publisher": "Vidu",
+    "url": "https://www.vidu.com/blog/vidu-q1-ai-2d-anime-guide"
   },
   {
     "day": "2025-07-17",
@@ -117,6 +177,16 @@
     "title": "ElevenLabs 发布开发者平台更新记录",
     "publisher": "ElevenLabs",
     "url": "https://elevenlabs.io/docs/changelog/2025/6/8"
+  },
+  {
+    "day": "2025-06-06",
+    "tags": [
+      "rednote",
+      "open"
+    ],
+    "title": "小红书团队公开 dots.llm1 模型及使用方法",
+    "publisher": "dots.llm1",
+    "url": "https://github.com/studio-dots-ai/dots.llm1"
   },
   {
     "day": "2025-06-03",
@@ -162,6 +232,16 @@
     "title": "OpenAI 发布云端软件工程智能体 Codex",
     "publisher": "OpenAI",
     "url": "https://openai.com/index/introducing-codex/"
+  },
+  {
+    "day": "2025-05-10",
+    "tags": [
+      "ant",
+      "open"
+    ],
+    "title": "蚂蚁集团百灵团队开源 Ling-lite-1.5",
+    "publisher": "InclusionAI",
+    "url": "https://github.com/inclusionAI/Ling"
   },
   {
     "day": "2025-05-02",
@@ -216,6 +296,17 @@
     "url": "https://home.baidu.com/home/index/news_detail/id/18020"
   },
   {
+    "day": "2025-02-20",
+    "tags": [
+      "figure",
+      "robot",
+      "multimodal"
+    ],
+    "title": "Figure 发布控制人形机器人的视觉语言动作模型 Helix",
+    "publisher": "Figure AI",
+    "url": "https://www.figure.ai/news/helix"
+  },
+  {
     "day": "2025-02-19",
     "tags": [
       "xai",
@@ -246,6 +337,16 @@
     "title": "ChatGPT 加入深度研究功能",
     "publisher": "OpenAI",
     "url": "https://openai.com/index/introducing-deep-research/"
+  },
+  {
+    "day": "2025-01-15",
+    "tags": [
+      "luma",
+      "video"
+    ],
+    "title": "Luma 推出视频生成模型 Ray2",
+    "publisher": "Luma AI",
+    "url": "https://lumalabs.ai/changelog/introducing-ray2"
   },
   {
     "day": "2024-12-13",
@@ -279,6 +380,26 @@
     "url": "https://openai.com/index/introducing-chatgpt-pro/"
   },
   {
+    "day": "2024-12-02",
+    "tags": [
+      "world-labs",
+      "image"
+    ],
+    "title": "World Labs 展示从单幅图片生成可探索场景的研究",
+    "publisher": "World Labs",
+    "url": "https://worldlabs.ai/blog/generating-worlds"
+  },
+  {
+    "day": "2024-11-19",
+    "tags": [
+      "suno",
+      "audio"
+    ],
+    "title": "Suno 推出第四版音乐生成模型",
+    "publisher": "Suno",
+    "url": "https://suno.com/blog/v4"
+  },
+  {
     "day": "2024-10-31",
     "tags": [
       "openai",
@@ -287,6 +408,16 @@
     "title": "ChatGPT 加入联网搜索",
     "publisher": "OpenAI",
     "url": "https://openai.com/index/introducing-chatgpt-search/"
+  },
+  {
+    "day": "2024-10-31",
+    "tags": [
+      "physical-intelligence",
+      "robot"
+    ],
+    "title": "Physical Intelligence 公布通用机器人策略模型 π₀ 的论文",
+    "publisher": "Physical Intelligence",
+    "url": "https://arxiv.org/abs/2410.24164"
   },
   {
     "day": "2024-10-22",
@@ -320,6 +451,66 @@
     "title": "NotebookLM 增加根据来源生成音频概览的功能",
     "publisher": "Google",
     "url": "https://blog.google/innovation-and-ai/products/notebooklm-audio-overviews/"
+  },
+  {
+    "day": "2024-06-25",
+    "tags": [
+      "waymo",
+      "robot"
+    ],
+    "title": "旧金山的 Waymo One 服务全面开放预约",
+    "publisher": "Waymo",
+    "url": "https://waymo.com/blog/2024/06/waymo-one-is-now-open-to-everyone-in-san-francisco/"
+  },
+  {
+    "day": "2024-06-19",
+    "tags": [
+      "ssi",
+      "policy"
+    ],
+    "title": "Ilya Sutskever 等三人宣布成立 Safe Superintelligence",
+    "publisher": "SSI",
+    "url": "https://ssi.inc/"
+  },
+  {
+    "day": "2024-04-23",
+    "tags": [
+      "sensetime"
+    ],
+    "title": "商汤发布升级后的日日新 5.0 大模型",
+    "publisher": "商汤科技",
+    "url": "https://www.sensetime.com/cn/news/51168386"
+  },
+  {
+    "day": "2024-04-04",
+    "tags": [
+      "cohere",
+      "rag"
+    ],
+    "title": "Cohere 推出支持检索增强的 Command R+ 模型",
+    "publisher": "Cohere",
+    "url": "https://cohere.com/blog/command-r-plus-microsoft-azure"
+  },
+  {
+    "day": "2024-03-12",
+    "tags": [
+      "cognition",
+      "agent",
+      "coding"
+    ],
+    "title": "Cognition 介绍可独立运行开发工具的编程助手 Devin",
+    "publisher": "Cognition",
+    "url": "https://cognition.ai/blog/introducing-devin"
+  },
+  {
+    "day": "2023-10-30",
+    "tags": [
+      "kunlun",
+      "open"
+    ],
+    "title": "昆仑万维团队发表 Skywork 双语基础模型技术报告",
+    "publisher": "Skywork",
+    "url": "https://arxiv.org/abs/2310.19341"
   },
   {
     "day": "2023-08-28",
@@ -405,6 +596,15 @@
     "title": "OpenAI 介绍能将自然语言转换为代码的 Codex 模型",
     "publisher": "OpenAI",
     "url": "https://openai.com/index/openai-codex/"
+  },
+  {
+    "day": "2017-04-17",
+    "tags": [
+      "on-device"
+    ],
+    "title": "MobileNets 论文提出面向移动设备的轻量视觉网络",
+    "publisher": "Google",
+    "url": "https://arxiv.org/abs/1704.04861"
   },
   {
     "day": "2015-12-11",

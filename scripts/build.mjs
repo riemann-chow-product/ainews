@@ -1,6 +1,7 @@
 import { build } from 'esbuild';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
+import { agentGuide, openAPI } from '../service/discovery.js';
 import { routes, serviceURL, projectURL } from '../lib/routes.js';
 const result=await build({entryPoints:['app.js'],bundle:true,minify:true,legalComments:'inline',write:false,platform:'browser',format:'esm',target:'es2022'});
 const js=result.outputFiles[0].contents;
@@ -10,6 +11,8 @@ const hash=blob=>createHash('sha256').update(blob).digest('hex').slice(0,10);
 const main=hash(js);
 const base=hash(await readFile('styles.css')), portal=hash(await readFile('portal.css'));
 const desc='AI 动态、热点、日报与模型榜，跟踪 Codex、Antigravity、Claude、Grok Bot 和 MiniMax 额度重置及免费额度。';
+await writeFile('llms.txt',agentGuide);
+await writeFile('openapi-v1.json',JSON.stringify(openAPI,null,2)+'\n');
 const emitted=[];
 for(const path of ['',...Object.keys(routes)]) {
   const route=path||'codex-reset', title=routes[route][0];
@@ -17,7 +20,7 @@ for(const path of ['',...Object.keys(routes)]) {
   const file=path?path+'/index.html':'index.html';
   const canonical=projectURL+route+'/';
   const data=route.endsWith('-reset')?'resets':route==='leaderboard'?'leaderboard':route==='free-tokens'?'offers':
-    ['featured','all','hot','topics','starred','items','story','search','topic','daily','weekly','monthly','sources'].includes(route)?'news':null;
+    ['featured','all','hot','topics','starred','items','stories','story','search','topic','daily','weekly','monthly','sources'].includes(route)?'news':null;
   if(path)await mkdir(path,{recursive:true});
   await writeFile(file,`<!doctype html>
 <html lang="zh-CN">
@@ -33,6 +36,7 @@ for(const path of ['',...Object.keys(routes)]) {
   <link rel="canonical" href="${canonical}">
   <link rel="icon" href="${prefix}mark.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="AINEWS" href="${serviceURL}/feed.xml">
+  <link rel="alternate" type="text/markdown" href="${serviceURL}/api/v1/agent/${route.endsWith('-reset')?route+'s':['daily','weekly','monthly','leaderboard','free-tokens','hot','search'].includes(route)?route:'latest'}">
   <link rel="preconnect" href="${serviceURL}" crossorigin>
 ${data?`  <link rel="preload" as="fetch" href="${prefix}data/${data}.json" crossorigin>`:''}
   <link rel="stylesheet" href="${prefix}styles.css?v=${base}">

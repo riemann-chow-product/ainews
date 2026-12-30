@@ -3,6 +3,7 @@ import {readFile,readdir} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {routes,nav,serviceURL,projectURL} from '../lib/routes.js';
 import {products} from '../lib/resets.js';
+import {openAPI,agentGuide} from '../service/discovery.js';
 import {pagesURL} from '../service/reader.js';
 import {topics,sources,topicsById,sourcesById} from '../lib/catalog.js';
 import {timeline,historicalNotes} from '../lib/milestones.js';
@@ -22,7 +23,9 @@ const checksums=new Map();
 for(const asset of required)checksums.set(asset,hash(await readFile(asset)));
 const expected=await build({entryPoints:['app.js'],bundle:true,minify:true,legalComments:'inline',write:false,platform:'browser',format:'esm',target:'es2022'});
 assert.equal(hash(expected.outputFiles[0].contents),checksums.get('assets/app.js'),'Run npm run build to refresh the Pages artifact');
-const runtime=[...required,'mark.svg','agent/SKILL.md',...(await readdir('data')).filter(name=>name.endsWith('.json')).map(name=>'data/'+name)];
+assert.deepEqual(JSON.parse(await file('openapi-v1.json')),openAPI);
+assert.equal(await file('llms.txt'),agentGuide);
+const runtime=[...required,'llms.txt','openapi-v1.json','mark.svg','agent/SKILL.md',...(await readdir('data')).filter(name=>name.endsWith('.json')).map(name=>'data/'+name)];
 for(const asset of runtime){
   const text=await file(asset);
   assert.doesNotMatch(text,/aihot\.news/i,asset+' must not depend on the reference host');

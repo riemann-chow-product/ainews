@@ -1,0 +1,2169 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "AINEWS public API",
+    "version": "2.1.0",
+    "description": "Read-only news and quota records. Dates use Asia/Shanghai. No API key required."
+  },
+  "servers": [
+    {
+      "url": "https://ainews-riemann-service.coros-4365.chatgpt.site/api/v1"
+    }
+  ],
+  "paths": {
+    "/items": {
+      "get": {
+        "summary": "Browse or search AI news",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "mode",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "selected",
+                "all"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "window",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "24h",
+                "48h",
+                "7d"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "by",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "published",
+                "timeline"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "q",
+            "description": "Words in the title, excerpt, source, topic or category",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "source",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "tag",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "category",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ai-models",
+                "ai-products",
+                "industry",
+                "paper",
+                "tip",
+                "opinion"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 30
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "description": "Opaque token returned by the previous request",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Public AINEWS data",
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Content unchanged"
+          },
+          "400": {
+            "description": "Invalid parameter or cursor"
+          },
+          "404": {
+            "description": "No matching entry"
+          },
+          "410": {
+            "description": "Expired edition, restart from the snapshot"
+          }
+        }
+      }
+    },
+    "/items/{id}": {
+      "get": {
+        "summary": "Read one article and its original source",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Public AINEWS data",
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Content unchanged"
+          },
+          "400": {
+            "description": "Invalid parameter or cursor"
+          },
+          "404": {
+            "description": "No matching entry"
+          },
+          "410": {
+            "description": "Expired edition, restart from the snapshot"
+          }
+        }
+      }
+    },
+    "/featured": {
+      "get": {
+        "summary": "Browse featured retained articles",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "q",
+            "description": "Words in the title, excerpt, source, topic or category",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "source",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "tag",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "category",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 30
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          {
+            "in": "query",
+            "name": "date",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "since",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "until",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "min",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Public AINEWS data",
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Content unchanged"
+          },
+          "400": {
+            "description": "Invalid parameter or cursor"
+          },
+          "404": {
+            "description": "No matching entry"
+          },
+          "410": {
+            "description": "Expired edition, restart from the snapshot"
+          }
+        }
+      }
+    },
+    "/all": {
+      "get": {
+        "summary": "Browse all retained articles",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "q",
+            "description": "Words in the title, excerpt, source, topic or category",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "source",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "tag",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "category",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 30
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          {
+            "in": "query",
+            "name": "date",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "since",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "until",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "min",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Public AINEWS data",
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Content unchanged"
+          },
+          "400": {
+            "description": "Invalid parameter or cursor"
+          },
+          "404": {
+            "description": "No matching entry"
+          },
+          "410": {
+            "description": "Expired edition, restart from the snapshot"
+          }
+        }
+      }
+    },
+    "/hot-topics": {
+      "get": {
+        "summary": "Top ten stories over 48 hours",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Public AINEWS data",
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Content unchanged"
+          },
+          "400": {
+            "description": "Invalid parameter or cursor"
+          },
+          "404": {
+            "description": "No matching entry"
+          },
+          "410": {
+            "description": "Expired edition, restart from the snapshot"
+          }
+        }
+      }
+    },
+    "/hot": {
+      "get": {
+        "summary": "Ranked story clusters with scores",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 30
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Public AINEWS data",
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Content unchanged"
+          },
+          "400": {
+            "description": "Invalid parameter or cursor"
+          },
+          "404": {
+            "description": "No matching entry"
+          },
+          "410": {
+            "description": "Expired edition, restart from the snapshot"
+          }
+        }
+      }
+    },
+    "/stories": {
+      "get": {
+        "summary": "Archive of stories with multiple independent sources",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 30
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Public AINEWS data",
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Content unchanged"
+          },
+          "400": {
+            "description": "Invalid parameter or cursor"
+          },
+          "404": {
+            "description": "No matching entry"
+          },
+          "410": {
+            "description": "Expired edition, restart from the snapshot"
+          }
+        }
+      }
+    },
+    "/stories/{id}": {
+      "get": {
+        "summary": "Coverage, summary and related stories",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Public AINEWS data",
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Content unchanged"
+          },
+          "400": {
+            "description": "Invalid parameter or cursor"
+          },
+          "404": {
+            "description": "No matching entry"
+          },
+          "410": {
+            "description": "Expired edition, restart from the snapshot"
+          }
+        }
+      }
+    },
+    "/topics": {
+      "get": {
+        "summary": "All supported topics",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Public AINEWS data",
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Content unchanged"
+          },
+          "400": {
+            "description": "Invalid parameter or cursor"
+          },
+          "404": {
+            "description": "No matching entry"
+          },
+          "410": {
+            "description": "Expired edition, restart from the snapshot"
+          }
+        }
+      }
+    },
+    "/topics/{id}": {
+      "get": {
+        "summary": "Topic timeline with dated milestones",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 30
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Public AINEWS data",
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Content unchanged"
+          },
+          "400": {
+            "description": "Invalid parameter or cursor"
+          },
+          "404": {
+            "description": "No matching entry"
+          },
+          "410": {
+            "description": "Expired edition, restart from the snapshot"
+          }
+        }
+      }
+    },
+    "/sources": {
+      "get": {
+        "summary": "Source health and most recent checks",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Public AINEWS data",
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Content unchanged"
+          },
+          "400": {
+            "description": "Invalid parameter or cursor"
+          },
+          "404": {
+            "description": "No matching entry"
+          },
+          "410": {
+            "description": "Expired edition, restart from the snapshot"
+          }
+        }
+      }
+    },
+    "/leaderboard": {
+      "get": {
+        "summary": "Arena scores with provider pricing and source attribution",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Public AINEWS data",
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Content unchanged"
+          },
+          "400": {
+            "description": "Invalid parameter or cursor"
+          },
+          "404": {
+            "description": "No matching entry"
+          },
+          "410": {
+            "description": "Expired edition, restart from the snapshot"
+          }
+        }
+      }
+    },
+    "/free-tokens": {
+      "get": {
+        "summary": "Free AI credits, provider terms and ECB exchange rates",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Public AINEWS data",
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Content unchanged"
+          },
+          "400": {
+            "description": "Invalid parameter or cursor"
+          },
+          "404": {
+            "description": "No matching entry"
+          },
+          "410": {
+            "description": "Expired edition, restart from the snapshot"
+          }
+        }
+      }
+    },
+    "/selected/snapshot": {
+      "get": {
+        "summary": "Page through a snapshot of selected articles",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "cursor",
+            "description": "Opaque token returned by the previous request",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 30
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Public AINEWS data",
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Content unchanged"
+          },
+          "400": {
+            "description": "Invalid parameter or cursor"
+          },
+          "404": {
+            "description": "No matching entry"
+          },
+          "410": {
+            "description": "Expired edition, restart from the snapshot"
+          }
+        }
+      }
+    },
+    "/selected/changes": {
+      "get": {
+        "summary": "Read subsequent upserts and removals",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "cursor",
+            "description": "Opaque token returned by the previous request",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 30
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Public AINEWS data",
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Content unchanged"
+          },
+          "400": {
+            "description": "Invalid parameter or cursor"
+          },
+          "404": {
+            "description": "No matching entry"
+          },
+          "410": {
+            "description": "Expired edition, restart from the snapshot"
+          }
+        }
+      }
+    },
+    "/dailies": {
+      "get": {
+        "summary": "Index of daily digests",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 30
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Public AINEWS data",
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Content unchanged"
+          },
+          "400": {
+            "description": "Invalid parameter or cursor"
+          },
+          "404": {
+            "description": "No matching entry"
+          },
+          "410": {
+            "description": "Expired edition, restart from the snapshot"
+          }
+        }
+      }
+    },
+    "/dailies/{date}": {
+      "get": {
+        "summary": "Read a daily digest by date or latest",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "date",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Public AINEWS data",
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Content unchanged"
+          },
+          "400": {
+            "description": "Invalid parameter or cursor"
+          },
+          "404": {
+            "description": "No matching entry"
+          },
+          "410": {
+            "description": "Expired edition, restart from the snapshot"
+          }
+        }
+      }
+    },
+    "/daily/latest": {
+      "get": {
+        "summary": "Most recent daily digest",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Public AINEWS data",
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Content unchanged"
+          },
+          "400": {
+            "description": "Invalid parameter or cursor"
+          },
+          "404": {
+            "description": "No matching entry"
+          },
+          "410": {
+            "description": "Expired edition, restart from the snapshot"
+          }
+        }
+      }
+    },
+    "/weeklies": {
+      "get": {
+        "summary": "Index of weekly digests",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 30
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Public AINEWS data",
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Content unchanged"
+          },
+          "400": {
+            "description": "Invalid parameter or cursor"
+          },
+          "404": {
+            "description": "No matching entry"
+          },
+          "410": {
+            "description": "Expired edition, restart from the snapshot"
+          }
+        }
+      }
+    },
+    "/weeklies/{date}": {
+      "get": {
+        "summary": "Read a weekly digest by date or latest",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "date",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Public AINEWS data",
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Content unchanged"
+          },
+          "400": {
+            "description": "Invalid parameter or cursor"
+          },
+          "404": {
+            "description": "No matching entry"
+          },
+          "410": {
+            "description": "Expired edition, restart from the snapshot"
+          }
+        }
+      }
+    },
+    "/weekly/latest": {
+      "get": {
+        "summary": "Most recent weekly digest",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Public AINEWS data",
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Content unchanged"
+          },
+          "400": {
+            "description": "Invalid parameter or cursor"
+          },
+          "404": {
+            "description": "No matching entry"
+          },
+          "410": {
+            "description": "Expired edition, restart from the snapshot"
+          }
+        }
+      }
+    },
+    "/monthlies": {
+      "get": {
+        "summary": "Index of monthly digests",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 30
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Public AINEWS data",
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Content unchanged"
+          },
+          "400": {
+            "description": "Invalid parameter or cursor"
+          },
+          "404": {
+            "description": "No matching entry"
+          },
+          "410": {
+            "description": "Expired edition, restart from the snapshot"
+          }
+        }
+      }
+    },
+    "/monthlies/{date}": {
+      "get": {
+        "summary": "Read a monthly digest by date or latest",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "date",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Public AINEWS data",
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Content unchanged"
+          },
+          "400": {
+            "description": "Invalid parameter or cursor"
+          },
+          "404": {
+            "description": "No matching entry"
+          },
+          "410": {
+            "description": "Expired edition, restart from the snapshot"
+          }
+        }
+      }
+    },
+    "/monthly/latest": {
+      "get": {
+        "summary": "Most recent monthly digest",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Public AINEWS data",
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Content unchanged"
+          },
+          "400": {
+            "description": "Invalid parameter or cursor"
+          },
+          "404": {
+            "description": "No matching entry"
+          },
+          "410": {
+            "description": "Expired edition, restart from the snapshot"
+          }
+        }
+      }
+    },
+    "/codex-resets": {
+      "get": {
+        "summary": "Codex calendar",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "date",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Public AINEWS data",
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Content unchanged"
+          },
+          "400": {
+            "description": "Invalid parameter or cursor"
+          },
+          "404": {
+            "description": "No matching entry"
+          },
+          "410": {
+            "description": "Expired edition, restart from the snapshot"
+          }
+        }
+      }
+    },
+    "/codex-resets/status": {
+      "get": {
+        "summary": "Codex latest grant, forecast and 90-day statistics",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Public AINEWS data",
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Content unchanged"
+          },
+          "400": {
+            "description": "Invalid parameter or cursor"
+          },
+          "404": {
+            "description": "No matching entry"
+          },
+          "410": {
+            "description": "Expired edition, restart from the snapshot"
+          }
+        }
+      }
+    },
+    "/codex-resets/recent": {
+      "get": {
+        "summary": "Codex recent events and announcements",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Public AINEWS data",
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Content unchanged"
+          },
+          "400": {
+            "description": "Invalid parameter or cursor"
+          },
+          "404": {
+            "description": "No matching entry"
+          },
+          "410": {
+            "description": "Expired edition, restart from the snapshot"
+          }
+        }
+      }
+    },
+    "/antigravity-resets": {
+      "get": {
+        "summary": "Antigravity calendar",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "date",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Public AINEWS data",
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Content unchanged"
+          },
+          "400": {
+            "description": "Invalid parameter or cursor"
+          },
+          "404": {
+            "description": "No matching entry"
+          },
+          "410": {
+            "description": "Expired edition, restart from the snapshot"
+          }
+        }
+      }
+    },
+    "/antigravity-resets/status": {
+      "get": {
+        "summary": "Antigravity latest grant, forecast and 90-day statistics",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Public AINEWS data",
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Content unchanged"
+          },
+          "400": {
+            "description": "Invalid parameter or cursor"
+          },
+          "404": {
+            "description": "No matching entry"
+          },
+          "410": {
+            "description": "Expired edition, restart from the snapshot"
+          }
+        }
+      }
+    },
+    "/antigravity-resets/recent": {
+      "get": {
+        "summary": "Antigravity recent events and announcements",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Public AINEWS data",
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Content unchanged"
+          },
+          "400": {
+            "description": "Invalid parameter or cursor"
+          },
+          "404": {
+            "description": "No matching entry"
+          },
+          "410": {
+            "description": "Expired edition, restart from the snapshot"
+          }
+        }
+      }
+    },
+    "/claude-resets": {
+      "get": {
+        "summary": "Claude calendar",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "date",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Public AINEWS data",
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Content unchanged"
+          },
+          "400": {
+            "description": "Invalid parameter or cursor"
+          },
+          "404": {
+            "description": "No matching entry"
+          },
+          "410": {
+            "description": "Expired edition, restart from the snapshot"
+          }
+        }
+      }
+    },
+    "/claude-resets/status": {
+      "get": {
+        "summary": "Claude latest grant, forecast and 90-day statistics",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Public AINEWS data",
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Content unchanged"
+          },
+          "400": {
+            "description": "Invalid parameter or cursor"
+          },
+          "404": {
+            "description": "No matching entry"
+          },
+          "410": {
+            "description": "Expired edition, restart from the snapshot"
+          }
+        }
+      }
+    },
+    "/claude-resets/recent": {
+      "get": {
+        "summary": "Claude recent events and announcements",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Public AINEWS data",
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Content unchanged"
+          },
+          "400": {
+            "description": "Invalid parameter or cursor"
+          },
+          "404": {
+            "description": "No matching entry"
+          },
+          "410": {
+            "description": "Expired edition, restart from the snapshot"
+          }
+        }
+      }
+    },
+    "/grok-bot-resets": {
+      "get": {
+        "summary": "Grok Bot calendar",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "date",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Public AINEWS data",
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Content unchanged"
+          },
+          "400": {
+            "description": "Invalid parameter or cursor"
+          },
+          "404": {
+            "description": "No matching entry"
+          },
+          "410": {
+            "description": "Expired edition, restart from the snapshot"
+          }
+        }
+      }
+    },
+    "/grok-bot-resets/status": {
+      "get": {
+        "summary": "Grok Bot latest grant, forecast and 90-day statistics",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Public AINEWS data",
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Content unchanged"
+          },
+          "400": {
+            "description": "Invalid parameter or cursor"
+          },
+          "404": {
+            "description": "No matching entry"
+          },
+          "410": {
+            "description": "Expired edition, restart from the snapshot"
+          }
+        }
+      }
+    },
+    "/grok-bot-resets/recent": {
+      "get": {
+        "summary": "Grok Bot recent events and announcements",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Public AINEWS data",
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Content unchanged"
+          },
+          "400": {
+            "description": "Invalid parameter or cursor"
+          },
+          "404": {
+            "description": "No matching entry"
+          },
+          "410": {
+            "description": "Expired edition, restart from the snapshot"
+          }
+        }
+      }
+    },
+    "/minimax-resets": {
+      "get": {
+        "summary": "MiniMax calendar",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "date",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Public AINEWS data",
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Content unchanged"
+          },
+          "400": {
+            "description": "Invalid parameter or cursor"
+          },
+          "404": {
+            "description": "No matching entry"
+          },
+          "410": {
+            "description": "Expired edition, restart from the snapshot"
+          }
+        }
+      }
+    },
+    "/minimax-resets/status": {
+      "get": {
+        "summary": "MiniMax latest grant, forecast and 90-day statistics",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Public AINEWS data",
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Content unchanged"
+          },
+          "400": {
+            "description": "Invalid parameter or cursor"
+          },
+          "404": {
+            "description": "No matching entry"
+          },
+          "410": {
+            "description": "Expired edition, restart from the snapshot"
+          }
+        }
+      }
+    },
+    "/minimax-resets/recent": {
+      "get": {
+        "summary": "MiniMax recent events and announcements",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Public AINEWS data",
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Content unchanged"
+          },
+          "400": {
+            "description": "Invalid parameter or cursor"
+          },
+          "404": {
+            "description": "No matching entry"
+          },
+          "410": {
+            "description": "Expired edition, restart from the snapshot"
+          }
+        }
+      }
+    },
+    "/agent": {
+      "get": {
+        "summary": "Instructions for agents",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Public AINEWS data",
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "text/markdown": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Content unchanged"
+          },
+          "400": {
+            "description": "Invalid parameter or cursor"
+          },
+          "404": {
+            "description": "No matching entry"
+          },
+          "410": {
+            "description": "Expired edition, restart from the snapshot"
+          }
+        }
+      }
+    },
+    "/agent/{resource}": {
+      "get": {
+        "summary": "Markdown for news, search, issues, topics, pricing and grant calendars",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "resource",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "q",
+            "description": "Words in the title, excerpt, source, topic or category",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "source",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "tag",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "category",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "id",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "date",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 30
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Public AINEWS data",
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "text/markdown": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Content unchanged"
+          },
+          "400": {
+            "description": "Invalid parameter or cursor"
+          },
+          "404": {
+            "description": "No matching entry"
+          },
+          "410": {
+            "description": "Expired edition, restart from the snapshot"
+          }
+        }
+      }
+    }
+  }
+}

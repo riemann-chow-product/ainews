@@ -52,6 +52,12 @@ async function exercise(browser,phone){
     if(/(^|\.)aihot\.news$/i.test(new URL(r.url()).hostname))failures.push(r.url());
     if(!mock&&r.url().includes('/api/feedback')&&r.method()==='POST')failures.push('unexpected feedback');
   });
+  if(mock)await context.addInitScript(()=>{
+    Object.defineProperty(window,'Translator',{configurable:true,value:{
+      availability:async()=>'downloadable',
+      create:async()=>({translate:async text=>'模拟翻译 '+text,destroy(){}})
+    }});
+  });
   const p=await context.newPage();
   p.on('pageerror',err=>failures.push(err.message));
   p.setDefaultTimeout(12000);
@@ -136,10 +142,27 @@ async function exercise(browser,phone){
     const saved=await download('[data-export]');assert(saved.toString().includes('http'));
     await click('[data-bookmark]');await q('.nothing').waitFor();
     pass('filter, search, article details, reading state, bookmark, Markdown export');
+    if(mock){
+      const source=require('../data/news.json').items.find(row=>/^[a-zA-Z]+ [A-Za-z]/.test(row.title)&&!/[\u4e00-\u9fff]/.test(row.title));
+      await goto('items/?id='+source.id);await click('[data-translate]');
+      await p.waitForFunction(()=>document.querySelector('h1').textContent.startsWith('模拟翻译 '));
+      await click('[data-translate]');assert.equal(await text('h1'),source.title);
+      pass('local browser translator adapter and restore original');
+    }
     await goto('hot/');assert((await p.locator('.hot-card').count())>0);
     await follow('.hot-content h2 a','story/');await click('[data-order]');
     assert.match(await text('[data-order]'),/最早/);
     await click('[data-share]');await click('#poster');assert(await q('#posterview canvas').isVisible());await close();
+    await goto('hot/');
+    await follow('a[href*="/stories/"]','stories/');
+    const archived=await p.locator('.archive-story').count();
+    if(archived){
+      await q('#query').fill('no-such-publisher-123456');assert.equal(await p.locator('.archive-story').count(),0);
+      await q('#query').fill('');await follow('.archive-story h3 a','story/');
+      assert((await p.locator('.timeline-list [data-row]').count())>=2);
+      assert.match(await attr('.return-row a','href'),/stories/);
+      pass('multi-publisher story archive, search and original timeline');
+    }
     await goto('topics/');await q('#query').fill('OpenAI');
     await click('[data-follow="openai"]');await follow('a[href*="id=openai"]','topic/');
     assert.equal(await attr('[data-follow]','aria-pressed'),'true');
@@ -194,6 +217,9 @@ async function exercise(browser,phone){
     pass('prompt search, favorites, placeholders and local input isolation');
     await goto('agent/');const file=await download('[download="SKILL.md"]');assert.match(file.toString(),/ainews-riemann-service/);
     await click('[data-section=rss]');assert.equal(await p.locator('.feed-urls li').count(),6);
+    assert.equal(await p.locator('a[href*="/feed/category/"]').count(),6);
+    await click('[data-section=markdown]');assert.equal(await p.locator('.feed-urls li').count(),14);
+    assert((await attr('a[href*="/llms.txt"]','href')).startsWith(serviceURL));
     if(online&&!mock){
       for(const tab of ['api','mcp']){
         await click('[data-section="'+tab+'"]');await click('#run');await q('#api-result [data-save-json]').waitFor({timeout:23000});

@@ -1,17 +1,19 @@
 import { sources, sourcesById, topics } from '../lib/catalog.js';
-import { filterNews, digest, stories } from '../lib/news.js';
+import { filterNews, digest, stories, storyArchive } from '../lib/news.js';
 import { dayOf, periodOf, DAY } from '../lib/time.js';
 import { productById } from '../lib/resets.js';
 import { timeline } from '../lib/milestones.js';
 import { summarize } from '../calendar.js';
 import { articleId, lookupArchive, readIssue } from './archive.js';
 import { news, monitor, leaderboard, exchange } from './data.js';
+import { selectionPage } from './selection.js';
+import { categories, isoWeek, mondayFromWeek, periods, listItems } from './compat.js';
 import { pagesURL } from './reader.js';
 import offers from '../data/offers.json' with {type:'json'};
 
 const description={featured:'精选',all:'全部 AI 动态',hot:'热点榜',daily:'日报',weekly:'周报',monthly:'月报'};
 const safe = s=>String(s).replace(/[<>&"']/g, c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&apos;'}[c]));
-const apiList=['featured','all','hot','items','stories','daily','weekly','monthly','topics','leaderboard','free-tokens','sources','codex-resets','claude-resets','antigravity-resets','grok-bot-resets','minimax-resets'];
+const apiList=['featured','all','hot','items','stories','daily','weekly','monthly','topics','leaderboard','free-tokens','sources','codex-resets','claude-resets','antigravity-resets','grok-bot-resets','minimax-resets','hot-topics','selected',...Object.keys(periods)];
 const named = row=>({...row,publisher:sourcesById[row.source]?.name,page:pagesURL+'items/?id='+row.id});
 export function feedXML(channel,rows) {
   const title='AINEWS · '+description[channel];
@@ -20,7 +22,8 @@ export function feedXML(channel,rows) {
 }
 
 export async function api(path,params,env,ctx) {
-  const [kind,sub] = path.split('/');
+  const [resource,sub] = path.split('/');
+  const kind=Object.hasOwn(periods,resource)?periods[resource]:resource==='hot-topics'?'hot':resource;
   if (!path) return {name:'AINEWS',version:1,resources:apiList,home:pagesURL};
   if (!apiList.includes(kind)) return null;
   const n=Number(params.get('limit')||30);
@@ -45,6 +48,11 @@ export async function api(path,params,env,ctx) {
   }
   const data=await news(env,ctx);
   const {checkedAt,items}=data;
+  if(kind==='selected'){
+    if(!['snapshot','changes'].includes(sub))return null;
+    return selectionPage(env.DB,sub,items,params,limit);
+  }
+  if(kind==='items'&&!sub&&!params.has('id'))return {checkedAt,...listItems(items,params,limit,named)};
   if(kind==='sources') return {checkedAt,sources:sources.map((s,i)=>({...s,...data.sources[i]}))};
   if(kind==='topics') {
     if(sub) {
@@ -57,13 +65,30 @@ export async function api(path,params,env,ctx) {
     return {checkedAt,topics:topics.map(({id,name,type})=>({id,name,type,count:timeline(items,id).length}))};
   }
   if(kind==='hot' || kind==='stories') {
-    const groups=stories(items,Date.now(),kind==='hot'?48:168);
-    if(sub || params.has('id')) return groups.find(g=>g.id===(sub || params.get('id'))) || null;
+    const groups=kind==='hot'?stories(items):storyArchive(items);
+    if(kind==='stories'&&!sub&&!params.has('id'))return {checkedAt,total:groups.length,offset,stories:groups.slice(offset,offset+limit)};
+    if(resource==='hot-topics') return {checkedAt,items:groups.slice(0,10).map((s,i)=>({
+      rank:i+1,storyPublicId:s.id,title:s.main.title,sources:s.providers,reports:s.items.length,
+      links:{story:pagesURL+'story/?id='+s.id}}))};
+    if(sub || params.has('id')){
+      const search=sub||params.get('id');
+      const group=groups.find(g=>g.items.some(item=>item.id===search))||stories(items).find(g=>g.items.some(item=>item.id===search));
+      if(!group)return null;
+      const related=groups.filter(g=>g.id!==group.id&&g.main.tags.some(tag=>group.main.tags.includes(tag))).slice(0,4);
+      return {...group,summary:group.main.summary||group.main.title,
+        related:related.map(g=>({id:g.id,title:g.main.title,page:pagesURL+'story/?id='+g.id}))};
+    }
     return {checkedAt,stories:groups.slice(offset,offset+(kind==='hot'?Math.min(10,limit):limit))};
   }
   if(['daily','monthly','weekly'].includes(kind)) {
-    const issue=await readIssue(env.DB,kind,sub==='latest'?null:sub||params.get('date'),items);
-    return issue?{checkedAt,...issue}:null;
+    const date=sub==='latest'?null:sub||params.get('date');
+    const issue=await readIssue(env.DB,kind,kind==='weekly'&&date?mondayFromWeek(date):date,items);
+    if(!issue)return null;
+    if(resource!==kind&&!sub&&!date){
+      const index=issue.archive.map(r=>({...r,key:kind==='weekly'?isoWeek(r.key):r.key}));
+      return {checkedAt,total:index.length,items:index.slice(offset,offset+limit)};
+    }
+    return {checkedAt,...issue,...(kind==='weekly'?{week:isoWeek(issue.key)}:{})};
   }
   if(kind==='items') {
     const id=sub || params.get('id');
@@ -76,7 +101,10 @@ export async function api(path,params,env,ctx) {
   return {checkedAt,total:results.length,offset,items:results.slice(offset,offset+limit).map(named)};
 }
 
-export async function rss(channel,env,ctx) {
+export async function rss(channel,env,ctx,category='') {
+  if(category&&!Object.hasOwn(categories,category))return null;
+  const full=channel==='full';
+  if(full)channel='featured';
   const {items}=await news(env,ctx);
   if(!Object.hasOwn(description,channel)) return null;
   let entries;
@@ -88,9 +116,9 @@ export async function rss(channel,env,ctx) {
         link:pagesURL+channel+'/?date='+key,text:d.picks.map(i=>i.title).join('\n')};
     });
   } else {
-    const rows=channel==='hot'?stories(items).slice(0,10).map(s=>s.main):filterNews(items,{pick:channel==='featured'});
-    entries=rows.slice(0,40).map(row=>({id:row.id,time:row.time,title:row.title,link:pagesURL+'items/?id='+row.id,
-      text:sourcesById[row.source].name+' · '+(row.summary || row.title)+'\n'+row.url}));
+    const rows=channel==='hot'?stories(items).slice(0,10).map(s=>s.main):filterNews(items,{pick:channel==='featured',category:categories[category]});
+    entries=rows.slice(0,50).map(row=>({id:row.id,time:row.time,title:row.title,link:pagesURL+'items/?id='+row.id,
+      text:sourcesById[row.source].name+' · '+(row.summary || row.title)+(full?'\n'+row.category+' · '+row.tags.join(', ')+'\n'+pagesURL+'items/?id='+row.id:'')+'\n'+row.url}));
   }
   return feedXML(channel,entries);
 }
@@ -108,7 +136,7 @@ const tools=[
   tool('reset_status','Check the latest confirmed reset or credit and next forecast.',{product:{enum:Object.keys(productById),type:'string'}},['product']),
   tool('rank_models','Compare Arena rankings and published token prices.',{axis:string,limit}),
   tool('free_offers','List verified free AI product offers with official terms and claim links.',{}),
-  tool('list_topics','Find AI topics and topic IDs for filtering.',{}),
+  tool('list_topics','Find AI topics, or read a timeline with an optional topic ID.',{id:string,limit}),
   tool('read_item','Look up an item by its AINEWS identifier.',{id:string},['id']),
   tool('get_story','Read the coverage and timeline of a story.',{id:string},['id']),
   tool('list_sources','Read current source health and sync times.',{})
@@ -118,6 +146,7 @@ async function call(name,args,env,ctx) {
   const table={search_news:'all',top_picks:'featured',trending:'hot',rank_models:'leaderboard',free_offers:'free-tokens',
     list_topics:'topics',read_item:'items',get_story:'stories',list_sources:'sources'};
   let path=table[name];
+  if(name==='list_topics'&&args.id&&topics.some(t=>t.id===args.id))path='topics/'+args.id;
   if(name==='get_digest') path=['daily','monthly','weekly'].includes(args.period)?args.period:'daily';
   if(name==='reset_status'||name==='reset_history') {
     if(!Object.hasOwn(productById,args.product)) throw Error('Unknown product');

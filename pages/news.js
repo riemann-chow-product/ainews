@@ -1,11 +1,12 @@
 import { $, $$, e, t, page, url, params, title, stateURL, icon, heading, mount, modal, empty, steps, has, toggle, groupLabel, pill, setTitle, external, shareButton, get, toast, copy, api } from '../lib/ui.js';
 import { shareData } from '../lib/share.js';
 import { topics, topicsById, sources } from '../lib/catalog.js';
-import { stories, isOfficial } from '../lib/news.js';
+import { stories, storyArchive, isOfficial } from '../lib/news.js';
 import { selection, setMany } from '../lib/state.js';
 import { stamp, beijing, dayOf } from '../lib/time.js';
 import { timeline } from '../lib/milestones.js';
 import { feed } from './feed.js';
+import { offerTranslations } from './translate.js';
 import { reports } from './reports.js';
 import { getFeed, loadArchive, restoreSaved, withSaved, listenArticles, publisher, topicName, itemCard, itemLine, rowActions, tagLinks, avatar, storyURL, searchBox, feedState, segment, attribution } from './articles.js';
 
@@ -20,10 +21,10 @@ function latestGroups(data) {
 }
 function hot(data) {
   const groups=latestGroups(data);
-  const previous=stories(data.items,Date.now()-3600000);
+  const previous=stories(data.items,Date.now()-6*3600000);
   const when=stamp(data.checkedAt);
   const text=t('过去 48 小时，AI 圈关注度最高的 10 件事','10 most active stories in the last 48 hours')+' · '+when+' '+t('更新','GMT+8');
-  const button=`<div class="flex"><button class="muted-link" data-method>${icon('info',14)}${t('怎么算','Method')}</button>${shareButton()}</div>`;
+  const button=`<div class="flex"><a class="muted-link" href="${url('stories')}">${icon('note',14)}${t('事件档案','Archive')}</a><button class="muted-link" data-method>${icon('info',14)}${t('怎么算','Method')}</button>${shareButton()}</div>`;
   mount(heading(title(page),text,button)+`<div class="hot-grid">${groups.map((s,i)=>{
     const before=previous.find(group=>group.items.some(row=>s.items.some(current=>current.id===row.id)));
     const change=before?Math.round((s.heat/before.heat-1)*1000)/10:null;
@@ -39,27 +40,60 @@ function hot(data) {
     </article>`;
   }).join('')}</div>`+(!groups.length?empty(t('过去 48 小时暂无更新。','No activity in the last 48 hours.')):'')+feedState(data));
   steps('[data-method]',()=>modal(t('热点怎么算','Ranking method'),`<p>${t('按标题中的主题、事件和关键词，将过去 48 小时的相近报道合并。每一组取推荐分最高的文章作为标题。','Similar titles, subjects and events in the past 48 hours are grouped. The highest-scoring title represents the group.')}</p>
-    <p>${t('热度考虑来源数量、报道篇数、公开点赞和评论，并随时间下降。变化值和一小时前同一批记录的结果对比，新增报道会改变排序。','Heat combines publisher diversity, coverage, public reactions and a time decay. Changes compare with the same dataset one hour earlier.')}</p>
+    <p>${t('每个来源只取最新的一条，综合推荐分、公开点赞与评论，每过 24 小时权重减半。变化值和六小时前同一批报道的热度对比。','Each publisher counts once. Its newest report contributes a score based on relevance and public reactions, halved every 24 hours. The baseline is six hours ago.')}</p>
     <p>${t('同一主题下可能有多件事，自动归类有时会合并错。','Automatic grouping can join unrelated events.')}</p><a href="${url('feedback',{kind:'correction'})}">${t('报告错误','Report a mistake')} ${icon('right',15)}</a>`));
   shareData(()=>({title:title(page),text:groups.slice(0,6).map((s,i)=>(i+1)+'. '+s.main.title).join('\n')}));
 }
+function archive(data) {
+  const groups=storyArchive(data.items);
+  let q=params.get('q')?.slice(0,140)||'';
+  let n=Math.max(1,Math.floor(Number(params.get('page')))||1);
+  const perPage=30;
+  mount(heading(title(page),t('多家独立来源报道的事件，按最近进展排列。','Stories reported by multiple publishers, sorted by the latest development.'),
+    `<a class="muted-link" href="${url('hot')}">${icon('fire',14)}${title('hot')}</a>`)+
+    `<div class="archive-search">${searchBox(t('搜索事件或来源','Find a story or publisher'),q)}</div>
+    <div id="archive-list"></div>${feedState(data)}`);
+  function draw(){
+    const needle=q.toLowerCase().trim();
+    const filtered=groups.filter(g=>!needle||g.items.some(r=>(r.title+' '+publisher(r)).toLowerCase().includes(needle)));
+    const pages=Math.max(1,Math.ceil(filtered.length/perPage));
+    n=Math.min(n,pages);
+    const selected=filtered.slice((n-1)*perPage,n*perPage);
+    const controls=`<div class="between story-pagination"><span class="meta">${filtered.length} ${t('个事件','stories')} · ${n} / ${pages}</span>
+      <div class="flex"><button class="btn" data-shift="-1" ${n===1?'disabled':''}>${t('上一页','Prev')}</button>
+      <button class="btn" data-shift="1" ${n===pages?'disabled':''}>${t('下一页','Next')}</button></div></div>`;
+    $('#archive-list').innerHTML=controls+(selected.length?selected.map(g=>`<article class="news-card archive-story">
+      <div class="meta flex"><span class="stack">${[...new Map(g.items.map(i=>[i.source,i])).values()].slice(0,5).map(avatar).join('')}</span>
+      <span>${g.providers} ${t('个来源','sources')} · ${g.items.length} ${t('篇报道','reports')} · ${beijing(g.items[0].time)}</span></div>
+      <h3><a href="${storyURL(g)}&amp;from=archive">${e(g.main.title)}</a></h3>
+      ${g.main.summary?`<p class="summary">${e(g.main.summary)}</p>`:''}<div class="tags">${tagLinks(g.main)}</div></article>`).join(''):empty(t('没有符合条件的事件','No matching stories')))+(pages>1?controls:'');
+    stateURL({q,page:n===1?'':n});
+  }
+  $('#query').oninput=ev=>{q=ev.target.value;n=1;draw();};
+  steps('[data-shift]',b=>{n+=Number(b.dataset.shift);draw();scrollTo({top:0,behavior:'instant'});});
+  draw();
+}
 function story(data) {
-  const current=latestGroups(data).find(g=>g.items.some(r=>r.id===id))||
-    stories(data.items,Date.now(),24*14).find(g=>g.items.some(r=>r.id===id));
+  const back=params.get('from')==='archive'?'stories':'hot';
+  const groups=storyArchive(data.items);
+  const current=groups.find(g=>g.items.some(r=>r.id===id))||latestGroups(data).find(g=>g.items.some(r=>r.id===id));
   const row=current?.main||data.items.find(r=>r.id===id);
   if(!row)return unavailable('hot');
   const rows=current?.items||[row];
   const providers=[...new Set(rows.map(item=>item.source))];
   const latest=rows[0];
   const description=latest.summary||latest.title;
+  const related=groups.filter(g=>g.id!==current?.id&&g.main.tags.some(k=>row.tags.includes(k))).slice(0,4);
   setTitle(row.title);
-  mount(`<div class="reading-page"><div class="between return-row"><a class="muted-link" href="${url('hot')}">${icon('left',17)}${title('hot')}</a>${shareButton()}</div>
+  mount(`<div class="reading-page"><div class="between return-row"><a class="muted-link" href="${url(back)}">${icon('left',17)}${title(back)}</a>${shareButton()}</div>
     <h1>${e(row.title)}</h1>
     <div class="meta flex">${current?`<span class="heat-number">${icon('fire',16)}${current.heat}</span>`:''}${providers.length} ${t('个来源','sources')} · ${rows.length} ${t('篇报道','reports')} · ${stamp(latest.time)} ${t('更新','updated')}</div>
     <div class="paper lead-story"><h2>${t('最新进展','Latest update')}</h2><p>${e(description)}</p><div class="tags">${tagLinks(row)}</div></div>
     <div class="between block-head"><h2>${t('报道时间线','Timeline')}</h2>
     <button class="muted-link" data-order>${t('最新在前','Newest first')} ${icon('down',13)}</button></div>
-    <div class="timeline-list"></div>${feedState(data)}</div>`);
+    <div class="timeline-list"></div>
+    ${related.length?`<h2 class="block-head">${t('相关事件','Related stories')}</h2><div class="paper">${related.map(s=>`<div class="item-line"><time>${stamp(s.items[0].time)}</time><a href="${storyURL(s)}">${e(s.main.title)}</a></div>`).join('')}</div>`:''}
+    ${feedState(data)}</div>`);
   let reverse=false;
   const draw=()=>$('.timeline-list').innerHTML=(reverse?rows.slice().reverse():rows).map(r=>itemCard(r,'timeline')).join('');
   draw();
@@ -191,8 +225,9 @@ export async function newsPage() {
       if(issue?.picks?.length&&issue.archive?.length)data.issue=issue;
     }catch{}
   }
-  const render=({hot,story,topics:topicBrowser,topic,items:item,daily:reports,weekly:reports,monthly:reports,sources:sourceList})[page]||feed;
+  const render=({hot,stories:archive,story,topics:topicBrowser,topic,items:item,daily:reports,weekly:reports,monthly:reports,sources:sourceList})[page]||feed;
   render(data);
+  void offerTranslations();
   listenArticles(withSaved(data.issue?[...data.items,...data.issue.picks]:data.items));
 
 }

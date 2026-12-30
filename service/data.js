@@ -1,5 +1,5 @@
-import { sources } from '../lib/catalog.js';
-import { deduplicate, tidySummary } from '../lib/news.js';
+import { sources, sourcesById } from '../lib/catalog.js';
+import { deduplicate, tidySummary, tagsFor } from '../lib/news.js';
 import { currentEvents, combineEvents, productById } from '../lib/resets.js';
 import { storeArchive } from './archive.js';
 import { parseFeed } from './sources.js';
@@ -87,7 +87,9 @@ export async function news(env,ctx) {
   const rows=[],status=[];
   for(const source of sources) {
     const entry=cache.get('news:'+source.id);
-    if(entry?.checked) rows.push(...JSON.parse(entry.payload));
+    if(entry?.checked)rows.push(...JSON.parse(entry.payload).map(item=>({
+      ...item,tags:tagsFor(sourcesById[item.source],item.title)
+    })));
     status.push({id:source.id,checked:entry?.checked||null,stale:!!entry?.problem});
   }
   // Backfill earlier editions once, then index only newly polled sources.

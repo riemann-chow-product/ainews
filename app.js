@@ -22,7 +22,7 @@ const logo=`<svg viewBox="0 0 123 26" width="123" height="26" fill="none" stroke
   <path d="m81 2 5 21h1l5-15 5 15h1l5-21M121 6c-4-5-14-4-14 2 0 7 14 3 14 10 0 6-10 7-15 2"/>
 </svg>`;
 const barTitle=page.endsWith('-reset')?t('重置监控','Quota resets'):title(page);
-const back={items:'all',story:'hot',topic:'topics',prompt:'prompts',search:'all',more:'featured'}[page]||'more';
+const back={items:'all',stories:'hot',story:'hot',topic:'topics',prompt:'prompts',search:'all',more:'featured'}[page]||'more';
 
 document.documentElement.lang=english?'en':'zh-CN';
 document.title=title(page)+' · AINEWS';
@@ -115,7 +115,7 @@ document.addEventListener('keydown',ev=>{
 });
 async function start() {
   const render=page.endsWith('-reset')?resetPage:
-    ['featured','all','hot','daily','weekly','monthly','items','story','topic','topics','starred','search','sources'].includes(page)?newsPage:
+    ['featured','all','hot','daily','weekly','monthly','items','stories','story','topic','topics','starred','search','sources'].includes(page)?newsPage:
     page==='leaderboard'?rankingPage:page==='free-tokens'?offersPage:
     ['prompt','prompts'].includes(page)?promptsPage:infoPage;
   try {await render();}

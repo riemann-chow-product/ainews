@@ -522,3 +522,16 @@ tbody tr:hover td { background-color:color-mix(in srgb,var(--accent) 4%,var(--su
 .historical .tag { background:var(--active); color:var(--accent); padding:2px 7px; font-size:11.5px; }
 .historical::before { background:var(--amber); }
 .milestones-only[aria-pressed=true] { color:var(--accent); background:var(--active); }
+
+.archive-search{margin-top:24px}
+.archive-search .search-box{max-width:560px}
+.story-pagination{margin:20px 0 8px}
+.archive-story .tags{margin-top:10px}
+.archive-story .stack{display:inline-flex}
+.archive-story .stack .monogram+.monogram{margin-left:-4px}
+@media(max-width:640px){body[data-page="hot"] .heading .between,body[data-page="stories"] .heading .between{flex-wrap:wrap;gap:12px}}
+
+
+.translate-controls{display:flex;align-items:center;gap:12px;margin:10px 0 17px;line-height:1.5;flex-wrap:wrap}
+.translate-controls[hidden]{display:none}
+.translate-controls [aria-pressed=true]{color:var(--accent)}

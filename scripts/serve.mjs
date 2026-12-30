@@ -13,8 +13,8 @@ createServer(async(req,res)=>{
       res.writeHead(302,{Location:url.pathname+'/'+url.search});return res.end();
     }
     const rel=path===''||path.endsWith('/')?path+'index.html':path;
-    if(!['index.html','styles.css','portal.css','mark.svg','assets/app.js','agent/SKILL.md'].includes(rel)
-       && !Object.keys(routes).some(k=>rel===k+'/index.html') && !/^data\/[a-z]+\.json$/.test(rel))throw Error();
+    if(!['index.html','styles.css','portal.css','mark.svg','assets/app.js','agent/SKILL.md','llms.txt','openapi-v1.json'].includes(rel)
+       && !Object.keys(routes).some(k=>rel===k+'/index.html') && !/^data\/[a-z-]+\.json$/.test(rel))throw Error();
     const file=resolve(rel);
     if(!file.startsWith(root+sep))throw Error();
     const data=await readFile(file);

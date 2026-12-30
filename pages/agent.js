@@ -2,9 +2,10 @@ import { $, e, t, url, file, page, title, params, stateURL, icon, serviceURL, sh
 import { products } from '../lib/resets.js';
 import { shareData } from '../lib/share.js';
 const channels=['featured','all','hot','daily','weekly','monthly'];
-const sections={skill:'Skill',mcp:'MCP',rss:'RSS',api:'API'};
+const sections={skill:'Skill',mcp:'MCP',rss:'RSS',api:'API',markdown:'Markdown'};
 export function agentPage() {
-  let current=Object.hasOwn(sections,params.get('section'))?params.get('section'):'skill';
+  const section=params.get('section')||params.get('tab');
+  let current=Object.hasOwn(sections,section)?section:'skill';
   const skill=file('agent/SKILL.md'),endpoint=serviceURL+'/api/mcp';
   const instructions=t('阅读 '+skill+'，按照说明获取本周最值得关注的 AI 动态，附上每条消息的一手来源和北京时间。',
     'Read '+skill+' and summarize this week’s AI news with original sources and GMT+8 timestamps.');
@@ -12,7 +13,8 @@ export function agentPage() {
   const apiList=[
     ['featured?limit=5',title('featured')],['all?limit=10',title('all')],['hot',title('hot')],
     ...['daily','weekly','monthly'].map(k=>[k+'/latest',title(k)]),
-    ['topics',title('topics')],['sources',title('sources')],['leaderboard',title('leaderboard')],['free-tokens',title('free-tokens')],
+    ['items?mode=selected&window=24h',t('过去 24 小时精选','Last 24h picks')],['selected/snapshot?limit=20',t('精选快照','Selected snapshot')],
+    ['topics',title('topics')],['topics/openai',t('OpenAI 时间线','OpenAI timeline')],['sources',title('sources')],['leaderboard',title('leaderboard')],['free-tokens',title('free-tokens')],
     ...products.flatMap(p=>[[p.route+'s/status',p.name+t(' 重置状态',' status')],[p.route+'s',p.name+t(' 历史记录',' history')]])
   ];
   function snippet(value,label) {
@@ -37,11 +39,24 @@ export function agentPage() {
       mcp:`<h2>Streamable HTTP</h2><p>${t('公开端点提供 12 个只读工具，无需登录。可以用支持远程 MCP 的客户端接入。','Twelve public read-only tools, no account required. Connect with a remote MCP client.')}</p>
         ${snippet(endpoint,'MCP')}<h3>${t('通用配置','Client configuration')}</h3>${snippet(mcpConfig,'JSON')}
         <p>${t('点击下方按钮发送 tools/list，核对实际工具和参数。','Request tools/list below to inspect the available actions and parameters.')}</p>${request}`,
-      rss:`<h2>${t('添加到阅读器','Subscribe in a feed reader')}</h2><p>${t('复制地址到 RSS 阅读器即可订阅。日报、周报和月报各期使用独立标识。','Copy a feed URL to your RSS reader. Each digest has a stable identifier.')}</p><ul class="feed-urls">${rss}</ul>`,
+      markdown:`<h2>${t('给 Agent 直接阅读','Read as Markdown')}</h2>
+        <p>${t('复制地址，直接读取带来源链接的 Markdown。重置记录采用北京时间。','Copy a Markdown URL with source links. Reset times use GMT+8.')}</p>
+        <p>${external(serviceURL+'/llms.txt','llms.txt')} · ${external(serviceURL+'/api/v1/agent',t('使用说明','Agent guide'))}</p>
+        <ul class="feed-urls">${[['latest',title('featured')],['search?q=Codex','Codex'],['hot',title('hot')],['daily',title('daily')],['weekly',title('weekly')],['monthly',title('monthly')],['topic?id=openai','OpenAI'],['leaderboard',title('leaderboard')],['free-tokens',title('free-tokens')],...products.map(p=>[p.route+'s',p.name])].map(([path,label])=>{
+          const link=serviceURL+'/api/v1/agent/'+path;
+          return `<li><div><strong>${label}</strong>${snippet(link,'Markdown')}</div>${external(link,t('打开','Open'))}</li>`;
+        }).join('')}</ul>`,
+      rss:`<h2>${t('添加到阅读器','Subscribe in a feed reader')}</h2><p>${t('复制地址到 RSS 阅读器即可订阅。日报、周报和月报各期使用独立标识。','Copy a feed URL to your RSS reader. Each digest has a stable identifier.')}</p><ul class="feed-urls">${rss}</ul>
+        <h3>${t('按分类订阅精选','Subscribe by category')}</h3>
+        <div class="flex">${[['ai-models',t('模型','Models')],['ai-products',t('产品','Products')],['industry',t('行业','Industry')],['paper',t('论文','Papers')],['tip',t('教程','Guides')],['opinion',t('观点','Ideas')]].map(([slug,label])=>external(serviceURL+'/feed/category/'+slug+'.xml',label)).join('')}</div>
+        <p>${external(serviceURL+'/feed/full.xml',t('精选扩展版','Extended picks'))} · ${t('附分类、标签、摘要与原文链接','Categories, tags, excerpts and sources')}</p>`,
       api:`<h2>JSON API · v1</h2><p>${t('GET 请求，无需密钥。选择资源，即可查看对应的请求地址和响应。','GET without an API key. Select a resource for a live sample.')}</p>
+        <p>${external(serviceURL+'/openapi-v1.json','OpenAPI 3.1')} · ${external(serviceURL+'/api/v1/agent',t('接入文档','Guide'))}</p>
         <div class="form"><label>${t('资源','Resource')}<select id="resource">${apiList.map(([path,label])=>option(path,label,'')).join('')}</select></label>
         <label id="api-query">${t('关键词，可选','Keyword (optional)')}<input id="api-q" type="text" maxlength="100" placeholder="Codex"></label></div>
         <div id="endpoint"></div>${request}
+        <h3>${t('增量同步','Incremental sync')}</h3>
+        <p>${t('首次读取 selected/snapshot，按 page.nextCursor 翻页。保存末页 cursor，之后传给 selected/changes 获取增改和撤回。遇到 410 时重新取快照。支持 ETag 条件请求。','Page through selected/snapshot using page.nextCursor. Save the last cursor for selected/changes. Restart after a 410. Conditional requests support ETags.')}</p>
         <h3>${t('可用参数','Parameters')}</h3>
         <p>${t('资讯列表支持 q、source、category、tag、min、date、since、until、limit 和 offset。limit 最大为 100。日期用北京时间 YYYY-MM-DD。','News queries accept q, source, category, tag, min, date, since, until, limit and offset. Limit is capped at 100. Use YYYY-MM-DD in GMT+8.')}</p>
         <p>${t('用列表里的 id 读取单条内容。常用路径如下。','Look up individual items by returning IDs.')}</p>

@@ -80,6 +80,47 @@ test('older links, saved items and previous editions survive feed rotation',asyn
   await drain();
 });
 
+test('public discovery, ETags, categorized RSS, time windows and Markdown are consistent',async t=>{
+  t.mock.method(globalThis,'fetch',async()=>new Response('unavailable',{status:503}));
+  const {get,call,drain}=environment(t);
+  const spec=await get('/openapi-v1.json');
+  assert.equal(spec.openapi,'3.1.0');
+  assert(Object.hasOwn(spec.paths,'/codex-resets/status'));
+  const response=await call('/llms.txt');
+  assert.match(await response.text(),/agent\/weekly/);
+  const tag=response.headers.get('etag');
+  assert(tag);
+  const unmodified=await call('/llms.txt',{headers:{'if-none-match':tag}});
+  assert.equal(unmodified.status,304);
+  assert.equal(await unmodified.text(),'');
+  assert.equal((await call('/api/sync')).headers.get('etag'),null);
+  const md=await call('/api/v1/agent/topic?id=openai');
+  assert.match(md.headers.get('content-type'),/text\/markdown/);
+  assert.match(await md.text(),/OpenAI/);
+  for(const path of ['latest','daily','weekly','monthly','free-tokens','leaderboard','codex-resets']){
+    const r=await call('/api/v1/agent/'+path);
+    assert.equal(r.status,200,path);
+    assert.match(await r.text(),/^# AINEWS/);
+  }
+  for(const path of ['all','category/paper','full','daily','weekly','monthly']){
+    const xml=await call('/feed/'+path+'.xml');
+    assert.match(await xml.text(),/<channel>/);
+  }
+  assert.equal((await call('/feed/category/unknown.xml')).status,404);
+  assert.equal((await call('/api/v1/items?window=2years')).status,400);
+  assert.equal((await call('/api/v1/items?cursor=bad-cursor')).status,400);
+  const month=await get('/api/v1/monthlies/latest');
+  const list=await get('/api/v1/monthlies');
+  assert.equal(list.items[0].key,month.key);
+  const week=(await get('/api/v1/weeklies')).items[0].key;
+  assert.match(week,/^\d{4}-W\d\d$/);
+  assert.equal((await get('/api/v1/weeklies/'+week)).week,week);
+  const snap=await get('/api/v1/selected/snapshot?limit=2');
+  assert.equal(snap.items.length,2);
+  assert(snap.page.nextCursor);
+  await drain();
+});
+
 test('user-specific records only merge newer edits and honor deletion',async t=>{
   const {call,post}=environment(t);
   const alice={'oai-authenticated-user-id':'A','oai-authenticated-user-email':'alice@example.test'};
