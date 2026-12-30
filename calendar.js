@@ -26,7 +26,7 @@ export function summarize(events) {
   for (const event of events) {
     if (event.kind === 'credit') credits.add(event.date);
     if (event.kind !== 'reset') continue;
-    const time = Date.parse(event.date + 'T' + event.time + ':00+08:00');
+    const time = Date.parse(event.date + 'T' + (event.time || '00:00') + ':00+08:00');
     resets.set(event.date, Math.min(time, resets.get(event.date) ?? Infinity));
   }
   const times = Array.from(resets.values()).sort((a, b) => a - b);

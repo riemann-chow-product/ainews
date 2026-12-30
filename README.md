@@ -1,24 +1,65 @@
-# AINEWS · Codex reset calendar
+# AINEWS
 
-An independent, static Chinese-language viewer for Codex reset announcements. The [calendar](https://riemann-chow-product.github.io/ainews/) runs on GitHub Pages without a build step or a backend.
+An independent AI news reader and quota tracker with a [GitHub Pages frontend](https://riemann-chow-product.github.io/ainews/) and a [public data service](https://ainews-riemann-service.coros-4365.chatgpt.site/). The original Codex monitor stays at the project root. The AINEWS wordmark opens [Featured](https://riemann-chow-product.github.io/ainews/featured/).
 
-## Features
+## Using the site
 
-- Browse dates in Beijing time with the mouse, touch, arrow keys or Page Up / Page Down.
-- Share the selected date with a link such as [December 30](https://riemann-chow-product.github.io/ainews/?date=2026-12-30).
-- View original source links and expand the latest post in English.
-- Follow the system appearance or select the light or dark theme in the More menu.
+- [Reset calendars](https://riemann-chow-product.github.io/ainews/codex-reset/) cover Codex, Antigravity, Claude, Grok Bot and MiniMax. Use the arrow keys, Page Up and Page Down to move through days and months. Each date has a shareable URL. Confirmed events, credits and forecasts are separate. The 90-day interval calculation counts unique dates in Beijing time.
+- [All news](https://riemann-chow-product.github.io/ainews/all/) supports keyword, category, first-party, topic, date, score and publisher filters. Press `/` to search. Open an item to read the summary and follow the original source. You can save items, mark them read and follow [topics](https://riemann-chow-product.github.io/ainews/topics/).
+- [Trending](https://riemann-chow-product.github.io/ainews/hot/) groups related articles over 48 hours. Coverage, engagement, recency and source diversity determine heat. [Daily, weekly and monthly digests](https://riemann-chow-product.github.io/ainews/daily/) include an archive, browser speech synthesis when available and Markdown export.
+- [Model rankings](https://riemann-chow-product.github.io/ainews/leaderboard/) show 50 configurations per category across eight Arena categories. Compare up to four models, price a workload, plot the cost and performance frontier, or export CSV. Missing prices are excluded from the frontier.
+- [Free credits](https://riemann-chow-product.github.io/ainews/free-tokens/) lists allowances and original terms. The collection tracks claims you record. Redemption takes place with the provider. Only offers with a published conversion are included in totals.
+- [Prompts](https://riemann-chow-product.github.io/ainews/prompts/) are original editable templates. Star frequently used ones or fill in placeholders. Shared links and QR posters exclude personal prompt inputs.
+- [Account](https://riemann-chow-product.github.io/ainews/more/) includes appearance, language, reading data export and import, and user-initiated ChatGPT sync. [Feedback](https://riemann-chow-product.github.io/ainews/feedback/) is private and returns a receipt.
+- [Integrations](https://riemann-chow-product.github.io/ainews/agent/) provides a downloadable [Skill](agent/SKILL.md), live JSON examples, six RSS channels and a public [Streamable HTTP MCP endpoint](https://ainews-riemann-service.coros-4365.chatgpt.site/api/mcp) with read-only tools.
 
-## Data and scope
+## Design and data boundaries
 
-The interface is independently implemented using the [AIHOT reset page](https://aihot.news/codex-reset) as a visual reference. AINEWS is unaffiliated with AIHOT and OpenAI. Other products and news sections link to their respective pages on AIHOT. The GitHub link points to this repository.
+The calendar layout and navigation were informed by AIHOT. AINEWS has independent branding, data processing, account records, editorial selections and prompt text. It does not embed the reference application or query its APIs. Every section has its own static entry point. Links to publishers, provider terms, original social posts, this repository and the AINEWS data service are intentional.
 
-The included records are a manually maintained snapshot, not a live feed. Dates, post references and the review timestamp are in `records.js`. Post links point to [Tibo on X](https://x.com/thsottiaux). The reported receipt window links back to the account observation on AIHOT. The page requests the author's profile image from X and falls back to an initial if unavailable. No account credentials, analytics or AIHOT API calls are needed.
+News consists of headline metadata, short excerpts and links. Source text retains its language. See the [source status page](https://riemann-chow-product.github.io/ainews/sources/) for publisher availability. Scores and summaries can differ from those of other services. Digests are deterministic selections from the retained public feeds. Availability of older reports and saved links on another device depends on the retained source history.
 
-Update the date, time, event kind, source ID and optional scope in `records.js` when adding a verified event. Set `checkedAt` to the actual review time in UTC+8. The last 90 Beijing dates up to that time form the statistics window. Automatic resets and credit distributions are counted by distinct date, excluding forecasts and unknown methods. The median uses the earliest recorded time per reset date.
+Reset data comes from [Tooloy MCP](https://tooloy.com/docs/mcp), public posts and dated editorial annotations in `records.js`. Historical delivery observations attributed to AIHOT are individual reports. A published time may differ from the delivery time for a particular account. The app never reads the visitor’s quota or credentials.
 
-## Local development
+Rankings use [LMArena leaderboard data](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), filtered by benchmark, joined and rounded. Prices are matched to a single provider and model in [Models.dev](https://models.dev/) under its [MIT license](data/MODELS-DEV-LICENSE). The included [uqr license](vendor/UQR-LICENSE) covers the QR encoder in the browser bundle. Third-party publications, marks and data retain their original rights and licenses.
 
-Serve the repository root with `python3 -m http.server 8080 --bind 127.0.0.1` and open [localhost](http://127.0.0.1:8080/). Run the calendar tests with `node --test` on Node.js 22.7 or later.
+## Architecture
 
-GitHub Pages serves the root of `main`. The `codex-reset/` alias preserves search parameters and anchors.
+The repository root is published by GitHub Pages from `main`. `scripts/build.mjs` renders all entry points with relative asset paths and cache versions. There is no path rewrite, iframe, backend proxy to the reference site or catch-all redirect. `app.js` and `pages/` are browser source files. `lib/` contains the shared route catalog, calendar adapters, search, classification, ranking utilities and sync rules.
+
+The ES module Worker in `service/index.js` uses D1 through the `DB` binding. Its schema is under `service/drizzle/`. Traffic triggers bounded, per-source refreshes with leases, backoff and last-good data. News sources use 20–60 minute intervals, calendars use 15 minutes, and the leaderboard uses 12 hours. Static seed data in `data/` remains available if a source or the service is unreachable. The tracker can also query the public Tooloy MCP service from the browser. Offers are a reviewed catalog maintained in `data/offers.json`.
+
+Hosted identity is provided by Sites. The top-level account window merges reading state only after confirmation. Both windows check the origin and the specific window sending each message. Account identifiers, emails, credentials and sign-in cookies stay off the Pages origin. Each account retains up to 4,000 item changes, including deletions. Users can clear local data in Account and erase cloud data in the signed-in window. Feedback is validated, rate-limited and stored separately.
+
+The public base URL is `https://ainews-riemann-service.coros-4365.chatgpt.site`. Read `/api/v1/` for the resource index, `/feed.xml` for featured posts, `/api/mcp` for the public MCP transport and `/health` for database availability. The platform-managed `/mcp` path is used by the Sites integration.
+
+## Development
+
+Use Node.js 22.13 or newer. The tests use the built-in SQLite module. Run the following from the repository root.
+
+```sh
+npm ci
+npm run build
+npm run check
+npm test
+npm run serve
+```
+
+Open [the local preview](http://127.0.0.1:48081/ainews/). For browser tests, set `CHROME` to a Chrome executable or install Chromium with `npx playwright install chromium`. Run the following in another terminal.
+
+```sh
+FALLBACK=1 npm run test:routes
+FALLBACK=1 MOCK=1 npm run test:flows
+SITE_URL=https://riemann-chow-product.github.io/ainews/ npm run test:routes
+SITE_URL=https://riemann-chow-product.github.io/ainews/ npm run test:flows
+```
+
+The local mock test isolates feedback and authenticated sync in disposable SQLite. Live checks use a fresh browser context, inspect the anonymous sign-in link and never submit feedback. Set `CAPTURE_DIR` to a temporary directory to save route screenshots and measurements. The route audit verifies that the reference host is absent from links and network activity. `npm run check` also verifies the built artifacts, cross-links, calendar dates, healthy seed structure and license metadata.
+
+## Publishing changes
+
+1. Run `npm run build` and `npm run check`. Include the updated entry points and `assets/app.js` in the commit. Push to `main` to update Pages.
+2. When changing the API, run `npm run build:service` to produce the module Worker and D1 migrations under `dist/api`. For an existing Sites Worker checkout, `node scripts/service.mjs /path/to/site-checkout` writes the same files and preserves its project identity. Publish the checkout as a new Sites version.
+3. To refresh the public seed files, run `npm run seed` with network access. Use `npm run seed -- --news-only` for news alone. Inspect sources and licenses before committing data updates. Keep credentials and hosted project control files out of this repository.
+
+For a fork, update the frontend URLs in `lib/routes.js`, the trusted Pages origin and project path in `service/reader.js` and the links in `agent/SKILL.md`. Use a fresh database and a host that authenticates identity headers.

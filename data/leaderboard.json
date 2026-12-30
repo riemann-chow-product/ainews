@@ -1,0 +1,5756 @@
+{
+ "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+ "license": "https://creativecommons.org/licenses/by/4.0/",
+ "credit": "© LMArena • CC BY 4.0 • filtered, joined and rounded",
+ "pricingSource": "https://models.dev/api.json",
+ "pricingLicense": "https://github.com/anomalyco/models.dev/blob/dev/LICENSE",
+ "asOf": "2026-12-30",
+ "axes": [
+  {
+   "id": "overall",
+   "label": "综合",
+   "config": "text_style_control",
+   "category": "overall",
+   "date": "2026-12-28"
+  },
+  {
+   "id": "coding",
+   "label": "编程",
+   "config": "text_style_control",
+   "category": "coding",
+   "date": "2026-12-28"
+  },
+  {
+   "id": "science",
+   "label": "科研",
+   "config": "text_style_control",
+   "category": "industry_life_and_physical_and_social_science",
+   "date": "2026-12-28"
+  },
+  {
+   "id": "office",
+   "label": "专业办公",
+   "config": "text_style_control",
+   "category": "industry_business_and_management_and_financial_operations",
+   "date": "2026-12-28"
+  },
+  {
+   "id": "qa",
+   "label": "知识问答",
+   "config": "text_factuality",
+   "category": "overall",
+   "date": "2026-12-28"
+  },
+  {
+   "id": "chinese",
+   "label": "中文",
+   "config": "text_style_control",
+   "category": "chinese",
+   "date": "2026-12-28"
+  },
+  {
+   "id": "webdev",
+   "label": "网页开发",
+   "config": "webdev",
+   "category": "overall",
+   "date": "2026-12-29"
+  },
+  {
+   "id": "vision",
+   "label": "视觉",
+   "config": "vision",
+   "category": "overall",
+   "date": "2026-12-28"
+  }
+ ],
+ "models": [
+  {
+   "name": "GPT-6.3 Astra (Max)",
+   "organization": "openai",
+   "license": "Proprietary",
+   "company": "OpenAI",
+   "scores": {
+    "overall": {
+     "rank": 1,
+     "score": 1550.8,
+     "votes": 5463,
+     "low": 1541,
+     "high": 1560.6
+    },
+    "coding": {
+     "rank": 1,
+     "score": 1584.1,
+     "votes": 830,
+     "low": 1562.4,
+     "high": 1605.8
+    },
+    "science": {
+     "rank": 1,
+     "score": 1565.6,
+     "votes": 397,
+     "low": 1534.4,
+     "high": 1596.7
+    },
+    "office": {
+     "rank": 1,
+     "score": 1536.2,
+     "votes": 584,
+     "low": 1510.4,
+     "high": 1562.1
+    },
+    "chinese": {
+     "rank": 4,
+     "score": 1568.1,
+     "votes": 355,
+     "low": 1535.6,
+     "high": 1600.5
+    },
+    "qa": {
+     "rank": 1,
+     "score": 1543.5,
+     "votes": 5463,
+     "low": 1535.4,
+     "high": 1551.7
+    },
+    "webdev": {
+     "rank": 1,
+     "score": 1932.9,
+     "votes": 2279,
+     "low": 1915,
+     "high": 1950.8
+    },
+    "vision": {
+     "rank": 1,
+     "score": 1377.1,
+     "votes": 1118,
+     "low": 1357.1,
+     "high": 1397.2
+    }
+   },
+   "provider": "openai",
+   "modelId": "gpt-6.3-astra",
+   "input": 8,
+   "output": 40,
+   "context": 1050000
+  },
+  {
+   "name": "Gemini 4 Carbon (High)",
+   "organization": "google",
+   "license": "Proprietary",
+   "company": "Google",
+   "scores": {
+    "overall": {
+     "rank": 2,
+     "score": 1530.8,
+     "votes": 15338,
+     "low": 1524.6,
+     "high": 1537
+    },
+    "coding": {
+     "rank": 2,
+     "score": 1559.1,
+     "votes": 2977,
+     "low": 1547.3,
+     "high": 1570.9
+    },
+    "science": {
+     "rank": 4,
+     "score": 1538.3,
+     "votes": 1760,
+     "low": 1523.4,
+     "high": 1553.2
+    },
+    "office": {
+     "rank": 2,
+     "score": 1522.7,
+     "votes": 2077,
+     "low": 1509.1,
+     "high": 1536.3
+    },
+    "chinese": {
+     "rank": 1,
+     "score": 1590.3,
+     "votes": 1197,
+     "low": 1571.9,
+     "high": 1608.6
+    },
+    "qa": {
+     "rank": 2,
+     "score": 1519.8,
+     "votes": 15338,
+     "low": 1514.5,
+     "high": 1525.2
+    },
+    "webdev": {
+     "rank": 11,
+     "score": 1757.9,
+     "votes": 6001,
+     "low": 1748.6,
+     "high": 1767.1
+    }
+   },
+   "provider": "google",
+   "modelId": "gemini-4-carbon",
+   "input": 4,
+   "output": 20,
+   "context": 1048576
+  },
+  {
+   "name": "Gemini 4 Argon (High)",
+   "organization": "google",
+   "license": "Proprietary",
+   "company": "Google",
+   "scores": {
+    "overall": {
+     "rank": 3,
+     "score": 1523.3,
+     "votes": 44206,
+     "low": 1518.7,
+     "high": 1527.8
+    },
+    "coding": {
+     "rank": 3,
+     "score": 1558.4,
+     "votes": 9376,
+     "low": 1550.7,
+     "high": 1566.1
+    },
+    "science": {
+     "rank": 2,
+     "score": 1540.8,
+     "votes": 6269,
+     "low": 1531.9,
+     "high": 1549.7
+    },
+    "office": {
+     "rank": 3,
+     "score": 1513.4,
+     "votes": 6882,
+     "low": 1504.8,
+     "high": 1521.9
+    },
+    "chinese": {
+     "rank": 2,
+     "score": 1588.3,
+     "votes": 3476,
+     "low": 1576.7,
+     "high": 1599.8
+    },
+    "qa": {
+     "rank": 10,
+     "score": 1491.4,
+     "votes": 44206,
+     "low": 1487.6,
+     "high": 1495.3
+    },
+    "webdev": {
+     "rank": 26,
+     "score": 1684.1,
+     "votes": 7938,
+     "low": 1676.1,
+     "high": 1692
+    }
+   },
+   "provider": null,
+   "modelId": null,
+   "input": null,
+   "output": null,
+   "context": null
+  },
+  {
+   "name": "Gemini 4 Neon (xHigh)",
+   "organization": "google",
+   "license": "Proprietary",
+   "company": "Google",
+   "scores": {
+    "overall": {
+     "rank": 4,
+     "score": 1518.5,
+     "votes": 17384,
+     "low": 1512.4,
+     "high": 1524.6
+    },
+    "coding": {
+     "rank": 4,
+     "score": 1552.3,
+     "votes": 3526,
+     "low": 1541.2,
+     "high": 1563.4
+    },
+    "science": {
+     "rank": 11,
+     "score": 1524,
+     "votes": 1927,
+     "low": 1509.7,
+     "high": 1538.3
+    },
+    "office": {
+     "rank": 11,
+     "score": 1497.7,
+     "votes": 2368,
+     "low": 1484.8,
+     "high": 1510.7
+    },
+    "chinese": {
+     "rank": 3,
+     "score": 1573.8,
+     "votes": 1223,
+     "low": 1555.6,
+     "high": 1592
+    },
+    "qa": {
+     "rank": 3,
+     "score": 1508.7,
+     "votes": 17384,
+     "low": 1503.5,
+     "high": 1513.8
+    },
+    "webdev": {
+     "rank": 10,
+     "score": 1759.9,
+     "votes": 5624,
+     "low": 1750.7,
+     "high": 1769
+    }
+   },
+   "provider": "google",
+   "modelId": "gemini-4-neon",
+   "input": 3,
+   "output": 15,
+   "context": 1048576
+  },
+  {
+   "name": "Muse Wonder (Max)",
+   "organization": "meta",
+   "license": "Proprietary",
+   "company": "Meta",
+   "scores": {
+    "overall": {
+     "rank": 5,
+     "score": 1513.5,
+     "votes": 28292,
+     "low": 1508.4,
+     "high": 1518.6
+    },
+    "coding": {
+     "rank": 5,
+     "score": 1551.5,
+     "votes": 6177,
+     "low": 1542.8,
+     "high": 1560.3
+    },
+    "science": {
+     "rank": 9,
+     "score": 1524.8,
+     "votes": 3822,
+     "low": 1514.2,
+     "high": 1535.5
+    },
+    "office": {
+     "rank": 4,
+     "score": 1509.4,
+     "votes": 4232,
+     "low": 1499.3,
+     "high": 1519.5
+    },
+    "chinese": {
+     "rank": 15,
+     "score": 1547.2,
+     "votes": 2108,
+     "low": 1533.2,
+     "high": 1561.2
+    },
+    "qa": {
+     "rank": 8,
+     "score": 1494.2,
+     "votes": 28292,
+     "low": 1490,
+     "high": 1498.4
+    },
+    "webdev": {
+     "rank": 39,
+     "score": 1642.4,
+     "votes": 9564,
+     "low": 1635.1,
+     "high": 1649.8
+    },
+    "vision": {
+     "rank": 5,
+     "score": 1320.1,
+     "votes": 9007,
+     "low": 1312,
+     "high": 1328.3
+    }
+   },
+   "provider": "meta",
+   "modelId": "muse-wonder-1.0",
+   "input": 4,
+   "output": 20,
+   "context": 1048576
+  },
+  {
+   "name": "Claude Fable 5 (High)",
+   "organization": "anthropic",
+   "license": "Proprietary",
+   "company": "Anthropic",
+   "scores": {
+    "overall": {
+     "rank": 6,
+     "score": 1503.8,
+     "votes": 44883,
+     "low": 1499.6,
+     "high": 1508
+    },
+    "coding": {
+     "rank": 7,
+     "score": 1551,
+     "votes": 11505,
+     "low": 1544.6,
+     "high": 1557.4
+    },
+    "science": {
+     "rank": 8,
+     "score": 1524.9,
+     "votes": 7189,
+     "low": 1517.2,
+     "high": 1532.6
+    },
+    "office": {
+     "rank": 7,
+     "score": 1501.5,
+     "votes": 8852,
+     "low": 1494.4,
+     "high": 1508.5
+    },
+    "chinese": {
+     "rank": 8,
+     "score": 1555.6,
+     "votes": 3239,
+     "low": 1544.6,
+     "high": 1566.7
+    },
+    "qa": {
+     "rank": 16,
+     "score": 1483.6,
+     "votes": 44883,
+     "low": 1480.3,
+     "high": 1486.9
+    },
+    "webdev": {
+     "rank": 47,
+     "score": 1625.5,
+     "votes": 16669,
+     "low": 1619.5,
+     "high": 1631.5
+    },
+    "vision": {
+     "rank": 2,
+     "score": 1325.4,
+     "votes": 15279,
+     "low": 1318.6,
+     "high": 1332.1
+    }
+   },
+   "provider": "anthropic",
+   "modelId": "claude-fable-5",
+   "input": 10,
+   "output": 50,
+   "context": 1000000
+  },
+  {
+   "name": "Claude Fable 5.2 (Max)",
+   "organization": "anthropic",
+   "license": "Proprietary",
+   "company": "Anthropic",
+   "scores": {
+    "overall": {
+     "rank": 7,
+     "score": 1503.8,
+     "votes": 11701,
+     "low": 1496.9,
+     "high": 1510.7
+    },
+    "coding": {
+     "rank": 33,
+     "score": 1528.2,
+     "votes": 1720,
+     "low": 1513.6,
+     "high": 1542.8
+    },
+    "science": {
+     "rank": 3,
+     "score": 1540.1,
+     "votes": 1562,
+     "low": 1524.5,
+     "high": 1555.7
+    },
+    "office": {
+     "rank": 44,
+     "score": 1472.6,
+     "votes": 1795,
+     "low": 1458,
+     "high": 1487.2
+    },
+    "chinese": {
+     "rank": 18,
+     "score": 1544.4,
+     "votes": 856,
+     "low": 1523.5,
+     "high": 1565.4
+    },
+    "qa": {
+     "rank": 17,
+     "score": 1483.1,
+     "votes": 11701,
+     "low": 1477.3,
+     "high": 1488.9
+    },
+    "vision": {
+     "rank": 13,
+     "score": 1311.1,
+     "votes": 4977,
+     "low": 1301.2,
+     "high": 1321.1
+    }
+   },
+   "provider": "anthropic",
+   "modelId": "claude-fable-5-2",
+   "input": 8,
+   "output": 40,
+   "context": 1000000
+  },
+  {
+   "name": "Claude Opus 5.5 (High)",
+   "organization": "anthropic",
+   "license": "Proprietary",
+   "company": "Anthropic",
+   "scores": {
+    "overall": {
+     "rank": 8,
+     "score": 1503.1,
+     "votes": 25712,
+     "low": 1497.9,
+     "high": 1508.2
+    },
+    "coding": {
+     "rank": 16,
+     "score": 1540.2,
+     "votes": 5312,
+     "low": 1530.8,
+     "high": 1549.5
+    },
+    "science": {
+     "rank": 12,
+     "score": 1519.2,
+     "votes": 3732,
+     "low": 1508.3,
+     "high": 1530.2
+    },
+    "office": {
+     "rank": 13,
+     "score": 1494.3,
+     "votes": 4156,
+     "low": 1484.1,
+     "high": 1504.6
+    },
+    "chinese": {
+     "rank": 6,
+     "score": 1566.9,
+     "votes": 2093,
+     "low": 1552.6,
+     "high": 1581.3
+    },
+    "qa": {
+     "rank": 4,
+     "score": 1500.3,
+     "votes": 25712,
+     "low": 1496,
+     "high": 1504.7
+    },
+    "vision": {
+     "rank": 4,
+     "score": 1320.8,
+     "votes": 8556,
+     "low": 1312.8,
+     "high": 1328.9
+    }
+   },
+   "provider": "anthropic",
+   "modelId": "claude-opus-5-5",
+   "input": 4,
+   "output": 20,
+   "context": 1000000
+  },
+  {
+   "name": "Claude Opus 4.6 (High)",
+   "organization": "anthropic",
+   "license": "Proprietary",
+   "company": "Anthropic",
+   "scores": {
+    "overall": {
+     "rank": 9,
+     "score": 1502.9,
+     "votes": 83575,
+     "low": 1499.6,
+     "high": 1506.1
+    },
+    "coding": {
+     "rank": 9,
+     "score": 1547.3,
+     "votes": 21533,
+     "low": 1542,
+     "high": 1552.6
+    },
+    "science": {
+     "rank": 5,
+     "score": 1526.7,
+     "votes": 13798,
+     "low": 1520.7,
+     "high": 1532.7
+    },
+    "office": {
+     "rank": 10,
+     "score": 1499.4,
+     "votes": 16338,
+     "low": 1493.7,
+     "high": 1505.1
+    },
+    "chinese": {
+     "rank": 12,
+     "score": 1548.8,
+     "votes": 5773,
+     "low": 1540.1,
+     "high": 1557.5
+    },
+    "qa": {
+     "rank": 9,
+     "score": 1493.2,
+     "votes": 83250,
+     "low": 1490.6,
+     "high": 1495.8
+    },
+    "vision": {
+     "rank": 8,
+     "score": 1315.1,
+     "votes": 21887,
+     "low": 1308.8,
+     "high": 1321.3
+    }
+   },
+   "provider": "anthropic",
+   "modelId": "claude-opus-4-6",
+   "input": 5,
+   "output": 25,
+   "context": 1000000
+  },
+  {
+   "name": "Claude Opus 4.7 (High)",
+   "organization": "anthropic",
+   "license": "Proprietary",
+   "company": "Anthropic",
+   "scores": {
+    "overall": {
+     "rank": 10,
+     "score": 1501.3,
+     "votes": 63665,
+     "low": 1497.5,
+     "high": 1505
+    },
+    "coding": {
+     "rank": 6,
+     "score": 1551.1,
+     "votes": 18168,
+     "low": 1545.2,
+     "high": 1556.9
+    },
+    "science": {
+     "rank": 10,
+     "score": 1524.8,
+     "votes": 10753,
+     "low": 1518,
+     "high": 1531.6
+    },
+    "office": {
+     "rank": 5,
+     "score": 1508.4,
+     "votes": 12798,
+     "low": 1501.9,
+     "high": 1514.8
+    },
+    "chinese": {
+     "rank": 24,
+     "score": 1537.1,
+     "votes": 4014,
+     "low": 1527.1,
+     "high": 1547
+    },
+    "qa": {
+     "rank": 23,
+     "score": 1478.6,
+     "votes": 63573,
+     "low": 1475.6,
+     "high": 1481.7
+    },
+    "vision": {
+     "rank": 10,
+     "score": 1313.8,
+     "votes": 22331,
+     "low": 1307.4,
+     "high": 1320.2
+    }
+   },
+   "provider": "anthropic",
+   "modelId": "claude-opus-4-7",
+   "input": 5,
+   "output": 25,
+   "context": 1000000
+  },
+  {
+   "name": "Claude Fable 5.1 (Max)",
+   "organization": "anthropic",
+   "license": "Proprietary",
+   "company": "Anthropic",
+   "scores": {
+    "overall": {
+     "rank": 11,
+     "score": 1500.3,
+     "votes": 28335,
+     "low": 1495.3,
+     "high": 1505.2
+    },
+    "coding": {
+     "rank": 28,
+     "score": 1532.7,
+     "votes": 5212,
+     "low": 1523.7,
+     "high": 1541.7
+    },
+    "science": {
+     "rank": 6,
+     "score": 1526.5,
+     "votes": 4272,
+     "low": 1516.5,
+     "high": 1536.5
+    },
+    "office": {
+     "rank": 22,
+     "score": 1487.9,
+     "votes": 4736,
+     "low": 1478.6,
+     "high": 1497.3
+    },
+    "chinese": {
+     "rank": 5,
+     "score": 1568.1,
+     "votes": 2093,
+     "low": 1553.8,
+     "high": 1582.3
+    },
+    "qa": {
+     "rank": 6,
+     "score": 1496.3,
+     "votes": 28335,
+     "low": 1492.2,
+     "high": 1500.4
+    },
+    "webdev": {
+     "rank": 16,
+     "score": 1740.2,
+     "votes": 12821,
+     "low": 1733.3,
+     "high": 1747.1
+    },
+    "vision": {
+     "rank": 3,
+     "score": 1322.2,
+     "votes": 9375,
+     "low": 1314.8,
+     "high": 1329.6
+    }
+   },
+   "provider": "anthropic",
+   "modelId": "claude-fable-5-1",
+   "input": 10,
+   "output": 50,
+   "context": 1000000
+  },
+  {
+   "name": "Gemini 4 Hydrogen (xHigh)",
+   "organization": "google",
+   "license": "Proprietary",
+   "company": "Google",
+   "scores": {
+    "overall": {
+     "rank": 12,
+     "score": 1498.3,
+     "votes": 16636,
+     "low": 1492.3,
+     "high": 1504.3
+    },
+    "coding": {
+     "rank": 48,
+     "score": 1519.4,
+     "votes": 3305,
+     "low": 1508.1,
+     "high": 1530.7
+    },
+    "science": {
+     "rank": 17,
+     "score": 1515.8,
+     "votes": 1805,
+     "low": 1501.2,
+     "high": 1530.5
+    },
+    "office": {
+     "rank": 30,
+     "score": 1483.5,
+     "votes": 2264,
+     "low": 1470.4,
+     "high": 1496.7
+    },
+    "chinese": {
+     "rank": 7,
+     "score": 1565.2,
+     "votes": 1094,
+     "low": 1546.4,
+     "high": 1584
+    },
+    "qa": {
+     "rank": 7,
+     "score": 1495.5,
+     "votes": 16636,
+     "low": 1490.4,
+     "high": 1500.7
+    },
+    "webdev": {
+     "rank": 21,
+     "score": 1698,
+     "votes": 5189,
+     "low": 1688.7,
+     "high": 1707.4
+    }
+   },
+   "provider": "google",
+   "modelId": "gemini-4-hydrogen",
+   "input": 1.5,
+   "output": 7.5,
+   "context": 1048576
+  },
+  {
+   "name": "Gemini 3.8 Flash (High)",
+   "organization": "google",
+   "license": "Proprietary",
+   "company": "Google",
+   "scores": {
+    "overall": {
+     "rank": 13,
+     "score": 1498.1,
+     "votes": 137150,
+     "low": 1494.6,
+     "high": 1501.5
+    },
+    "coding": {
+     "rank": 32,
+     "score": 1528.7,
+     "votes": 30391,
+     "low": 1523.6,
+     "high": 1533.8
+    },
+    "science": {
+     "rank": 18,
+     "score": 1515.2,
+     "votes": 17307,
+     "low": 1509,
+     "high": 1521.3
+    },
+    "office": {
+     "rank": 18,
+     "score": 1489.3,
+     "votes": 19919,
+     "low": 1483.5,
+     "high": 1495.1
+    },
+    "chinese": {
+     "rank": 11,
+     "score": 1549.2,
+     "votes": 10076,
+     "low": 1541.3,
+     "high": 1557.1
+    },
+    "qa": {
+     "rank": 50,
+     "score": 1464.8,
+     "votes": 137150,
+     "low": 1462,
+     "high": 1467.5
+    },
+    "webdev": {
+     "rank": 62,
+     "score": 1585.2,
+     "votes": 17993,
+     "low": 1579.3,
+     "high": 1591.2
+    },
+    "vision": {
+     "rank": 6,
+     "score": 1318.5,
+     "votes": 16934,
+     "low": 1312.1,
+     "high": 1324.9
+    }
+   },
+   "provider": "google",
+   "modelId": "gemini-3.8-flash",
+   "input": 1.5,
+   "output": 7.5,
+   "context": 1048576
+  },
+  {
+   "name": "Muse Spark 1.3 (Max)",
+   "organization": "meta",
+   "license": "Proprietary",
+   "company": "Meta",
+   "scores": {
+    "overall": {
+     "rank": 14,
+     "score": 1497.9,
+     "votes": 42087,
+     "low": 1493.5,
+     "high": 1502.3
+    },
+    "coding": {
+     "rank": 21,
+     "score": 1536,
+     "votes": 9806,
+     "low": 1528.9,
+     "high": 1543.1
+    },
+    "science": {
+     "rank": 23,
+     "score": 1510.8,
+     "votes": 5979,
+     "low": 1502.1,
+     "high": 1519.5
+    },
+    "office": {
+     "rank": 6,
+     "score": 1502.2,
+     "votes": 6915,
+     "low": 1494.1,
+     "high": 1510.3
+    },
+    "chinese": {
+     "rank": 28,
+     "score": 1532.2,
+     "votes": 3071,
+     "low": 1520.6,
+     "high": 1543.8
+    },
+    "qa": {
+     "rank": 20,
+     "score": 1480.1,
+     "votes": 42087,
+     "low": 1476.4,
+     "high": 1483.7
+    },
+    "webdev": {
+     "rank": 37,
+     "score": 1651.7,
+     "votes": 16284,
+     "low": 1645.5,
+     "high": 1657.8
+    },
+    "vision": {
+     "rank": 14,
+     "score": 1308.8,
+     "votes": 13748,
+     "low": 1302.2,
+     "high": 1315.5
+    }
+   },
+   "provider": "meta",
+   "modelId": "muse-spark-1.3",
+   "input": 1.25,
+   "output": 4.25,
+   "context": 1048576
+  },
+  {
+   "name": "Gemini Helium (xHigh)",
+   "organization": "google",
+   "license": "Proprietary",
+   "company": "Google",
+   "scores": {
+    "overall": {
+     "rank": 15,
+     "score": 1496.2,
+     "votes": 5494,
+     "low": 1486.6,
+     "high": 1505.8
+    },
+    "coding": {
+     "rank": 13,
+     "score": 1545.3,
+     "votes": 858,
+     "low": 1524.3,
+     "high": 1566.4
+    },
+    "science": {
+     "rank": 22,
+     "score": 1513.8,
+     "votes": 439,
+     "low": 1485.8,
+     "high": 1541.7
+    },
+    "office": {
+     "rank": 70,
+     "score": 1459.2,
+     "votes": 634,
+     "low": 1435.4,
+     "high": 1483.1
+    },
+    "chinese": {
+     "rank": 9,
+     "score": 1551.7,
+     "votes": 398,
+     "low": 1522.6,
+     "high": 1580.9
+    },
+    "qa": {
+     "rank": 5,
+     "score": 1499.8,
+     "votes": 5494,
+     "low": 1491.8,
+     "high": 1507.7
+    },
+    "webdev": {
+     "rank": 13,
+     "score": 1754.4,
+     "votes": 3089,
+     "low": 1740.6,
+     "high": 1768.2
+    }
+   },
+   "provider": "google",
+   "modelId": "gemini-helium",
+   "input": 1.5,
+   "output": 7.5,
+   "context": 1048576
+  },
+  {
+   "name": "Claude Opus 4.6",
+   "organization": "anthropic",
+   "license": "Proprietary",
+   "company": "Anthropic",
+   "scores": {
+    "overall": {
+     "rank": 16,
+     "score": 1496.1,
+     "votes": 88387,
+     "low": 1492.9,
+     "high": 1499.3
+    },
+    "coding": {
+     "rank": 11,
+     "score": 1546.4,
+     "votes": 24292,
+     "low": 1541.3,
+     "high": 1551.5
+    },
+    "science": {
+     "rank": 13,
+     "score": 1518.4,
+     "votes": 14627,
+     "low": 1512.5,
+     "high": 1524.3
+    },
+    "office": {
+     "rank": 9,
+     "score": 1499.5,
+     "votes": 17408,
+     "low": 1494,
+     "high": 1505.1
+    },
+    "chinese": {
+     "rank": 19,
+     "score": 1542.2,
+     "votes": 6015,
+     "low": 1533.7,
+     "high": 1550.6
+    },
+    "qa": {
+     "rank": 11,
+     "score": 1488.3,
+     "votes": 88016,
+     "low": 1485.7,
+     "high": 1490.9
+    },
+    "vision": {
+     "rank": 12,
+     "score": 1312.3,
+     "votes": 26322,
+     "low": 1306.3,
+     "high": 1318.4
+    }
+   },
+   "provider": "anthropic",
+   "modelId": "claude-opus-4-6",
+   "input": 5,
+   "output": 25,
+   "context": 1000000
+  },
+  {
+   "name": "Claude Opus 5.6 (Medium)",
+   "organization": "anthropic",
+   "license": "Proprietary",
+   "company": "Anthropic",
+   "scores": {
+    "overall": {
+     "rank": 17,
+     "score": 1494.6,
+     "votes": 4625,
+     "low": 1484.8,
+     "high": 1504.4
+    },
+    "coding": {
+     "rank": 22,
+     "score": 1534.6,
+     "votes": 781,
+     "low": 1512.4,
+     "high": 1556.8
+    },
+    "science": {
+     "rank": 7,
+     "score": 1525.4,
+     "votes": 244,
+     "low": 1487.8,
+     "high": 1563
+    },
+    "office": {
+     "rank": 65,
+     "score": 1461.6,
+     "votes": 461,
+     "low": 1433.9,
+     "high": 1489.3
+    },
+    "chinese": {
+     "rank": 17,
+     "score": 1545.3,
+     "votes": 293,
+     "low": 1510.8,
+     "high": 1579.9
+    },
+    "qa": {
+     "rank": 30,
+     "score": 1476,
+     "votes": 4625,
+     "low": 1467.7,
+     "high": 1484.3
+    }
+   },
+   "provider": "anthropic",
+   "modelId": "claude-opus-5-6",
+   "input": 4,
+   "output": 20,
+   "context": 1000000
+  },
+  {
+   "name": "Muse Spark 1.2 (xHigh)",
+   "organization": "meta",
+   "license": "Proprietary",
+   "company": "Meta",
+   "scores": {
+    "overall": {
+     "rank": 18,
+     "score": 1494.5,
+     "votes": 26119,
+     "low": 1489.4,
+     "high": 1499.5
+    },
+    "coding": {
+     "rank": 15,
+     "score": 1541.1,
+     "votes": 6004,
+     "low": 1532.3,
+     "high": 1549.9
+    },
+    "science": {
+     "rank": 16,
+     "score": 1516.6,
+     "votes": 3651,
+     "low": 1505.9,
+     "high": 1527.4
+    },
+    "office": {
+     "rank": 8,
+     "score": 1500.7,
+     "votes": 4253,
+     "low": 1490.6,
+     "high": 1510.7
+    },
+    "chinese": {
+     "rank": 40,
+     "score": 1521.5,
+     "votes": 1977,
+     "low": 1507.3,
+     "high": 1535.7
+    },
+    "qa": {
+     "rank": 26,
+     "score": 1477.8,
+     "votes": 26119,
+     "low": 1473.5,
+     "high": 1482
+    },
+    "vision": {
+     "rank": 20,
+     "score": 1303.4,
+     "votes": 1893,
+     "low": 1288.9,
+     "high": 1317.8
+    }
+   },
+   "provider": "meta",
+   "modelId": "muse-spark-1.2",
+   "input": 1.25,
+   "output": 4.25,
+   "context": 1048576
+  },
+  {
+   "name": "Claude Opus 4.7",
+   "organization": "anthropic",
+   "license": "Proprietary",
+   "company": "Anthropic",
+   "scores": {
+    "overall": {
+     "rank": 19,
+     "score": 1494,
+     "votes": 64660,
+     "low": 1490.2,
+     "high": 1497.8
+    },
+    "coding": {
+     "rank": 10,
+     "score": 1546.7,
+     "votes": 18373,
+     "low": 1540.9,
+     "high": 1552.5
+    },
+    "science": {
+     "rank": 21,
+     "score": 1514,
+     "votes": 10898,
+     "low": 1507.2,
+     "high": 1520.8
+    },
+    "office": {
+     "rank": 12,
+     "score": 1494.8,
+     "votes": 12945,
+     "low": 1488.4,
+     "high": 1501.3
+    },
+    "chinese": {
+     "rank": 26,
+     "score": 1533.7,
+     "votes": 3982,
+     "low": 1523.6,
+     "high": 1543.8
+    },
+    "qa": {
+     "rank": 28,
+     "score": 1476.3,
+     "votes": 64563,
+     "low": 1473.2,
+     "high": 1479.4
+    },
+    "vision": {
+     "rank": 9,
+     "score": 1314.5,
+     "votes": 27473,
+     "low": 1308.7,
+     "high": 1320.3
+    }
+   },
+   "provider": "anthropic",
+   "modelId": "claude-opus-4-7",
+   "input": 5,
+   "output": 25,
+   "context": 1000000
+  },
+  {
+   "name": "Claude Sonnet 5.6 (Medium)",
+   "organization": "anthropic",
+   "license": "Proprietary",
+   "company": "Anthropic",
+   "scores": {
+    "overall": {
+     "rank": 20,
+     "score": 1493.4,
+     "votes": 4610,
+     "low": 1483.7,
+     "high": 1503.2
+    },
+    "coding": {
+     "rank": 26,
+     "score": 1532.9,
+     "votes": 804,
+     "low": 1510.6,
+     "high": 1555.1
+    },
+    "science": {
+     "rank": 29,
+     "score": 1500.3,
+     "votes": 247,
+     "low": 1462.9,
+     "high": 1537.7
+    },
+    "office": {
+     "rank": 67,
+     "score": 1459.8,
+     "votes": 463,
+     "low": 1432.9,
+     "high": 1486.8
+    },
+    "chinese": {
+     "rank": 14,
+     "score": 1548,
+     "votes": 324,
+     "low": 1516.2,
+     "high": 1579.7
+    },
+    "qa": {
+     "rank": 42,
+     "score": 1470,
+     "votes": 4610,
+     "low": 1461.8,
+     "high": 1478.2
+    }
+   },
+   "provider": "anthropic",
+   "modelId": "claude-sonnet-5-6",
+   "input": 2,
+   "output": 10,
+   "context": 1000000
+  },
+  {
+   "name": "Muse Spark 1.1",
+   "organization": "meta",
+   "license": "Proprietary",
+   "company": "Meta",
+   "scores": {
+    "overall": {
+     "rank": 21,
+     "score": 1491.4,
+     "votes": 44911,
+     "low": 1487.2,
+     "high": 1495.6
+    },
+    "coding": {
+     "rank": 23,
+     "score": 1534.4,
+     "votes": 12318,
+     "low": 1528.1,
+     "high": 1540.8
+    },
+    "science": {
+     "rank": 28,
+     "score": 1502.9,
+     "votes": 7477,
+     "low": 1495.4,
+     "high": 1510.5
+    },
+    "office": {
+     "rank": 15,
+     "score": 1490.7,
+     "votes": 8576,
+     "low": 1483.5,
+     "high": 1497.9
+    },
+    "chinese": {
+     "rank": 30,
+     "score": 1530.3,
+     "votes": 3444,
+     "low": 1519.4,
+     "high": 1541.1
+    },
+    "qa": {
+     "rank": 53,
+     "score": 1464.3,
+     "votes": 44911,
+     "low": 1460.8,
+     "high": 1467.8
+    },
+    "vision": {
+     "rank": 34,
+     "score": 1291.3,
+     "votes": 13181,
+     "low": 1284.6,
+     "high": 1298
+    }
+   },
+   "provider": "meta",
+   "modelId": "muse-spark-1.1",
+   "input": 1.25,
+   "output": 4.25,
+   "context": 1048576
+  },
+  {
+   "name": "Gemini 3.7 Flash (High)",
+   "organization": "google",
+   "license": "Proprietary",
+   "company": "Google",
+   "scores": {
+    "overall": {
+     "rank": 22,
+     "score": 1490.4,
+     "votes": 32702,
+     "low": 1485.7,
+     "high": 1495.1
+    },
+    "coding": {
+     "rank": 42,
+     "score": 1521.4,
+     "votes": 8764,
+     "low": 1514.1,
+     "high": 1528.7
+    },
+    "science": {
+     "rank": 20,
+     "score": 1514.9,
+     "votes": 5438,
+     "low": 1506.2,
+     "high": 1523.7
+    },
+    "office": {
+     "rank": 24,
+     "score": 1487.1,
+     "votes": 5922,
+     "low": 1478.6,
+     "high": 1495.6
+    },
+    "chinese": {
+     "rank": 10,
+     "score": 1550.3,
+     "votes": 2524,
+     "low": 1537.7,
+     "high": 1562.8
+    },
+    "qa": {
+     "rank": 27,
+     "score": 1477,
+     "votes": 32702,
+     "low": 1473.1,
+     "high": 1480.9
+    },
+    "webdev": {
+     "rank": 60,
+     "score": 1589.3,
+     "votes": 14304,
+     "low": 1582.9,
+     "high": 1595.8
+    },
+    "vision": {
+     "rank": 11,
+     "score": 1313,
+     "votes": 6654,
+     "low": 1304.5,
+     "high": 1321.4
+    }
+   },
+   "provider": null,
+   "modelId": null,
+   "input": null,
+   "output": null,
+   "context": null
+  },
+  {
+   "name": "Claude Opus 5 (High)",
+   "organization": "anthropic",
+   "license": "Proprietary",
+   "company": "Anthropic",
+   "scores": {
+    "overall": {
+     "rank": 23,
+     "score": 1489.6,
+     "votes": 72615,
+     "low": 1486,
+     "high": 1493.3
+    },
+    "coding": {
+     "rank": 27,
+     "score": 1532.7,
+     "votes": 18469,
+     "low": 1526.8,
+     "high": 1538.6
+    },
+    "science": {
+     "rank": 24,
+     "score": 1510.3,
+     "votes": 12280,
+     "low": 1503.6,
+     "high": 1516.9
+    },
+    "office": {
+     "rank": 25,
+     "score": 1486,
+     "votes": 13610,
+     "low": 1479.6,
+     "high": 1492.5
+    },
+    "chinese": {
+     "rank": 13,
+     "score": 1548.5,
+     "votes": 5663,
+     "low": 1539.5,
+     "high": 1557.6
+    },
+    "qa": {
+     "rank": 25,
+     "score": 1478.2,
+     "votes": 72615,
+     "low": 1475.3,
+     "high": 1481.1
+    },
+    "webdev": {
+     "rank": 34,
+     "score": 1656.7,
+     "votes": 26412,
+     "low": 1651.5,
+     "high": 1662
+    },
+    "vision": {
+     "rank": 7,
+     "score": 1317.7,
+     "votes": 19012,
+     "low": 1311.4,
+     "high": 1324
+    }
+   },
+   "provider": "anthropic",
+   "modelId": "claude-opus-5",
+   "input": 5,
+   "output": 25,
+   "context": 1000000
+  },
+  {
+   "name": "Muse Spark",
+   "organization": "meta",
+   "license": "Proprietary",
+   "company": "Meta",
+   "scores": {
+    "overall": {
+     "rank": 24,
+     "score": 1489.6,
+     "votes": 13898,
+     "low": 1483.8,
+     "high": 1495.4
+    },
+    "coding": {
+     "rank": 31,
+     "score": 1528.9,
+     "votes": 3861,
+     "low": 1518.9,
+     "high": 1538.9
+    },
+    "science": {
+     "rank": 39,
+     "score": 1495.8,
+     "votes": 2321,
+     "low": 1483.2,
+     "high": 1508.4
+    },
+    "office": {
+     "rank": 19,
+     "score": 1488.8,
+     "votes": 2830,
+     "low": 1477.2,
+     "high": 1500.4
+    },
+    "chinese": {
+     "rank": 38,
+     "score": 1523.8,
+     "votes": 963,
+     "low": 1503.7,
+     "high": 1543.9
+    },
+    "qa": {
+     "rank": 44,
+     "score": 1468.7,
+     "votes": 13881,
+     "low": 1463.3,
+     "high": 1474.2
+    },
+    "vision": {
+     "rank": 17,
+     "score": 1306.1,
+     "votes": 5793,
+     "low": 1297.2,
+     "high": 1315.1
+    }
+   },
+   "provider": null,
+   "modelId": null,
+   "input": null,
+   "output": null,
+   "context": null
+  },
+  {
+   "name": "Claude Opus 5 (Max)",
+   "organization": "anthropic",
+   "license": "Proprietary",
+   "company": "Anthropic",
+   "scores": {
+    "overall": {
+     "rank": 25,
+     "score": 1488.3,
+     "votes": 35220,
+     "low": 1483.5,
+     "high": 1493
+    },
+    "coding": {
+     "rank": 36,
+     "score": 1527.1,
+     "votes": 8694,
+     "low": 1519.7,
+     "high": 1534.4
+    },
+    "science": {
+     "rank": 19,
+     "score": 1515,
+     "votes": 5818,
+     "low": 1506.5,
+     "high": 1523.6
+    },
+    "office": {
+     "rank": 33,
+     "score": 1482.2,
+     "votes": 6539,
+     "low": 1474,
+     "high": 1490.5
+    },
+    "chinese": {
+     "rank": 16,
+     "score": 1545.5,
+     "votes": 2700,
+     "low": 1533.1,
+     "high": 1557.8
+    },
+    "qa": {
+     "rank": 12,
+     "score": 1488.2,
+     "votes": 35220,
+     "low": 1484.5,
+     "high": 1492
+    },
+    "webdev": {
+     "rank": 25,
+     "score": 1691.8,
+     "votes": 19255,
+     "low": 1685.7,
+     "high": 1697.8
+    }
+   },
+   "provider": "anthropic",
+   "modelId": "claude-opus-5",
+   "input": 5,
+   "output": 25,
+   "context": 1000000
+  },
+  {
+   "name": "Kimi K3 (Max)",
+   "organization": "moonshot",
+   "license": "Kimi K3 license",
+   "company": "Moonshot AI",
+   "scores": {
+    "overall": {
+     "rank": 26,
+     "score": 1487.6,
+     "votes": 54878,
+     "low": 1483.7,
+     "high": 1491.5
+    },
+    "coding": {
+     "rank": 19,
+     "score": 1536.9,
+     "votes": 12785,
+     "low": 1530.7,
+     "high": 1543.1
+    },
+    "science": {
+     "rank": 14,
+     "score": 1516.9,
+     "votes": 7779,
+     "low": 1509.4,
+     "high": 1524.4
+    },
+    "office": {
+     "rank": 21,
+     "score": 1488.6,
+     "votes": 9362,
+     "low": 1481.6,
+     "high": 1495.5
+    },
+    "chinese": {
+     "rank": 21,
+     "score": 1541.2,
+     "votes": 3828,
+     "low": 1530.8,
+     "high": 1551.6
+    },
+    "qa": {
+     "rank": 41,
+     "score": 1470.2,
+     "votes": 54878,
+     "low": 1467.1,
+     "high": 1473.2
+    },
+    "webdev": {
+     "rank": 32,
+     "score": 1658.7,
+     "votes": 25762,
+     "low": 1653.4,
+     "high": 1664
+    },
+    "vision": {
+     "rank": 25,
+     "score": 1297.5,
+     "votes": 26494,
+     "low": 1291.9,
+     "high": 1303.2
+    }
+   },
+   "provider": "moonshotai",
+   "modelId": "kimi-k3",
+   "input": 3,
+   "output": 15,
+   "context": 1048576
+  },
+  {
+   "name": "Gemini 3.1 Pro Preview",
+   "organization": "google",
+   "license": "Proprietary",
+   "company": "Google",
+   "scores": {
+    "overall": {
+     "rank": 27,
+     "score": 1486.9,
+     "votes": 130920,
+     "low": 1484,
+     "high": 1489.9
+    },
+    "coding": {
+     "rank": 44,
+     "score": 1520.4,
+     "votes": 35712,
+     "low": 1516,
+     "high": 1524.9
+    },
+    "science": {
+     "rank": 26,
+     "score": 1509.8,
+     "votes": 21675,
+     "low": 1504.7,
+     "high": 1514.9
+    },
+    "office": {
+     "rank": 36,
+     "score": 1477.9,
+     "votes": 25317,
+     "low": 1473,
+     "high": 1482.8
+    },
+    "chinese": {
+     "rank": 31,
+     "score": 1528,
+     "votes": 8934,
+     "low": 1520.8,
+     "high": 1535.1
+    },
+    "qa": {
+     "rank": 36,
+     "score": 1472.2,
+     "votes": 130582,
+     "low": 1469.9,
+     "high": 1474.4
+    },
+    "vision": {
+     "rank": 27,
+     "score": 1296.9,
+     "votes": 47599,
+     "low": 1292.1,
+     "high": 1301.8
+    }
+   },
+   "provider": "google",
+   "modelId": "gemini-3.1-pro-preview",
+   "input": 2,
+   "output": 12,
+   "context": 1048576
+  },
+  {
+   "name": "Gemini 3 Pro",
+   "organization": "google",
+   "license": "Proprietary",
+   "company": "Google",
+   "scores": {
+    "overall": {
+     "rank": 28,
+     "score": 1485.6,
+     "votes": 41694,
+     "low": 1481.8,
+     "high": 1489.4
+    },
+    "coding": {
+     "rank": 53,
+     "score": 1516.8,
+     "votes": 8763,
+     "low": 1509.9,
+     "high": 1523.8
+    },
+    "science": {
+     "rank": 34,
+     "score": 1497.8,
+     "votes": 6897,
+     "low": 1490.1,
+     "high": 1505.6
+    },
+    "office": {
+     "rank": 42,
+     "score": 1474.1,
+     "votes": 7704,
+     "low": 1466.8,
+     "high": 1481.5
+    },
+    "chinese": {
+     "rank": 41,
+     "score": 1521.2,
+     "votes": 3417,
+     "low": 1510.7,
+     "high": 1531.7
+    },
+    "qa": {
+     "rank": 18,
+     "score": 1481.6,
+     "votes": 40764,
+     "low": 1478.2,
+     "high": 1485
+    },
+    "vision": {
+     "rank": 19,
+     "score": 1305,
+     "votes": 13401,
+     "low": 1297.7,
+     "high": 1312.4
+    }
+   },
+   "provider": null,
+   "modelId": null,
+   "input": null,
+   "output": null,
+   "context": null
+  },
+  {
+   "name": "GPT-5.6 Sol (xHigh)",
+   "organization": "openai",
+   "license": "Proprietary",
+   "company": "OpenAI",
+   "scores": {
+    "overall": {
+     "rank": 29,
+     "score": 1485.2,
+     "votes": 43319,
+     "low": 1481,
+     "high": 1489.5
+    },
+    "coding": {
+     "rank": 25,
+     "score": 1533,
+     "votes": 11414,
+     "low": 1526.4,
+     "high": 1539.6
+    },
+    "science": {
+     "rank": 44,
+     "score": 1492,
+     "votes": 6994,
+     "low": 1484.2,
+     "high": 1499.8
+    },
+    "office": {
+     "rank": 23,
+     "score": 1487.2,
+     "votes": 7955,
+     "low": 1479.7,
+     "high": 1494.7
+    },
+    "chinese": {
+     "rank": 23,
+     "score": 1539.2,
+     "votes": 3263,
+     "low": 1528.2,
+     "high": 1550.3
+    },
+    "qa": {
+     "rank": 29,
+     "score": 1476.1,
+     "votes": 43319,
+     "low": 1472.8,
+     "high": 1479.5
+    },
+    "vision": {
+     "rank": 42,
+     "score": 1281.8,
+     "votes": 12128,
+     "low": 1274.8,
+     "high": 1288.8
+    }
+   },
+   "provider": "openai",
+   "modelId": "gpt-5.6-sol",
+   "input": 5,
+   "output": 30,
+   "context": 1050000
+  },
+  {
+   "name": "Qwen3.8-Max",
+   "organization": "alibaba",
+   "license": "Proprietary",
+   "company": "Alibaba",
+   "scores": {
+    "overall": {
+     "rank": 30,
+     "score": 1484.7,
+     "votes": 52192,
+     "low": 1480.6,
+     "high": 1488.8
+    },
+    "coding": {
+     "rank": 37,
+     "score": 1524.4,
+     "votes": 12989,
+     "low": 1518.1,
+     "high": 1530.7
+    },
+    "science": {
+     "rank": 15,
+     "score": 1516.7,
+     "votes": 7153,
+     "low": 1508.8,
+     "high": 1524.6
+    },
+    "office": {
+     "rank": 29,
+     "score": 1484.3,
+     "votes": 8583,
+     "low": 1477,
+     "high": 1491.6
+    },
+    "chinese": {
+     "rank": 20,
+     "score": 1541.6,
+     "votes": 3747,
+     "low": 1531,
+     "high": 1552.3
+    },
+    "qa": {
+     "rank": 34,
+     "score": 1473.5,
+     "votes": 52192,
+     "low": 1470.2,
+     "high": 1476.9
+    },
+    "webdev": {
+     "rank": 30,
+     "score": 1670.5,
+     "votes": 3328,
+     "low": 1658.3,
+     "high": 1682.6
+    },
+    "vision": {
+     "rank": 18,
+     "score": 1306.1,
+     "votes": 12228,
+     "low": 1299.3,
+     "high": 1312.9
+    }
+   },
+   "provider": "alibaba",
+   "modelId": "qwen3.8-max",
+   "input": 2,
+   "output": 6,
+   "context": 1000000
+  },
+  {
+   "name": "Gemini 3.6 Flash (High)",
+   "organization": "google",
+   "license": "Proprietary",
+   "company": "Google",
+   "scores": {
+    "overall": {
+     "rank": 31,
+     "score": 1482.7,
+     "votes": 34926,
+     "low": 1478.3,
+     "high": 1487.2
+    },
+    "coding": {
+     "rank": 51,
+     "score": 1518.1,
+     "votes": 9998,
+     "low": 1511.3,
+     "high": 1525
+    },
+    "science": {
+     "rank": 40,
+     "score": 1495.2,
+     "votes": 5588,
+     "low": 1486.8,
+     "high": 1503.5
+    },
+    "office": {
+     "rank": 41,
+     "score": 1474.2,
+     "votes": 6610,
+     "low": 1466.3,
+     "high": 1482.1
+    },
+    "chinese": {
+     "rank": 25,
+     "score": 1534.3,
+     "votes": 2492,
+     "low": 1522.1,
+     "high": 1546.5
+    },
+    "qa": {
+     "rank": 35,
+     "score": 1472.6,
+     "votes": 34926,
+     "low": 1469,
+     "high": 1476.3
+    },
+    "vision": {
+     "rank": 26,
+     "score": 1297.3,
+     "votes": 10157,
+     "low": 1289.9,
+     "high": 1304.7
+    }
+   },
+   "provider": "google",
+   "modelId": "gemini-3.6-flash",
+   "input": 1.5,
+   "output": 7.5,
+   "context": 1048576
+  },
+  {
+   "name": "Claude Opus 4.8 (High)",
+   "organization": "anthropic",
+   "license": "Proprietary",
+   "company": "Anthropic",
+   "scores": {
+    "overall": {
+     "rank": 32,
+     "score": 1482.2,
+     "votes": 62477,
+     "low": 1478.4,
+     "high": 1486.1
+    },
+    "coding": {
+     "rank": 24,
+     "score": 1533.8,
+     "votes": 17012,
+     "low": 1528,
+     "high": 1539.6
+    },
+    "science": {
+     "rank": 27,
+     "score": 1504.1,
+     "votes": 10105,
+     "low": 1497.4,
+     "high": 1510.8
+    },
+    "office": {
+     "rank": 20,
+     "score": 1488.6,
+     "votes": 12479,
+     "low": 1482.3,
+     "high": 1495
+    },
+    "chinese": {
+     "rank": 33,
+     "score": 1525.4,
+     "votes": 4128,
+     "low": 1515.7,
+     "high": 1535.2
+    },
+    "qa": {
+     "rank": 40,
+     "score": 1470.6,
+     "votes": 62423,
+     "low": 1467.5,
+     "high": 1473.7
+    },
+    "vision": {
+     "rank": 30,
+     "score": 1294.1,
+     "votes": 17940,
+     "low": 1287.9,
+     "high": 1300.4
+    }
+   },
+   "provider": "anthropic",
+   "modelId": "claude-opus-4-8",
+   "input": 5,
+   "output": 25,
+   "context": 1000000
+  },
+  {
+   "name": "GLM-5.3 (Max)",
+   "organization": "zai",
+   "license": "MIT",
+   "company": "Z.ai",
+   "scores": {
+    "overall": {
+     "rank": 33,
+     "score": 1481.8,
+     "votes": 45747,
+     "low": 1477.6,
+     "high": 1486.1
+    },
+    "coding": {
+     "rank": 41,
+     "score": 1521.7,
+     "votes": 9857,
+     "low": 1514.7,
+     "high": 1528.7
+    },
+    "science": {
+     "rank": 25,
+     "score": 1510.1,
+     "votes": 6824,
+     "low": 1502,
+     "high": 1518.1
+    },
+    "office": {
+     "rank": 38,
+     "score": 1476.1,
+     "votes": 7568,
+     "low": 1468.4,
+     "high": 1483.9
+    },
+    "chinese": {
+     "rank": 22,
+     "score": 1539.6,
+     "votes": 3343,
+     "low": 1528.3,
+     "high": 1551
+    },
+    "qa": {
+     "rank": 46,
+     "score": 1468,
+     "votes": 45747,
+     "low": 1464.5,
+     "high": 1471.5
+    },
+    "webdev": {
+     "rank": 48,
+     "score": 1619.9,
+     "votes": 16608,
+     "low": 1613.9,
+     "high": 1626
+    }
+   },
+   "provider": "zai",
+   "modelId": "glm-5.3",
+   "input": 1.4,
+   "output": 4.4,
+   "context": 1000000
+  },
+  {
+   "name": "GPT-6.1 Sol (Max)",
+   "organization": "openai",
+   "license": "Proprietary",
+   "company": "OpenAI",
+   "scores": {
+    "overall": {
+     "rank": 34,
+     "score": 1481.8,
+     "votes": 21765,
+     "low": 1476.4,
+     "high": 1487.3
+    },
+    "coding": {
+     "rank": 12,
+     "score": 1546.1,
+     "votes": 4411,
+     "low": 1536,
+     "high": 1556.2
+    },
+    "science": {
+     "rank": 43,
+     "score": 1492.8,
+     "votes": 3318,
+     "low": 1481.5,
+     "high": 1504.1
+    },
+    "office": {
+     "rank": 40,
+     "score": 1475.3,
+     "votes": 3424,
+     "low": 1464.2,
+     "high": 1486.5
+    },
+    "chinese": {
+     "rank": 32,
+     "score": 1527.2,
+     "votes": 1775,
+     "low": 1512.1,
+     "high": 1542.3
+    },
+    "qa": {
+     "rank": 37,
+     "score": 1471.6,
+     "votes": 21765,
+     "low": 1467.1,
+     "high": 1476
+    },
+    "webdev": {
+     "rank": 14,
+     "score": 1750.2,
+     "votes": 8788,
+     "low": 1742.2,
+     "high": 1758.2
+    },
+    "vision": {
+     "rank": 39,
+     "score": 1284.3,
+     "votes": 7271,
+     "low": 1275.9,
+     "high": 1292.8
+    }
+   },
+   "provider": "openai",
+   "modelId": "gpt-6.1-sol",
+   "input": 2,
+   "output": 10,
+   "context": 1050000
+  },
+  {
+   "name": "GPT-5.5 (High)",
+   "organization": "openai",
+   "license": "Proprietary",
+   "company": "OpenAI",
+   "scores": {
+    "overall": {
+     "rank": 35,
+     "score": 1481.2,
+     "votes": 67560,
+     "low": 1477.5,
+     "high": 1485
+    },
+    "coding": {
+     "rank": 50,
+     "score": 1518.6,
+     "votes": 18584,
+     "low": 1512.9,
+     "high": 1524.4
+    },
+    "science": {
+     "rank": 36,
+     "score": 1497.3,
+     "votes": 11268,
+     "low": 1490.7,
+     "high": 1503.9
+    },
+    "office": {
+     "rank": 16,
+     "score": 1490.2,
+     "votes": 13409,
+     "low": 1483.9,
+     "high": 1496.6
+    },
+    "chinese": {
+     "rank": 53,
+     "score": 1513.8,
+     "votes": 4262,
+     "low": 1504.1,
+     "high": 1523.6
+    },
+    "qa": {
+     "rank": 14,
+     "score": 1485.3,
+     "votes": 67514,
+     "low": 1482.4,
+     "high": 1488.2
+    },
+    "vision": {
+     "rank": 29,
+     "score": 1294.9,
+     "votes": 27948,
+     "low": 1289.4,
+     "high": 1300.5
+    }
+   },
+   "provider": "openai",
+   "modelId": "gpt-5.5",
+   "input": 5,
+   "output": 30,
+   "context": 1050000
+  },
+  {
+   "name": "Kimi K3.1 Pro (Max)",
+   "organization": "moonshot",
+   "license": "Kimi K3.1 Pro License",
+   "company": "Moonshot AI",
+   "scores": {
+    "overall": {
+     "rank": 36,
+     "score": 1481.1,
+     "votes": 16655,
+     "low": 1474.9,
+     "high": 1487.2
+    },
+    "coding": {
+     "rank": 14,
+     "score": 1542.1,
+     "votes": 3352,
+     "low": 1530.8,
+     "high": 1553.4
+    },
+    "science": {
+     "rank": 31,
+     "score": 1499.7,
+     "votes": 1904,
+     "low": 1485.6,
+     "high": 1513.9
+    },
+    "office": {
+     "rank": 14,
+     "score": 1493.2,
+     "votes": 2230,
+     "low": 1479.9,
+     "high": 1506.5
+    },
+    "chinese": {
+     "rank": 35,
+     "score": 1524.6,
+     "votes": 1120,
+     "low": 1506.4,
+     "high": 1542.9
+    },
+    "qa": {
+     "rank": 22,
+     "score": 1478.9,
+     "votes": 16655,
+     "low": 1473.9,
+     "high": 1483.9
+    },
+    "webdev": {
+     "rank": 27,
+     "score": 1681.8,
+     "votes": 8588,
+     "low": 1674,
+     "high": 1689.5
+    }
+   },
+   "provider": "moonshotai",
+   "modelId": "kimi-k3.1-pro",
+   "input": 2,
+   "output": 10,
+   "context": 1048576
+  },
+  {
+   "name": "MiMo-V2.6-Pro",
+   "organization": "xiaomi",
+   "license": "MIT",
+   "company": "Xiaomi",
+   "scores": {
+    "overall": {
+     "rank": 37,
+     "score": 1480.7,
+     "votes": 4018,
+     "low": 1471.1,
+     "high": 1490.2
+    },
+    "coding": {
+     "rank": 17,
+     "score": 1539.4,
+     "votes": 1068,
+     "low": 1521.2,
+     "high": 1557.6
+    },
+    "science": {
+     "rank": 35,
+     "score": 1497.7,
+     "votes": 584,
+     "low": 1473.4,
+     "high": 1522
+    },
+    "chinese": {
+     "rank": 60,
+     "score": 1506.3,
+     "votes": 286,
+     "low": 1472.6,
+     "high": 1539.9
+    },
+    "qa": {
+     "rank": 13,
+     "score": 1485.5,
+     "votes": 4018,
+     "low": 1477.5,
+     "high": 1493.6
+    },
+    "webdev": {
+     "rank": 46,
+     "score": 1626.9,
+     "votes": 13669,
+     "low": 1620.3,
+     "high": 1633.4
+    },
+    "vision": {
+     "rank": 55,
+     "score": 1266.4,
+     "votes": 1776,
+     "low": 1251.8,
+     "high": 1281.1
+    }
+   },
+   "provider": "xiaomi",
+   "modelId": "mimo-v2.6-pro",
+   "input": 0.435,
+   "output": 0.87,
+   "context": 1048576
+  },
+  {
+   "name": "Gemini 3.5 Flash (High)",
+   "organization": "google",
+   "license": "Proprietary",
+   "company": "Google",
+   "scores": {
+    "overall": {
+     "rank": 38,
+     "score": 1477.9,
+     "votes": 46999,
+     "low": 1474,
+     "high": 1481.8
+    },
+    "science": {
+     "rank": 48,
+     "score": 1490.1,
+     "votes": 7744,
+     "low": 1482.8,
+     "high": 1497.4
+    },
+    "office": {
+     "rank": 53,
+     "score": 1467.6,
+     "votes": 9117,
+     "low": 1460.7,
+     "high": 1474.6
+    },
+    "chinese": {
+     "rank": 52,
+     "score": 1514.3,
+     "votes": 3391,
+     "low": 1503.5,
+     "high": 1525.1
+    },
+    "qa": {
+     "rank": 24,
+     "score": 1478.5,
+     "votes": 46999,
+     "low": 1475.2,
+     "high": 1481.9
+    },
+    "vision": {
+     "rank": 15,
+     "score": 1307.4,
+     "votes": 15096,
+     "low": 1300.9,
+     "high": 1313.9
+    }
+   },
+   "provider": null,
+   "modelId": null,
+   "input": null,
+   "output": null,
+   "context": null
+  },
+  {
+   "name": "GPT-6 Astra (Max)",
+   "organization": "openai",
+   "license": "Proprietary",
+   "company": "OpenAI",
+   "scores": {
+    "overall": {
+     "rank": 39,
+     "score": 1477.6,
+     "votes": 26899,
+     "low": 1472.7,
+     "high": 1482.5
+    },
+    "coding": {
+     "rank": 8,
+     "score": 1549.6,
+     "votes": 5790,
+     "low": 1541,
+     "high": 1558.3
+    },
+    "science": {
+     "rank": 51,
+     "score": 1489,
+     "votes": 4129,
+     "low": 1478.9,
+     "high": 1499.1
+    },
+    "office": {
+     "rank": 31,
+     "score": 1483,
+     "votes": 4424,
+     "low": 1473.2,
+     "high": 1492.8
+    },
+    "chinese": {
+     "rank": 42,
+     "score": 1520.7,
+     "votes": 2028,
+     "low": 1506.9,
+     "high": 1534.5
+    },
+    "qa": {
+     "rank": 39,
+     "score": 1471,
+     "votes": 26899,
+     "low": 1466.9,
+     "high": 1475.1
+    },
+    "webdev": {
+     "rank": 9,
+     "score": 1765.8,
+     "votes": 11328,
+     "low": 1758.4,
+     "high": 1773.3
+    },
+    "vision": {
+     "rank": 43,
+     "score": 1281.3,
+     "votes": 8572,
+     "low": 1273.6,
+     "high": 1289.1
+    }
+   },
+   "provider": "openai",
+   "modelId": "gpt-6-astra",
+   "input": 10,
+   "output": 50,
+   "context": 1050000
+  },
+  {
+   "name": "GPT-5.5",
+   "organization": "openai",
+   "license": "Proprietary",
+   "company": "OpenAI",
+   "scores": {
+    "overall": {
+     "rank": 40,
+     "score": 1476.1,
+     "votes": 69167,
+     "low": 1472.4,
+     "high": 1479.8
+    },
+    "science": {
+     "rank": 38,
+     "score": 1496.4,
+     "votes": 11463,
+     "low": 1489.9,
+     "high": 1502.9
+    },
+    "office": {
+     "rank": 26,
+     "score": 1485.5,
+     "votes": 13765,
+     "low": 1479.2,
+     "high": 1491.9
+    },
+    "chinese": {
+     "rank": 37,
+     "score": 1524.4,
+     "votes": 4259,
+     "low": 1514.5,
+     "high": 1534.3
+    },
+    "qa": {
+     "rank": 19,
+     "score": 1481.2,
+     "votes": 69112,
+     "low": 1478.3,
+     "high": 1484
+    },
+    "vision": {
+     "rank": 28,
+     "score": 1296.4,
+     "votes": 29629,
+     "low": 1290.9,
+     "high": 1301.9
+    }
+   },
+   "provider": "openai",
+   "modelId": "gpt-5.5",
+   "input": 5,
+   "output": 30,
+   "context": 1050000
+  },
+  {
+   "name": "Gemini 3.5 Flash (Medium)",
+   "organization": "google",
+   "license": "Proprietary",
+   "company": "Google",
+   "scores": {
+    "overall": {
+     "rank": 41,
+     "score": 1475.7,
+     "votes": 45766,
+     "low": 1471.5,
+     "high": 1479.9
+    },
+    "science": {
+     "rank": 37,
+     "score": 1496.8,
+     "votes": 7464,
+     "low": 1489.3,
+     "high": 1504.4
+    },
+    "office": {
+     "rank": 62,
+     "score": 1463,
+     "votes": 8848,
+     "low": 1455.9,
+     "high": 1470.1
+    },
+    "chinese": {
+     "rank": 48,
+     "score": 1516.9,
+     "votes": 3236,
+     "low": 1505.9,
+     "high": 1527.9
+    },
+    "qa": {
+     "rank": 48,
+     "score": 1467.4,
+     "votes": 45766,
+     "low": 1464,
+     "high": 1470.8
+    },
+    "vision": {
+     "rank": 16,
+     "score": 1306.7,
+     "votes": 15150,
+     "low": 1300.2,
+     "high": 1313.1
+    }
+   },
+   "provider": null,
+   "modelId": null,
+   "input": null,
+   "output": null,
+   "context": null
+  },
+  {
+   "name": "GLM-5.2 (Max)",
+   "organization": "zai",
+   "license": "MIT",
+   "company": "Z.ai",
+   "scores": {
+    "overall": {
+     "rank": 42,
+     "score": 1475.5,
+     "votes": 53437,
+     "low": 1471.4,
+     "high": 1479.6
+    },
+    "coding": {
+     "rank": 57,
+     "score": 1515.2,
+     "votes": 14157,
+     "low": 1509.1,
+     "high": 1521.2
+    },
+    "science": {
+     "rank": 33,
+     "score": 1497.9,
+     "votes": 8818,
+     "low": 1490.9,
+     "high": 1504.9
+    },
+    "office": {
+     "rank": 59,
+     "score": 1464.7,
+     "votes": 10161,
+     "low": 1458.1,
+     "high": 1471.4
+    },
+    "chinese": {
+     "rank": 34,
+     "score": 1525.4,
+     "votes": 3762,
+     "low": 1515.1,
+     "high": 1535.6
+    },
+    "qa": {
+     "rank": 54,
+     "score": 1463.4,
+     "votes": 53437,
+     "low": 1460.2,
+     "high": 1466.7
+    },
+    "webdev": {
+     "rank": 55,
+     "score": 1608.1,
+     "votes": 17663,
+     "low": 1602.2,
+     "high": 1614
+    }
+   },
+   "provider": "zai",
+   "modelId": "glm-5.2",
+   "input": 1.4,
+   "output": 4.4,
+   "context": 1000000
+  },
+  {
+   "name": "Muse Ember 1.0 (Max)",
+   "organization": "meta",
+   "license": "Proprietary",
+   "company": "Meta",
+   "scores": {
+    "overall": {
+     "rank": 43,
+     "score": 1475.3,
+     "votes": 16952,
+     "low": 1469.2,
+     "high": 1481.4
+    },
+    "coding": {
+     "rank": 18,
+     "score": 1538.4,
+     "votes": 3449,
+     "low": 1526.9,
+     "high": 1549.8
+    },
+    "science": {
+     "rank": 47,
+     "score": 1490.4,
+     "votes": 1942,
+     "low": 1476.1,
+     "high": 1504.7
+    },
+    "office": {
+     "rank": 32,
+     "score": 1482.4,
+     "votes": 2260,
+     "low": 1469.2,
+     "high": 1495.7
+    },
+    "chinese": {
+     "rank": 49,
+     "score": 1516.2,
+     "votes": 1151,
+     "low": 1498,
+     "high": 1534.4
+    },
+    "qa": {
+     "rank": 55,
+     "score": 1462.1,
+     "votes": 16952,
+     "low": 1456.9,
+     "high": 1467.3
+    },
+    "webdev": {
+     "rank": 68,
+     "score": 1581.5,
+     "votes": 27614,
+     "low": 1576.2,
+     "high": 1586.7
+    },
+    "vision": {
+     "rank": 32,
+     "score": 1292.9,
+     "votes": 6159,
+     "low": 1283.6,
+     "high": 1302.3
+    }
+   },
+   "provider": "meta",
+   "modelId": "muse-ember-1.0",
+   "input": 0.1,
+   "output": 0.5,
+   "context": 1048576
+  },
+  {
+   "name": "GPT-5.2 Chat (20260210)",
+   "organization": "openai",
+   "license": "Proprietary",
+   "company": "OpenAI",
+   "scores": {
+    "overall": {
+     "rank": 44,
+     "score": 1475.2,
+     "votes": 35421,
+     "low": 1471.1,
+     "high": 1479.3
+    },
+    "coding": {
+     "rank": 60,
+     "score": 1514.4,
+     "votes": 9494,
+     "low": 1507.6,
+     "high": 1521.2
+    },
+    "science": {
+     "rank": 62,
+     "score": 1484.3,
+     "votes": 5711,
+     "low": 1476.1,
+     "high": 1492.6
+    },
+    "office": {
+     "rank": 28,
+     "score": 1485,
+     "votes": 6920,
+     "low": 1477.3,
+     "high": 1492.7
+    },
+    "vision": {
+     "rank": 54,
+     "score": 1267.7,
+     "votes": 16234,
+     "low": 1261.4,
+     "high": 1274
+    }
+   },
+   "provider": null,
+   "modelId": null,
+   "input": null,
+   "output": null,
+   "context": null
+  },
+  {
+   "name": "Grok 4.20 Beta 1",
+   "organization": "xai",
+   "license": "Proprietary",
+   "company": "xAI",
+   "scores": {
+    "overall": {
+     "rank": 45,
+     "score": 1475.1,
+     "votes": 27441,
+     "low": 1470.5,
+     "high": 1479.7
+    },
+    "office": {
+     "rank": 49,
+     "score": 1469.2,
+     "votes": 5298,
+     "low": 1460.6,
+     "high": 1477.8
+    },
+    "chinese": {
+     "rank": 55,
+     "score": 1512.3,
+     "votes": 1681,
+     "low": 1497.3,
+     "high": 1527.3
+    }
+   },
+   "provider": null,
+   "modelId": null,
+   "input": null,
+   "output": null,
+   "context": null
+  },
+  {
+   "name": "GLM-5.3-Flash",
+   "organization": "zai",
+   "license": "MIT",
+   "company": "Z.ai",
+   "scores": {
+    "overall": {
+     "rank": 46,
+     "score": 1474.9,
+     "votes": 83837,
+     "low": 1471.1,
+     "high": 1478.7
+    },
+    "coding": {
+     "rank": 34,
+     "score": 1528.1,
+     "votes": 18596,
+     "low": 1522.3,
+     "high": 1533.9
+    },
+    "science": {
+     "rank": 41,
+     "score": 1494,
+     "votes": 11274,
+     "low": 1487.2,
+     "high": 1500.8
+    },
+    "office": {
+     "rank": 48,
+     "score": 1469.2,
+     "votes": 13177,
+     "low": 1462.8,
+     "high": 1475.7
+    },
+    "chinese": {
+     "rank": 29,
+     "score": 1531.8,
+     "votes": 5874,
+     "low": 1522.8,
+     "high": 1540.9
+    },
+    "qa": {
+     "rank": 63,
+     "score": 1458.9,
+     "votes": 83837,
+     "low": 1455.9,
+     "high": 1461.9
+    },
+    "webdev": {
+     "rank": 54,
+     "score": 1612.1,
+     "votes": 28517,
+     "low": 1606.5,
+     "high": 1617.6
+    },
+    "vision": {
+     "rank": 24,
+     "score": 1297.7,
+     "votes": 59888,
+     "low": 1293.1,
+     "high": 1302.3
+    }
+   },
+   "provider": "zai",
+   "modelId": "glm-5.3-flash",
+   "input": 0.15,
+   "output": 0.5,
+   "context": 1000000
+  },
+  {
+   "name": "GPT-5.4 (High)",
+   "organization": "openai",
+   "license": "Proprietary",
+   "company": "OpenAI",
+   "scores": {
+    "overall": {
+     "rank": 47,
+     "score": 1474.8,
+     "votes": 63548,
+     "low": 1471,
+     "high": 1478.5
+    },
+    "coding": {
+     "rank": 43,
+     "score": 1520.9,
+     "votes": 17263,
+     "low": 1515,
+     "high": 1526.7
+    },
+    "science": {
+     "rank": 55,
+     "score": 1487.1,
+     "votes": 10417,
+     "low": 1480.2,
+     "high": 1493.9
+    },
+    "office": {
+     "rank": 34,
+     "score": 1481.9,
+     "votes": 12889,
+     "low": 1475.4,
+     "high": 1488.3
+    },
+    "chinese": {
+     "rank": 65,
+     "score": 1503.8,
+     "votes": 3997,
+     "low": 1493.7,
+     "high": 1513.9
+    },
+    "qa": {
+     "rank": 15,
+     "score": 1484.2,
+     "votes": 63464,
+     "low": 1481.2,
+     "high": 1487.2
+    },
+    "vision": {
+     "rank": 22,
+     "score": 1301.5,
+     "votes": 31583,
+     "low": 1296.1,
+     "high": 1307
+    }
+   },
+   "provider": "openai",
+   "modelId": "gpt-5.4",
+   "input": 2.5,
+   "output": 15,
+   "context": 1050000
+  },
+  {
+   "name": "GPT-6.1 Terra (Max)",
+   "organization": "openai",
+   "license": "Proprietary",
+   "company": "OpenAI",
+   "scores": {
+    "overall": {
+     "rank": 48,
+     "score": 1474.2,
+     "votes": 16500,
+     "low": 1467.6,
+     "high": 1480.7
+    },
+    "coding": {
+     "rank": 20,
+     "score": 1536.9,
+     "votes": 3153,
+     "low": 1525.2,
+     "high": 1548.6
+    },
+    "chinese": {
+     "rank": 59,
+     "score": 1507.4,
+     "votes": 1223,
+     "low": 1489.6,
+     "high": 1525.1
+    },
+    "qa": {
+     "rank": 60,
+     "score": 1459.3,
+     "votes": 16500,
+     "low": 1454,
+     "high": 1464.6
+    },
+    "webdev": {
+     "rank": 23,
+     "score": 1694,
+     "votes": 7530,
+     "low": 1685.8,
+     "high": 1702.3
+    },
+    "vision": {
+     "rank": 66,
+     "score": 1255.9,
+     "votes": 6076,
+     "low": 1246.5,
+     "high": 1265.3
+    }
+   },
+   "provider": "openai",
+   "modelId": "gpt-6.1-terra",
+   "input": 1,
+   "output": 5,
+   "context": 1050000
+  },
+  {
+   "name": "Claude Opus 4.8",
+   "organization": "anthropic",
+   "license": "Proprietary",
+   "company": "Anthropic",
+   "scores": {
+    "overall": {
+     "rank": 49,
+     "score": 1473.7,
+     "votes": 63405,
+     "low": 1469.8,
+     "high": 1477.5
+    },
+    "coding": {
+     "rank": 35,
+     "score": 1528,
+     "votes": 17576,
+     "low": 1522.2,
+     "high": 1533.7
+    },
+    "science": {
+     "rank": 32,
+     "score": 1499.6,
+     "votes": 10346,
+     "low": 1492.9,
+     "high": 1506.2
+    },
+    "office": {
+     "rank": 27,
+     "score": 1485,
+     "votes": 12463,
+     "low": 1478.7,
+     "high": 1491.4
+    },
+    "chinese": {
+     "rank": 36,
+     "score": 1524.6,
+     "votes": 4166,
+     "low": 1514.8,
+     "high": 1534.4
+    },
+    "qa": {
+     "rank": 52,
+     "score": 1464.4,
+     "votes": 63360,
+     "low": 1461.4,
+     "high": 1467.5
+    },
+    "vision": {
+     "rank": 35,
+     "score": 1288,
+     "votes": 18391,
+     "low": 1281.7,
+     "high": 1294.4
+    }
+   },
+   "provider": "anthropic",
+   "modelId": "claude-opus-4-8",
+   "input": 5,
+   "output": 25,
+   "context": 1000000
+  },
+  {
+   "name": "Claude Opus 4.5 (High, 32K, 20251101)",
+   "organization": "anthropic",
+   "license": "Proprietary",
+   "company": "Anthropic",
+   "scores": {
+    "overall": {
+     "rank": 50,
+     "score": 1473.5,
+     "votes": 37147,
+     "low": 1469.7,
+     "high": 1477.4
+    },
+    "coding": {
+     "rank": 29,
+     "score": 1530.7,
+     "votes": 7728,
+     "low": 1523.5,
+     "high": 1537.9
+    },
+    "science": {
+     "rank": 45,
+     "score": 1491.1,
+     "votes": 5999,
+     "low": 1483.1,
+     "high": 1499.2
+    },
+    "office": {
+     "rank": 54,
+     "score": 1466.8,
+     "votes": 6986,
+     "low": 1459.3,
+     "high": 1474.3
+    },
+    "chinese": {
+     "rank": 67,
+     "score": 1501.4,
+     "votes": 3011,
+     "low": 1490.4,
+     "high": 1512.4
+    },
+    "qa": {
+     "rank": 62,
+     "score": 1458.9,
+     "votes": 36274,
+     "low": 1455.4,
+     "high": 1462.4
+    }
+   },
+   "provider": null,
+   "modelId": null,
+   "input": null,
+   "output": null,
+   "context": null
+  },
+  {
+   "name": "GPT-5.5 Instant",
+   "organization": "openai",
+   "license": "Proprietary",
+   "company": "OpenAI",
+   "scores": {
+    "overall": {
+     "rank": 51,
+     "score": 1473.4,
+     "votes": 26656,
+     "low": 1468.4,
+     "high": 1478.4
+    },
+    "coding": {
+     "rank": 62,
+     "score": 1513.3,
+     "votes": 7761,
+     "low": 1505.6,
+     "high": 1521.1
+    },
+    "science": {
+     "rank": 42,
+     "score": 1493.3,
+     "votes": 4415,
+     "low": 1483.7,
+     "high": 1502.9
+    },
+    "office": {
+     "rank": 37,
+     "score": 1476.7,
+     "votes": 5584,
+     "low": 1467.9,
+     "high": 1485.5
+    },
+    "chinese": {
+     "rank": 61,
+     "score": 1505.6,
+     "votes": 1655,
+     "low": 1490.2,
+     "high": 1521.1
+    },
+    "vision": {
+     "rank": 70,
+     "score": 1250.2,
+     "votes": 7511,
+     "low": 1241.7,
+     "high": 1258.7
+    }
+   },
+   "provider": null,
+   "modelId": null,
+   "input": null,
+   "output": null,
+   "context": null
+  },
+  {
+   "name": "Qwen3.7-Max-Preview",
+   "organization": "alibaba",
+   "license": "Proprietary",
+   "company": "Alibaba",
+   "scores": {
+    "overall": {
+     "rank": 52,
+     "score": 1473.1,
+     "votes": 3869,
+     "low": 1463.3,
+     "high": 1482.9
+    },
+    "coding": {
+     "rank": 38,
+     "score": 1523.6,
+     "votes": 1134,
+     "low": 1505.4,
+     "high": 1541.8
+    },
+    "science": {
+     "rank": 63,
+     "score": 1483.8,
+     "votes": 684,
+     "low": 1460.9,
+     "high": 1506.6
+    },
+    "chinese": {
+     "rank": 43,
+     "score": 1519.4,
+     "votes": 321,
+     "low": 1484.7,
+     "high": 1554.2
+    },
+    "qa": {
+     "rank": 21,
+     "score": 1479.3,
+     "votes": 3869,
+     "low": 1470.5,
+     "high": 1488.2
+    }
+   },
+   "provider": null,
+   "modelId": null,
+   "input": null,
+   "output": null,
+   "context": null
+  },
+  {
+   "name": "Gemini 3 Flash",
+   "organization": "google",
+   "license": "Proprietary",
+   "company": "Google",
+   "scores": {
+    "overall": {
+     "rank": 53,
+     "score": 1473.1,
+     "votes": 31029,
+     "low": 1468.7,
+     "high": 1477.4
+    },
+    "science": {
+     "rank": 54,
+     "score": 1487.2,
+     "votes": 5020,
+     "low": 1478.5,
+     "high": 1495.9
+    },
+    "office": {
+     "rank": 50,
+     "score": 1468.5,
+     "votes": 5716,
+     "low": 1460.3,
+     "high": 1476.6
+    },
+    "chinese": {
+     "rank": 47,
+     "score": 1516.9,
+     "votes": 2452,
+     "low": 1504.8,
+     "high": 1529.1
+    },
+    "qa": {
+     "rank": 45,
+     "score": 1468.2,
+     "votes": 30385,
+     "low": 1464.2,
+     "high": 1472.1
+    },
+    "vision": {
+     "rank": 38,
+     "score": 1284.6,
+     "votes": 38460,
+     "low": 1279.6,
+     "high": 1289.7
+    }
+   },
+   "provider": null,
+   "modelId": null,
+   "input": null,
+   "output": null,
+   "context": null
+  },
+  {
+   "name": "Claude Sonnet 5.5 (xHigh)",
+   "organization": "anthropic",
+   "license": "Proprietary",
+   "company": "Anthropic",
+   "scores": {
+    "overall": {
+     "rank": 54,
+     "score": 1472.2,
+     "votes": 24368,
+     "low": 1467.1,
+     "high": 1477.4
+    },
+    "coding": {
+     "rank": 56,
+     "score": 1515.8,
+     "votes": 5178,
+     "low": 1506.5,
+     "high": 1525.1
+    },
+    "science": {
+     "rank": 57,
+     "score": 1486.9,
+     "votes": 3548,
+     "low": 1476,
+     "high": 1497.8
+    },
+    "office": {
+     "rank": 47,
+     "score": 1471.1,
+     "votes": 3813,
+     "low": 1460.5,
+     "high": 1481.8
+    },
+    "chinese": {
+     "rank": 27,
+     "score": 1532.5,
+     "votes": 1877,
+     "low": 1517.9,
+     "high": 1547.1
+    },
+    "qa": {
+     "rank": 33,
+     "score": 1473.7,
+     "votes": 24368,
+     "low": 1469.4,
+     "high": 1478
+    },
+    "webdev": {
+     "rank": 8,
+     "score": 1769.4,
+     "votes": 9305,
+     "low": 1761.4,
+     "high": 1777.3
+    },
+    "vision": {
+     "rank": 37,
+     "score": 1285.9,
+     "votes": 8033,
+     "low": 1277.8,
+     "high": 1294.1
+    }
+   },
+   "provider": "anthropic",
+   "modelId": "claude-sonnet-5-5",
+   "input": 2,
+   "output": 10,
+   "context": 1000000
+  },
+  {
+   "name": "Grok 4.20 Beta (Reasoning, 0309)",
+   "organization": "xai",
+   "license": "Proprietary",
+   "company": "xAI",
+   "scores": {
+    "overall": {
+     "rank": 55,
+     "score": 1472.2,
+     "votes": 65073,
+     "low": 1468.5,
+     "high": 1475.9
+    },
+    "coding": {
+     "rank": 70,
+     "score": 1511.1,
+     "votes": 17966,
+     "low": 1505.3,
+     "high": 1516.8
+    },
+    "science": {
+     "rank": 50,
+     "score": 1489,
+     "votes": 10599,
+     "low": 1482.3,
+     "high": 1495.7
+    },
+    "office": {
+     "rank": 56,
+     "score": 1466.2,
+     "votes": 13141,
+     "low": 1460,
+     "high": 1472.5
+    },
+    "chinese": {
+     "rank": 66,
+     "score": 1502.1,
+     "votes": 4101,
+     "low": 1492.2,
+     "high": 1512
+    },
+    "qa": {
+     "rank": 70,
+     "score": 1456,
+     "votes": 64995,
+     "low": 1452.9,
+     "high": 1459.1
+    },
+    "vision": {
+     "rank": 60,
+     "score": 1262.5,
+     "votes": 26279,
+     "low": 1256.6,
+     "high": 1268.4
+    }
+   },
+   "provider": null,
+   "modelId": null,
+   "input": null,
+   "output": null,
+   "context": null
+  },
+  {
+   "name": "Claude Sonnet 4.6",
+   "organization": "anthropic",
+   "license": "Proprietary",
+   "company": "Anthropic",
+   "scores": {
+    "overall": {
+     "rank": 56,
+     "score": 1472.1,
+     "votes": 69415,
+     "low": 1468.6,
+     "high": 1475.7
+    },
+    "coding": {
+     "rank": 30,
+     "score": 1529,
+     "votes": 19254,
+     "low": 1523.4,
+     "high": 1534.6
+    },
+    "science": {
+     "rank": 30,
+     "score": 1499.9,
+     "votes": 11378,
+     "low": 1493.4,
+     "high": 1506.4
+    },
+    "office": {
+     "rank": 35,
+     "score": 1481.1,
+     "votes": 13792,
+     "low": 1474.9,
+     "high": 1487.2
+    },
+    "chinese": {
+     "rank": 58,
+     "score": 1509.1,
+     "votes": 4364,
+     "low": 1499.6,
+     "high": 1518.7
+    },
+    "qa": {
+     "rank": 57,
+     "score": 1461,
+     "votes": 69155,
+     "low": 1458.1,
+     "high": 1463.9
+    },
+    "vision": {
+     "rank": 40,
+     "score": 1283.1,
+     "votes": 26858,
+     "low": 1277.2,
+     "high": 1289.1
+    }
+   },
+   "provider": "anthropic",
+   "modelId": "claude-sonnet-4-6",
+   "input": 3,
+   "output": 15,
+   "context": 1000000
+  },
+  {
+   "name": "Grok 4.20 Multi-Agent Beta (0309)",
+   "organization": "xai",
+   "license": "Proprietary",
+   "company": "xAI",
+   "scores": {
+    "overall": {
+     "rank": 57,
+     "score": 1471.3,
+     "votes": 63688,
+     "low": 1467.6,
+     "high": 1475
+    },
+    "qa": {
+     "rank": 66,
+     "score": 1457.6,
+     "votes": 63601,
+     "low": 1454.6,
+     "high": 1460.7
+    },
+    "vision": {
+     "rank": 63,
+     "score": 1259.5,
+     "votes": 24091,
+     "low": 1253.6,
+     "high": 1265.5
+    }
+   },
+   "provider": null,
+   "modelId": null,
+   "input": null,
+   "output": null,
+   "context": null
+  },
+  {
+   "name": "Claude Opus 4.5 (20251101)",
+   "organization": "anthropic",
+   "license": "Proprietary",
+   "company": "Anthropic",
+   "scores": {
+    "overall": {
+     "rank": 58,
+     "score": 1469.5,
+     "votes": 71893,
+     "low": 1466.3,
+     "high": 1472.6
+    },
+    "coding": {
+     "rank": 40,
+     "score": 1522.6,
+     "votes": 17742,
+     "low": 1517.3,
+     "high": 1528
+    },
+    "science": {
+     "rank": 56,
+     "score": 1486.9,
+     "votes": 11391,
+     "low": 1480.7,
+     "high": 1493.1
+    },
+    "office": {
+     "rank": 45,
+     "score": 1472.3,
+     "votes": 13948,
+     "low": 1466.5,
+     "high": 1478.1
+    },
+    "qa": {
+     "rank": 61,
+     "score": 1459.1,
+     "votes": 70766,
+     "low": 1456.3,
+     "high": 1461.8
+    }
+   },
+   "provider": null,
+   "modelId": null,
+   "input": null,
+   "output": null,
+   "context": null
+  },
+  {
+   "name": "GPT-5.6 Terra (xHigh)",
+   "organization": "openai",
+   "license": "Proprietary",
+   "company": "OpenAI",
+   "scores": {
+    "overall": {
+     "rank": 59,
+     "score": 1468.2,
+     "votes": 48076,
+     "low": 1464.1,
+     "high": 1472.4
+    },
+    "coding": {
+     "rank": 52,
+     "score": 1517.4,
+     "votes": 12564,
+     "low": 1511,
+     "high": 1523.8
+    },
+    "office": {
+     "rank": 55,
+     "score": 1466.3,
+     "votes": 8921,
+     "low": 1459,
+     "high": 1473.5
+    },
+    "chinese": {
+     "rank": 51,
+     "score": 1515.5,
+     "votes": 3679,
+     "low": 1505.1,
+     "high": 1525.9
+    },
+    "qa": {
+     "rank": 43,
+     "score": 1469,
+     "votes": 48076,
+     "low": 1465.8,
+     "high": 1472.3
+    },
+    "vision": {
+     "rank": 51,
+     "score": 1270.2,
+     "votes": 13028,
+     "low": 1263.3,
+     "high": 1277.1
+    }
+   },
+   "provider": "openai",
+   "modelId": "gpt-5.6-terra",
+   "input": 2,
+   "output": 12,
+   "context": 1050000
+  },
+  {
+   "name": "ERNIE 5.1",
+   "organization": "baidu",
+   "license": "Proprietary",
+   "company": "Baidu",
+   "scores": {
+    "overall": {
+     "rank": 60,
+     "score": 1467.2,
+     "votes": 38715,
+     "low": 1462.6,
+     "high": 1471.8
+    },
+    "coding": {
+     "rank": 66,
+     "score": 1512.1,
+     "votes": 10738,
+     "low": 1505.1,
+     "high": 1519
+    },
+    "science": {
+     "rank": 59,
+     "score": 1486.4,
+     "votes": 6241,
+     "low": 1478.2,
+     "high": 1494.6
+    },
+    "office": {
+     "rank": 39,
+     "score": 1475.9,
+     "votes": 7668,
+     "low": 1468.2,
+     "high": 1483.6
+    },
+    "chinese": {
+     "rank": 64,
+     "score": 1504.5,
+     "votes": 2028,
+     "low": 1490.9,
+     "high": 1518.1
+    },
+    "qa": {
+     "rank": 67,
+     "score": 1457.1,
+     "votes": 38660,
+     "low": 1453.3,
+     "high": 1461
+    }
+   },
+   "provider": null,
+   "modelId": null,
+   "input": null,
+   "output": null,
+   "context": null
+  },
+  {
+   "name": "MiMo-V2.5-Pro",
+   "organization": "xiaomi",
+   "license": "MIT",
+   "company": "Xiaomi",
+   "scores": {
+    "overall": {
+     "rank": 61,
+     "score": 1466.3,
+     "votes": 75885,
+     "low": 1462.8,
+     "high": 1469.8
+    },
+    "coding": {
+     "rank": 46,
+     "score": 1520.1,
+     "votes": 20372,
+     "low": 1514.6,
+     "high": 1525.5
+    },
+    "science": {
+     "rank": 49,
+     "score": 1489.8,
+     "votes": 12400,
+     "low": 1483.7,
+     "high": 1496
+    },
+    "office": {
+     "rank": 46,
+     "score": 1471.8,
+     "votes": 14603,
+     "low": 1465.8,
+     "high": 1477.7
+    },
+    "chinese": {
+     "rank": 54,
+     "score": 1513.4,
+     "votes": 4753,
+     "low": 1504.2,
+     "high": 1522.5
+    },
+    "qa": {
+     "rank": 51,
+     "score": 1464.6,
+     "votes": 75824,
+     "low": 1461.7,
+     "high": 1467.4
+    }
+   },
+   "provider": null,
+   "modelId": null,
+   "input": null,
+   "output": null,
+   "context": null
+  },
+  {
+   "name": "Grok 4.5",
+   "organization": "xai",
+   "license": "Proprietary",
+   "company": "xAI",
+   "scores": {
+    "overall": {
+     "rank": 62,
+     "score": 1465.7,
+     "votes": 38654,
+     "low": 1461.3,
+     "high": 1470
+    },
+    "coding": {
+     "rank": 59,
+     "score": 1514.4,
+     "votes": 10731,
+     "low": 1507.7,
+     "high": 1521
+    },
+    "science": {
+     "rank": 66,
+     "score": 1483.2,
+     "votes": 6309,
+     "low": 1475.2,
+     "high": 1491.2
+    },
+    "office": {
+     "rank": 58,
+     "score": 1465.7,
+     "votes": 7420,
+     "low": 1458.1,
+     "high": 1473.3
+    },
+    "chinese": {
+     "rank": 62,
+     "score": 1504.7,
+     "votes": 2878,
+     "low": 1493.1,
+     "high": 1516.3
+    },
+    "qa": {
+     "rank": 49,
+     "score": 1464.8,
+     "votes": 38654,
+     "low": 1461.3,
+     "high": 1468.3
+    },
+    "vision": {
+     "rank": 36,
+     "score": 1287.7,
+     "votes": 13781,
+     "low": 1280.9,
+     "high": 1294.4
+    }
+   },
+   "provider": "xai",
+   "modelId": "grok-4.5",
+   "input": 2,
+   "output": 6,
+   "context": 500000
+  },
+  {
+   "name": "Grok 4.1 (Thinking)",
+   "organization": "xai",
+   "license": "Proprietary",
+   "company": "xAI",
+   "scores": {
+    "overall": {
+     "rank": 63,
+     "score": 1465.5,
+     "votes": 65705,
+     "low": 1462.3,
+     "high": 1468.7
+    },
+    "office": {
+     "rank": 69,
+     "score": 1459.4,
+     "votes": 12666,
+     "low": 1453.4,
+     "high": 1465.4
+    }
+   },
+   "provider": null,
+   "modelId": null,
+   "input": null,
+   "output": null,
+   "context": null
+  },
+  {
+   "name": "GLM-5.1",
+   "organization": "zai",
+   "license": "MIT",
+   "company": "Z.ai",
+   "scores": {
+    "overall": {
+     "rank": 64,
+     "score": 1465.4,
+     "votes": 66281,
+     "low": 1461.9,
+     "high": 1469
+    },
+    "coding": {
+     "rank": 64,
+     "score": 1512.8,
+     "votes": 17843,
+     "low": 1507.4,
+     "high": 1518.2
+    },
+    "science": {
+     "rank": 52,
+     "score": 1488.5,
+     "votes": 10766,
+     "low": 1482.1,
+     "high": 1494.9
+    },
+    "office": {
+     "rank": 52,
+     "score": 1467.7,
+     "votes": 12711,
+     "low": 1461.6,
+     "high": 1473.7
+    },
+    "chinese": {
+     "rank": 50,
+     "score": 1515.8,
+     "votes": 4544,
+     "low": 1506.3,
+     "high": 1525.2
+    },
+    "qa": {
+     "rank": 69,
+     "score": 1456.7,
+     "votes": 66144,
+     "low": 1453.7,
+     "high": 1459.6
+    }
+   },
+   "provider": "zai",
+   "modelId": "glm-5.1",
+   "input": 1.4,
+   "output": 4.4,
+   "context": 202752
+  },
+  {
+   "name": "Qwen3.5-Max-Preview",
+   "organization": "alibaba",
+   "license": "Proprietary",
+   "company": "Alibaba",
+   "scores": {
+    "overall": {
+     "rank": 65,
+     "score": 1465.3,
+     "votes": 22252,
+     "low": 1460.4,
+     "high": 1470.2
+    },
+    "coding": {
+     "rank": 63,
+     "score": 1513,
+     "votes": 6271,
+     "low": 1505,
+     "high": 1520.9
+    },
+    "science": {
+     "rank": 46,
+     "score": 1490.8,
+     "votes": 3664,
+     "low": 1480.7,
+     "high": 1500.8
+    },
+    "office": {
+     "rank": 61,
+     "score": 1463.3,
+     "votes": 4457,
+     "low": 1454.2,
+     "high": 1472.5
+    },
+    "chinese": {
+     "rank": 45,
+     "score": 1517.6,
+     "votes": 1556,
+     "low": 1502,
+     "high": 1533.1
+    },
+    "qa": {
+     "rank": 31,
+     "score": 1475.6,
+     "votes": 22213,
+     "low": 1471.2,
+     "high": 1480
+    }
+   },
+   "provider": null,
+   "modelId": null,
+   "input": null,
+   "output": null,
+   "context": null
+  },
+  {
+   "name": "GPT-5.4",
+   "organization": "openai",
+   "license": "Proprietary",
+   "company": "OpenAI",
+   "scores": {
+    "overall": {
+     "rank": 66,
+     "score": 1465,
+     "votes": 66546,
+     "low": 1461.3,
+     "high": 1468.7
+    },
+    "office": {
+     "rank": 43,
+     "score": 1473.9,
+     "votes": 13626,
+     "low": 1467.5,
+     "high": 1480.2
+    },
+    "qa": {
+     "rank": 32,
+     "score": 1474.8,
+     "votes": 66422,
+     "low": 1471.8,
+     "high": 1477.7
+    },
+    "vision": {
+     "rank": 33,
+     "score": 1292.4,
+     "votes": 22367,
+     "low": 1286.1,
+     "high": 1298.7
+    }
+   },
+   "provider": "openai",
+   "modelId": "gpt-5.4",
+   "input": 2.5,
+   "output": 15,
+   "context": 1050000
+  },
+  {
+   "name": "GPT-6.2 Sol (Max)",
+   "organization": "openai",
+   "license": "Proprietary",
+   "company": "OpenAI",
+   "scores": {
+    "overall": {
+     "rank": 67,
+     "score": 1464.9,
+     "votes": 24237,
+     "low": 1459.2,
+     "high": 1470.5
+    },
+    "coding": {
+     "rank": 55,
+     "score": 1516.6,
+     "votes": 5029,
+     "low": 1507.3,
+     "high": 1525.9
+    },
+    "science": {
+     "rank": 53,
+     "score": 1487.3,
+     "votes": 3203,
+     "low": 1476,
+     "high": 1498.6
+    },
+    "chinese": {
+     "rank": 56,
+     "score": 1511.2,
+     "votes": 1774,
+     "low": 1496,
+     "high": 1526.5
+    },
+    "qa": {
+     "rank": 58,
+     "score": 1460.9,
+     "votes": 24237,
+     "low": 1456.2,
+     "high": 1465.6
+    },
+    "webdev": {
+     "rank": 12,
+     "score": 1756,
+     "votes": 4585,
+     "low": 1745.7,
+     "high": 1766.4
+    }
+   },
+   "provider": "openai",
+   "modelId": "gpt-6.2-sol",
+   "input": 2,
+   "output": 10,
+   "context": 1050000
+  },
+  {
+   "name": "DeepSeek-V4-Pro (High, 20260813)",
+   "organization": "deepseek",
+   "license": "MIT",
+   "company": "DeepSeek",
+   "scores": {
+    "overall": {
+     "rank": 68,
+     "score": 1463.7,
+     "votes": 9443,
+     "low": 1457,
+     "high": 1470.4
+    },
+    "science": {
+     "rank": 60,
+     "score": 1485.2,
+     "votes": 1474,
+     "low": 1469.6,
+     "high": 1500.7
+    },
+    "office": {
+     "rank": 51,
+     "score": 1467.8,
+     "votes": 1754,
+     "low": 1453.5,
+     "high": 1482
+    },
+    "webdev": {
+     "rank": 65,
+     "score": 1581.9,
+     "votes": 4551,
+     "low": 1572.3,
+     "high": 1591.4
+    }
+   },
+   "provider": "deepseek",
+   "modelId": "deepseek-v4-pro",
+   "input": 0.66,
+   "output": 1.98,
+   "context": 1048576
+  },
+  {
+   "name": "Kimi K2.6",
+   "organization": "moonshot",
+   "license": "Modified MIT",
+   "company": "Moonshot AI",
+   "scores": {
+    "overall": {
+     "rank": 69,
+     "score": 1461.6,
+     "votes": 39270,
+     "low": 1457.2,
+     "high": 1466
+    },
+    "coding": {
+     "rank": 54,
+     "score": 1516.7,
+     "votes": 10899,
+     "low": 1509.8,
+     "high": 1523.6
+    },
+    "chinese": {
+     "rank": 44,
+     "score": 1518.4,
+     "votes": 2237,
+     "low": 1505.5,
+     "high": 1531.4
+    },
+    "qa": {
+     "rank": 68,
+     "score": 1457,
+     "votes": 39222,
+     "low": 1453.4,
+     "high": 1460.7
+    },
+    "vision": {
+     "rank": 41,
+     "score": 1282.1,
+     "votes": 16119,
+     "low": 1275.5,
+     "high": 1288.7
+    }
+   },
+   "provider": null,
+   "modelId": null,
+   "input": null,
+   "output": null,
+   "context": null
+  },
+  {
+   "name": "Claude Sonnet 5 (High)",
+   "organization": "anthropic",
+   "license": "Proprietary",
+   "company": "Anthropic",
+   "scores": {
+    "overall": {
+     "rank": 70,
+     "score": 1461,
+     "votes": 52215,
+     "low": 1457,
+     "high": 1465.1
+    },
+    "coding": {
+     "rank": 47,
+     "score": 1519.5,
+     "votes": 13842,
+     "low": 1513.4,
+     "high": 1525.6
+    },
+    "science": {
+     "rank": 58,
+     "score": 1486.5,
+     "votes": 8547,
+     "low": 1479.3,
+     "high": 1493.7
+    },
+    "office": {
+     "rank": 57,
+     "score": 1466,
+     "votes": 9991,
+     "low": 1459.2,
+     "high": 1472.9
+    },
+    "vision": {
+     "rank": 49,
+     "score": 1271.9,
+     "votes": 14553,
+     "low": 1265.3,
+     "high": 1278.5
+    }
+   },
+   "provider": "anthropic",
+   "modelId": "claude-sonnet-5",
+   "input": 2,
+   "output": 10,
+   "context": 1000000
+  },
+  {
+   "name": "GPT-6 Sol (Max)",
+   "organization": "openai",
+   "license": "Proprietary",
+   "company": "OpenAI",
+   "scores": {
+    "coding": {
+     "rank": 39,
+     "score": 1522.9,
+     "votes": 6563,
+     "low": 1514.4,
+     "high": 1531.5
+    },
+    "webdev": {
+     "rank": 28,
+     "score": 1673.9,
+     "votes": 10323,
+     "low": 1666.8,
+     "high": 1681.1
+    }
+   },
+   "provider": "openai",
+   "modelId": "gpt-6-sol",
+   "input": 2,
+   "output": 10,
+   "context": 1050000
+  },
+  {
+   "name": "GPT-6.2 Astra (Max)",
+   "organization": "openai",
+   "license": "Proprietary",
+   "company": "OpenAI",
+   "scores": {
+    "coding": {
+     "rank": 45,
+     "score": 1520.1,
+     "votes": 4401,
+     "low": 1510.2,
+     "high": 1530
+    },
+    "science": {
+     "rank": 64,
+     "score": 1483.5,
+     "votes": 2827,
+     "low": 1471.6,
+     "high": 1495.5
+    },
+    "qa": {
+     "rank": 65,
+     "score": 1457.8,
+     "votes": 22218,
+     "low": 1453,
+     "high": 1462.6
+    },
+    "webdev": {
+     "rank": 6,
+     "score": 1778.4,
+     "votes": 4575,
+     "low": 1768,
+     "high": 1788.8
+    }
+   },
+   "provider": "openai",
+   "modelId": "gpt-6.2-astra",
+   "input": 8,
+   "output": 40,
+   "context": 1050000
+  },
+  {
+   "name": "Claude Sonnet 4.5 (High, 32K, 20250929)",
+   "organization": "anthropic",
+   "license": "Proprietary",
+   "company": "Anthropic",
+   "scores": {
+    "coding": {
+     "rank": 49,
+     "score": 1518.8,
+     "votes": 19700,
+     "low": 1514,
+     "high": 1523.7
+    }
+   },
+   "provider": null,
+   "modelId": null,
+   "input": null,
+   "output": null,
+   "context": null
+  },
+  {
+   "name": "MiMo-V2.6-Flash",
+   "organization": "xiaomi",
+   "license": "MIT",
+   "company": "Xiaomi",
+   "scores": {
+    "coding": {
+     "rank": 58,
+     "score": 1514.9,
+     "votes": 11217,
+     "low": 1507.7,
+     "high": 1522
+    },
+    "chinese": {
+     "rank": 63,
+     "score": 1504.6,
+     "votes": 3752,
+     "low": 1493.6,
+     "high": 1515.7
+    },
+    "webdev": {
+     "rank": 42,
+     "score": 1635.5,
+     "votes": 12010,
+     "low": 1628.6,
+     "high": 1642.3
+    },
+    "vision": {
+     "rank": 67,
+     "score": 1255.6,
+     "votes": 19576,
+     "low": 1249.1,
+     "high": 1262.1
+    }
+   },
+   "provider": "xiaomi",
+   "modelId": "mimo-v2.6-flash",
+   "input": 0.14,
+   "output": 0.28,
+   "context": 1048576
+  },
+  {
+   "name": "Dola Seed 2.0 Pro",
+   "organization": "bytedance",
+   "license": "Proprietary",
+   "company": "ByteDance",
+   "scores": {
+    "coding": {
+     "rank": 61,
+     "score": 1514.3,
+     "votes": 21680,
+     "low": 1509,
+     "high": 1519.7
+    },
+    "office": {
+     "rank": 60,
+     "score": 1464.1,
+     "votes": 15237,
+     "low": 1458.2,
+     "high": 1470.1
+    },
+    "vision": {
+     "rank": 48,
+     "score": 1274.6,
+     "votes": 10844,
+     "low": 1267.5,
+     "high": 1281.7
+    }
+   },
+   "provider": null,
+   "modelId": null,
+   "input": null,
+   "output": null,
+   "context": null
+  },
+  {
+   "name": "Claude Sonnet 4.5 (20250929)",
+   "organization": "anthropic",
+   "license": "Proprietary",
+   "company": "Anthropic",
+   "scores": {
+    "coding": {
+     "rank": 65,
+     "score": 1512.1,
+     "votes": 19505,
+     "low": 1507.1,
+     "high": 1517.1
+    },
+    "office": {
+     "rank": 66,
+     "score": 1460,
+     "votes": 15672,
+     "low": 1454.6,
+     "high": 1465.4
+    }
+   },
+   "provider": null,
+   "modelId": null,
+   "input": null,
+   "output": null,
+   "context": null
+  },
+  {
+   "name": "Claude Opus 4.1 (Thinking 16K, 20250805)",
+   "organization": "anthropic",
+   "license": "Proprietary",
+   "company": "Anthropic",
+   "scores": {
+    "coding": {
+     "rank": 67,
+     "score": 1511.6,
+     "votes": 9872,
+     "low": 1505.2,
+     "high": 1518.1
+    }
+   },
+   "provider": null,
+   "modelId": null,
+   "input": null,
+   "output": null,
+   "context": null
+  },
+  {
+   "name": "MiniMax-M4",
+   "organization": "minimax",
+   "license": "Proprietary",
+   "company": "MiniMax",
+   "scores": {
+    "coding": {
+     "rank": 68,
+     "score": 1511.5,
+     "votes": 1071,
+     "low": 1492.4,
+     "high": 1530.6
+    },
+    "chinese": {
+     "rank": 39,
+     "score": 1521.6,
+     "votes": 363,
+     "low": 1489.4,
+     "high": 1553.7
+    },
+    "webdev": {
+     "rank": 17,
+     "score": 1734.6,
+     "votes": 3522,
+     "low": 1723.4,
+     "high": 1745.8
+    },
+    "vision": {
+     "rank": 56,
+     "score": 1266.4,
+     "votes": 2386,
+     "low": 1252.6,
+     "high": 1280.2
+    }
+   },
+   "provider": "minimax",
+   "modelId": "MiniMax-M4",
+   "input": 0.8,
+   "output": 3.1,
+   "context": 1000000
+  },
+  {
+   "name": "Qwen3.6-Max-Preview",
+   "organization": "alibaba",
+   "license": "Proprietary",
+   "company": "Alibaba",
+   "scores": {
+    "coding": {
+     "rank": 69,
+     "score": 1511.2,
+     "votes": 1585,
+     "low": 1495.9,
+     "high": 1526.4
+    },
+    "science": {
+     "rank": 65,
+     "score": 1483.5,
+     "votes": 918,
+     "low": 1464,
+     "high": 1502.9
+    }
+   },
+   "provider": null,
+   "modelId": null,
+   "input": null,
+   "output": null,
+   "context": null
+  },
+  {
+   "name": "Hy3",
+   "organization": "tencent",
+   "license": "Apache 2.0",
+   "company": "Tencent",
+   "scores": {
+    "science": {
+     "rank": 61,
+     "score": 1484.4,
+     "votes": 2768,
+     "low": 1473,
+     "high": 1495.9
+    },
+    "chinese": {
+     "rank": 57,
+     "score": 1509.7,
+     "votes": 1385,
+     "low": 1493.6,
+     "high": 1525.8
+    }
+   },
+   "provider": null,
+   "modelId": null,
+   "input": null,
+   "output": null,
+   "context": null
+  },
+  {
+   "name": "DeepSeek-V4-Pro Preview (High)",
+   "organization": "deepseek",
+   "license": "MIT",
+   "company": "DeepSeek",
+   "scores": {
+    "science": {
+     "rank": 67,
+     "score": 1481.2,
+     "votes": 8569,
+     "low": 1474,
+     "high": 1488.5
+    },
+    "chinese": {
+     "rank": 68,
+     "score": 1501.3,
+     "votes": 3211,
+     "low": 1490.2,
+     "high": 1512.3
+    }
+   },
+   "provider": null,
+   "modelId": null,
+   "input": null,
+   "output": null,
+   "context": null
+  },
+  {
+   "name": "ERNIE-5.0-Preview (1203)",
+   "organization": "baidu",
+   "license": "Proprietary",
+   "company": "Baidu",
+   "scores": {
+    "science": {
+     "rank": 68,
+     "score": 1480.9,
+     "votes": 1632,
+     "low": 1466.4,
+     "high": 1495.4
+    }
+   },
+   "provider": null,
+   "modelId": null,
+   "input": null,
+   "output": null,
+   "context": null
+  },
+  {
+   "name": "Gemini 3 Flash (Minimal)",
+   "organization": "google",
+   "license": "Proprietary",
+   "company": "Google",
+   "scores": {
+    "science": {
+     "rank": 69,
+     "score": 1480.3,
+     "votes": 14644,
+     "low": 1474.7,
+     "high": 1485.9
+    },
+    "vision": {
+     "rank": 57,
+     "score": 1266.1,
+     "votes": 36558,
+     "low": 1260.9,
+     "high": 1271.2
+    }
+   },
+   "provider": null,
+   "modelId": null,
+   "input": null,
+   "output": null,
+   "context": null
+  },
+  {
+   "name": "DeepSeek-V4-Pro",
+   "organization": "deepseek",
+   "license": "MIT",
+   "company": "DeepSeek",
+   "scores": {
+    "science": {
+     "rank": 70,
+     "score": 1480.2,
+     "votes": 8905,
+     "low": 1473,
+     "high": 1487.3
+    },
+    "office": {
+     "rank": 68,
+     "score": 1459.5,
+     "votes": 11156,
+     "low": 1452.8,
+     "high": 1466.3
+    }
+   },
+   "provider": "deepseek",
+   "modelId": "deepseek-v4-pro",
+   "input": 0.66,
+   "output": 1.98,
+   "context": 1048576
+  },
+  {
+   "name": "Muse Glimmer 1.5 (xhigh)",
+   "organization": "meta",
+   "license": "Apache 2.0",
+   "company": "Meta",
+   "scores": {
+    "office": {
+     "rank": 17,
+     "score": 1489.6,
+     "votes": 453,
+     "low": 1461.8,
+     "high": 1517.3
+    },
+    "webdev": {
+     "rank": 61,
+     "score": 1589.1,
+     "votes": 1934,
+     "low": 1573.6,
+     "high": 1604.6
+    },
+    "vision": {
+     "rank": 50,
+     "score": 1271.7,
+     "votes": 3368,
+     "low": 1259.4,
+     "high": 1284
+    }
+   },
+   "provider": null,
+   "modelId": null,
+   "input": null,
+   "output": null,
+   "context": null
+  },
+  {
+   "name": "GPT-5.6 Luna (xHigh)",
+   "organization": "openai",
+   "license": "Proprietary",
+   "company": "OpenAI",
+   "scores": {
+    "office": {
+     "rank": 63,
+     "score": 1462.7,
+     "votes": 7577,
+     "low": 1455.2,
+     "high": 1470.3
+    },
+    "qa": {
+     "rank": 59,
+     "score": 1459.7,
+     "votes": 40040,
+     "low": 1456.3,
+     "high": 1463.2
+    },
+    "vision": {
+     "rank": 65,
+     "score": 1256.4,
+     "votes": 10888,
+     "low": 1249.1,
+     "high": 1263.6
+    }
+   },
+   "provider": "openai",
+   "modelId": "gpt-5.6-luna",
+   "input": 0.2,
+   "output": 1.2,
+   "context": 1050000
+  },
+  {
+   "name": "Grok 4.1",
+   "organization": "xai",
+   "license": "Proprietary",
+   "company": "xAI",
+   "scores": {
+    "office": {
+     "rank": 64,
+     "score": 1462.2,
+     "votes": 12961,
+     "low": 1456.2,
+     "high": 1468.2
+    }
+   },
+   "provider": null,
+   "modelId": null,
+   "input": null,
+   "output": null,
+   "context": null
+  },
+  {
+   "name": "GLM-5",
+   "organization": "zai",
+   "license": "MIT",
+   "company": "Z.ai",
+   "scores": {
+    "chinese": {
+     "rank": 46,
+     "score": 1517.1,
+     "votes": 1984,
+     "low": 1503.5,
+     "high": 1530.6
+    }
+   },
+   "provider": "zai",
+   "modelId": "glm-5",
+   "input": 1,
+   "output": 3.2,
+   "context": 202752
+  },
+  {
+   "name": "Qwen3.7-Plus",
+   "organization": "alibaba",
+   "license": "Proprietary",
+   "company": "Alibaba",
+   "scores": {
+    "chinese": {
+     "rank": 69,
+     "score": 1500.7,
+     "votes": 2510,
+     "low": 1488.5,
+     "high": 1513
+    },
+    "vision": {
+     "rank": 46,
+     "score": 1277.4,
+     "votes": 14938,
+     "low": 1271,
+     "high": 1283.8
+    }
+   },
+   "provider": "alibaba",
+   "modelId": "qwen3.7-plus",
+   "input": 0.276,
+   "output": 1.101,
+   "context": 1000000
+  },
+  {
+   "name": "Step 5 Preview",
+   "organization": "stepfun",
+   "license": "Proprietary",
+   "company": "StepFun",
+   "scores": {
+    "chinese": {
+     "rank": 70,
+     "score": 1500.1,
+     "votes": 938,
+     "low": 1480.5,
+     "high": 1519.6
+    },
+    "vision": {
+     "rank": 62,
+     "score": 1261.7,
+     "votes": 6847,
+     "low": 1253.1,
+     "high": 1270.3
+    }
+   },
+   "provider": "stepfun",
+   "modelId": "step-5-preview",
+   "input": 1.04613,
+   "output": 2.98895,
+   "context": 1000000
+  },
+  {
+   "name": "Kimi K3.2 Flash (Max)",
+   "organization": "moonshot",
+   "license": "Proprietary",
+   "company": "Moonshot AI",
+   "scores": {
+    "qa": {
+     "rank": 38,
+     "score": 1471.2,
+     "votes": 2451,
+     "low": 1460.3,
+     "high": 1482.1
+    },
+    "webdev": {
+     "rank": 7,
+     "score": 1771.5,
+     "votes": 3545,
+     "low": 1758.9,
+     "high": 1784.1
+    },
+    "vision": {
+     "rank": 45,
+     "score": 1279.6,
+     "votes": 2096,
+     "low": 1264.8,
+     "high": 1294.4
+    }
+   },
+   "provider": "moonshotai",
+   "modelId": "kimi-k3.2-flash",
+   "input": 0.3,
+   "output": 1.2,
+   "context": 1048576
+  },
+  {
+   "name": "GPT-6 Luna (Max)",
+   "organization": "openai",
+   "license": "Proprietary",
+   "company": "OpenAI",
+   "scores": {
+    "qa": {
+     "rank": 47,
+     "score": 1467.9,
+     "votes": 160854,
+     "low": 1465.4,
+     "high": 1470.4
+    },
+    "webdev": {
+     "rank": 69,
+     "score": 1580.7,
+     "votes": 37079,
+     "low": 1575.4,
+     "high": 1586.1
+    }
+   },
+   "provider": "openai",
+   "modelId": "gpt-6-luna",
+   "input": 0.1,
+   "output": 0.5,
+   "context": 1050000
+  },
+  {
+   "name": "Gemini 2.5 Pro",
+   "organization": "google",
+   "license": "Proprietary",
+   "company": "Google",
+   "scores": {
+    "qa": {
+     "rank": 56,
+     "score": 1461.8,
+     "votes": 69067,
+     "low": 1459.2,
+     "high": 1464.5
+    },
+    "vision": {
+     "rank": 59,
+     "score": 1262.9,
+     "votes": 88263,
+     "low": 1258.5,
+     "high": 1267.4
+    }
+   },
+   "provider": null,
+   "modelId": null,
+   "input": null,
+   "output": null,
+   "context": null
+  },
+  {
+   "name": "GPT-5.1 (High)",
+   "organization": "openai",
+   "license": "Proprietary",
+   "company": "OpenAI",
+   "scores": {
+    "qa": {
+     "rank": 64,
+     "score": 1457.9,
+     "votes": 40392,
+     "low": 1454.5,
+     "high": 1461.2
+    }
+   },
+   "provider": null,
+   "modelId": null,
+   "input": null,
+   "output": null,
+   "context": null
+  },
+  {
+   "name": "Claude Opus 5.6 (Max)",
+   "organization": "anthropic",
+   "license": "Proprietary",
+   "company": "Anthropic",
+   "scores": {
+    "webdev": {
+     "rank": 2,
+     "score": 1913.8,
+     "votes": 1844,
+     "low": 1893.5,
+     "high": 1934.1
+    }
+   },
+   "provider": "anthropic",
+   "modelId": "claude-opus-5-6",
+   "input": 4,
+   "output": 20,
+   "context": 1000000
+  },
+  {
+   "name": "Claude Opus 5.6 (High)",
+   "organization": "anthropic",
+   "license": "Proprietary",
+   "company": "Anthropic",
+   "scores": {
+    "webdev": {
+     "rank": 3,
+     "score": 1862.2,
+     "votes": 2170,
+     "low": 1845.1,
+     "high": 1879.3
+    }
+   },
+   "provider": "anthropic",
+   "modelId": "claude-opus-5-6",
+   "input": 4,
+   "output": 20,
+   "context": 1000000
+  },
+  {
+   "name": "Claude Opus 5.5 (Max)",
+   "organization": "anthropic",
+   "license": "Proprietary",
+   "company": "Anthropic",
+   "scores": {
+    "webdev": {
+     "rank": 4,
+     "score": 1820.8,
+     "votes": 7148,
+     "low": 1811.6,
+     "high": 1830
+    }
+   },
+   "provider": "anthropic",
+   "modelId": "claude-opus-5-5",
+   "input": 4,
+   "output": 20,
+   "context": 1000000
+  },
+  {
+   "name": "Claude Fable 5.2 (xHigh)",
+   "organization": "anthropic",
+   "license": "Proprietary",
+   "company": "Anthropic",
+   "scores": {
+    "webdev": {
+     "rank": 5,
+     "score": 1815.7,
+     "votes": 4090,
+     "low": 1804.4,
+     "high": 1827
+    }
+   },
+   "provider": "anthropic",
+   "modelId": "claude-fable-5-2",
+   "input": 8,
+   "output": 40,
+   "context": 1000000
+  },
+  {
+   "name": "MAI-Code-2.1",
+   "organization": "microsoft-ai",
+   "license": "Proprietary",
+   "company": "Microsoft AI",
+   "scores": {
+    "webdev": {
+     "rank": 15,
+     "score": 1742,
+     "votes": 1562,
+     "low": 1725.4,
+     "high": 1758.6
+    }
+   },
+   "provider": null,
+   "modelId": null,
+   "input": null,
+   "output": null,
+   "context": null
+  },
+  {
+   "name": "Qwen4-Max (xHigh)",
+   "organization": "alibaba",
+   "license": "Proprietary",
+   "company": "Alibaba",
+   "scores": {
+    "webdev": {
+     "rank": 18,
+     "score": 1733.7,
+     "votes": 3648,
+     "low": 1722.7,
+     "high": 1744.7
+    }
+   },
+   "provider": "alibaba",
+   "modelId": "qwen4-max",
+   "input": 1.413,
+   "output": 4.24,
+   "context": 1000000
+  },
+  {
+   "name": "Muse Wonder Full (Max)",
+   "organization": "meta",
+   "license": "Proprietary",
+   "company": "Meta",
+   "scores": {
+    "webdev": {
+     "rank": 19,
+     "score": 1721.6,
+     "votes": 2021,
+     "low": 1707.1,
+     "high": 1736.1
+    }
+   },
+   "provider": null,
+   "modelId": null,
+   "input": null,
+   "output": null,
+   "context": null
+  },
+  {
+   "name": "Claude Sonnet 5.5 (High)",
+   "organization": "anthropic",
+   "license": "Proprietary",
+   "company": "Anthropic",
+   "scores": {
+    "webdev": {
+     "rank": 20,
+     "score": 1710.1,
+     "votes": 11469,
+     "low": 1703.1,
+     "high": 1717.2
+    }
+   },
+   "provider": "anthropic",
+   "modelId": "claude-sonnet-5-5",
+   "input": 2,
+   "output": 10,
+   "context": 1000000
+  },
+  {
+   "name": "DeepSeek-V4.1-Flash-20261214 (Max)",
+   "organization": "deepseek",
+   "license": "MIT",
+   "company": "DeepSeek",
+   "scores": {
+    "webdev": {
+     "rank": 22,
+     "score": 1695.5,
+     "votes": 10372,
+     "low": 1687.7,
+     "high": 1703.3
+    },
+    "vision": {
+     "rank": 23,
+     "score": 1297.7,
+     "votes": 1515,
+     "low": 1280.9,
+     "high": 1314.4
+    }
+   },
+   "provider": null,
+   "modelId": null,
+   "input": null,
+   "output": null,
+   "context": null
+  },
+  {
+   "name": "GLM-5.4 (Max)",
+   "organization": "zai",
+   "license": "GLM-5.4 License",
+   "company": "Z.ai",
+   "scores": {
+    "webdev": {
+     "rank": 24,
+     "score": 1693.3,
+     "votes": 4406,
+     "low": 1683.5,
+     "high": 1703.1
+    },
+    "vision": {
+     "rank": 31,
+     "score": 1293.9,
+     "votes": 4055,
+     "low": 1283.3,
+     "high": 1304.5
+    }
+   },
+   "provider": "zai",
+   "modelId": "glm-5.4",
+   "input": 1.4,
+   "output": 4.4,
+   "context": 1000000
+  },
+  {
+   "name": "Seed-2.2-turbo",
+   "organization": "bytedance",
+   "license": "Proprietary",
+   "company": "ByteDance",
+   "scores": {
+    "webdev": {
+     "rank": 29,
+     "score": 1671.4,
+     "votes": 2399,
+     "low": 1658.5,
+     "high": 1684.4
+    }
+   },
+   "provider": null,
+   "modelId": null,
+   "input": null,
+   "output": null,
+   "context": null
+  },
+  {
+   "name": "Qwen3.8-Max (0902)",
+   "organization": "alibaba",
+   "license": "Proprietary",
+   "company": "Alibaba",
+   "scores": {
+    "webdev": {
+     "rank": 31,
+     "score": 1668.1,
+     "votes": 37247,
+     "low": 1663.1,
+     "high": 1673
+    }
+   },
+   "provider": null,
+   "modelId": null,
+   "input": null,
+   "output": null,
+   "context": null
+  },
+  {
+   "name": "DeepSeek-V4.1-Flash-20261017 (Max)",
+   "organization": "deepseek",
+   "license": "MIT",
+   "company": "DeepSeek",
+   "scores": {
+    "webdev": {
+     "rank": 33,
+     "score": 1657,
+     "votes": 25545,
+     "low": 1651.5,
+     "high": 1662.5
+    }
+   },
+   "provider": null,
+   "modelId": null,
+   "input": null,
+   "output": null,
+   "context": null
+  },
+  {
+   "name": "Mistral 5 Flash (max)",
+   "organization": "mistral",
+   "license": "Mistral Ecosystem Open-Weight 5",
+   "company": "Mistral",
+   "scores": {
+    "webdev": {
+     "rank": 35,
+     "score": 1655.9,
+     "votes": 2829,
+     "low": 1642.9,
+     "high": 1669
+    }
+   },
+   "provider": "mistral",
+   "modelId": "mistral-5-flash",
+   "input": 0.21,
+   "output": 0.6,
+   "context": 1048576
+  },
+  {
+   "name": "Muse Ember 1.1 (Max)",
+   "organization": "meta",
+   "license": "Proprietary",
+   "company": "Meta",
+   "scores": {
+    "webdev": {
+     "rank": 36,
+     "score": 1655.7,
+     "votes": 3944,
+     "low": 1645.3,
+     "high": 1666.1
+    }
+   },
+   "provider": "meta",
+   "modelId": "muse-ember-1.1",
+   "input": 0.07,
+   "output": 0.35,
+   "context": 1048576
+  },
+  {
+   "name": "Hy4",
+   "organization": "tencent",
+   "license": "Proprietary",
+   "company": "Tencent",
+   "scores": {
+    "webdev": {
+     "rank": 38,
+     "score": 1651.3,
+     "votes": 6670,
+     "low": 1643,
+     "high": 1659.6
+    }
+   },
+   "provider": null,
+   "modelId": null,
+   "input": null,
+   "output": null,
+   "context": null
+  },
+  {
+   "name": "Grok 4.7 (xHigh)",
+   "organization": "xai",
+   "license": "Proprietary",
+   "company": "xAI",
+   "scores": {
+    "webdev": {
+     "rank": 40,
+     "score": 1641.2,
+     "votes": 11776,
+     "low": 1634.3,
+     "high": 1648
+    }
+   },
+   "provider": "xai",
+   "modelId": "grok-4.7",
+   "input": 2,
+   "output": 6,
+   "context": 500000
+  },
+  {
+   "name": "Inkling 2 Small",
+   "organization": "thinky",
+   "license": "Apache 2.0",
+   "company": "Thinky",
+   "scores": {
+    "webdev": {
+     "rank": 41,
+     "score": 1639.5,
+     "votes": 1220,
+     "low": 1621.9,
+     "high": 1657.1
+    }
+   },
+   "provider": null,
+   "modelId": null,
+   "input": null,
+   "output": null,
+   "context": null
+  },
+  {
+   "name": "Hy4.1 Flash (High)",
+   "organization": "tencent",
+   "license": "tencent-hy-license",
+   "company": "Tencent",
+   "scores": {
+    "webdev": {
+     "rank": 43,
+     "score": 1632.3,
+     "votes": 2253,
+     "low": 1618.2,
+     "high": 1646.4
+    }
+   },
+   "provider": null,
+   "modelId": null,
+   "input": null,
+   "output": null,
+   "context": null
+  },
+  {
+   "name": "Hy4 preview",
+   "organization": "tencent",
+   "license": "Apache 2.0",
+   "company": "Tencent",
+   "scores": {
+    "webdev": {
+     "rank": 44,
+     "score": 1630.6,
+     "votes": 4512,
+     "low": 1620.7,
+     "high": 1640.4
+    }
+   },
+   "provider": null,
+   "modelId": null,
+   "input": null,
+   "output": null,
+   "context": null
+  },
+  {
+   "name": "Qwen3.8-Flash-Next",
+   "organization": "alibaba",
+   "license": "qwen-community-1.0",
+   "company": "Alibaba",
+   "scores": {
+    "webdev": {
+     "rank": 45,
+     "score": 1628,
+     "votes": 14822,
+     "low": 1621.6,
+     "high": 1634.3
+    }
+   },
+   "provider": null,
+   "modelId": null,
+   "input": null,
+   "output": null,
+   "context": null
+  },
+  {
+   "name": "Grok 4.6 (High)",
+   "organization": "xai",
+   "license": "Proprietary",
+   "company": "xAI",
+   "scores": {
+    "webdev": {
+     "rank": 49,
+     "score": 1618.5,
+     "votes": 11942,
+     "low": 1611.6,
+     "high": 1625.4
+    },
+    "vision": {
+     "rank": 58,
+     "score": 1264.4,
+     "votes": 8483,
+     "low": 1256.6,
+     "high": 1272.2
+    }
+   },
+   "provider": "xai",
+   "modelId": "grok-4.6",
+   "input": 2,
+   "output": 6,
+   "context": 500000
+  },
+  {
+   "name": "Ernie 5.5 Flash Preview",
+   "organization": "baidu",
+   "license": "Apache 2.0",
+   "company": "Baidu",
+   "scores": {
+    "webdev": {
+     "rank": 50,
+     "score": 1618,
+     "votes": 1336,
+     "low": 1601,
+     "high": 1635.1
+    }
+   },
+   "provider": null,
+   "modelId": null,
+   "input": null,
+   "output": null,
+   "context": null
+  },
+  {
+   "name": "Muse Spark 1.3 (xHigh)",
+   "organization": "meta",
+   "license": "Proprietary",
+   "company": "Meta",
+   "scores": {
+    "webdev": {
+     "rank": 51,
+     "score": 1616.4,
+     "votes": 15707,
+     "low": 1610.3,
+     "high": 1622.6
+    },
+    "vision": {
+     "rank": 21,
+     "score": 1301.8,
+     "votes": 17275,
+     "low": 1295.5,
+     "high": 1308.2
+    }
+   },
+   "provider": "meta",
+   "modelId": "muse-spark-1.3",
+   "input": 1.25,
+   "output": 4.25,
+   "context": 1048576
+  },
+  {
+   "name": "GPT-5.6 Sol (xHigh, Codex Harness)",
+   "organization": "openai",
+   "license": "Proprietary",
+   "company": "OpenAI",
+   "scores": {
+    "webdev": {
+     "rank": 52,
+     "score": 1615.5,
+     "votes": 18575,
+     "low": 1609.7,
+     "high": 1621.2
+    }
+   },
+   "provider": null,
+   "modelId": null,
+   "input": null,
+   "output": null,
+   "context": null
+  },
+  {
+   "name": "Ergo",
+   "organization": "amazon",
+   "license": "Amazon Ergo Open-Weights License",
+   "company": "Amazon",
+   "scores": {
+    "webdev": {
+     "rank": 53,
+     "score": 1613,
+     "votes": 3057,
+     "low": 1601.5,
+     "high": 1624.5
+    }
+   },
+   "provider": null,
+   "modelId": null,
+   "input": null,
+   "output": null,
+   "context": null
+  },
+  {
+   "name": "Mistral 5 Nano (max)",
+   "organization": "mistral",
+   "license": "Mistral Ecosystem Open-Weight 5",
+   "company": "Mistral",
+   "scores": {
+    "webdev": {
+     "rank": 56,
+     "score": 1606.6,
+     "votes": 2911,
+     "low": 1593.6,
+     "high": 1619.7
+    }
+   },
+   "provider": "mistral",
+   "modelId": "mistral-5-nano",
+   "input": 0.105,
+   "output": 0.3,
+   "context": 1048576
+  },
+  {
+   "name": "U2 Flash",
+   "organization": "unisound",
+   "license": "Proprietary",
+   "company": "Unisound",
+   "scores": {
+    "webdev": {
+     "rank": 57,
+     "score": 1603.7,
+     "votes": 1476,
+     "low": 1587.1,
+     "high": 1620.2
+    }
+   },
+   "provider": null,
+   "modelId": null,
+   "input": null,
+   "output": null,
+   "context": null
+  },
+  {
+   "name": "Claude Haiku 5.5 (High)",
+   "organization": "anthropic",
+   "license": "Proprietary",
+   "company": "Anthropic",
+   "scores": {
+    "webdev": {
+     "rank": 58,
+     "score": 1593.3,
+     "votes": 15818,
+     "low": 1587.1,
+     "high": 1599.5
+    }
+   },
+   "provider": "anthropic",
+   "modelId": "claude-haiku-5-5",
+   "input": 0.1,
+   "output": 0.5,
+   "context": 1000000
+  },
+  {
+   "name": "Qwen3.8-27B",
+   "organization": "alibaba",
+   "license": "Apache 2.0",
+   "company": "Alibaba",
+   "scores": {
+    "webdev": {
+     "rank": 59,
+     "score": 1590.7,
+     "votes": 23105,
+     "low": 1585,
+     "high": 1596.5
+    },
+    "vision": {
+     "rank": 47,
+     "score": 1276,
+     "votes": 12298,
+     "low": 1269.3,
+     "high": 1282.8
+    }
+   },
+   "provider": null,
+   "modelId": null,
+   "input": null,
+   "output": null,
+   "context": null
+  },
+  {
+   "name": "Hy4 Flash",
+   "organization": "tencent",
+   "license": "tencent-hy-license",
+   "company": "Tencent",
+   "scores": {
+    "webdev": {
+     "rank": 63,
+     "score": 1584.8,
+     "votes": 4467,
+     "low": 1574.7,
+     "high": 1594.9
+    }
+   },
+   "provider": null,
+   "modelId": null,
+   "input": null,
+   "output": null,
+   "context": null
+  },
+  {
+   "name": "Step 5 Preview (High)",
+   "organization": "stepfun",
+   "license": "Proprietary",
+   "company": "StepFun",
+   "scores": {
+    "webdev": {
+     "rank": 64,
+     "score": 1582.7,
+     "votes": 10064,
+     "low": 1575.4,
+     "high": 1590
+    }
+   },
+   "provider": "stepfun",
+   "modelId": "step-5-preview",
+   "input": 1.04613,
+   "output": 2.98895,
+   "context": 1000000
+  },
+  {
+   "name": "DeepSeek-V4-Flash (High)",
+   "organization": "deepseek",
+   "license": "MIT",
+   "company": "DeepSeek",
+   "scores": {
+    "webdev": {
+     "rank": 66,
+     "score": 1581.9,
+     "votes": 4767,
+     "low": 1572.4,
+     "high": 1591.3
+    }
+   },
+   "provider": null,
+   "modelId": null,
+   "input": null,
+   "output": null,
+   "context": null
+  },
+  {
+   "name": "MiniMax-M3.1-Flash",
+   "organization": "minimax",
+   "license": "MiniMax Community License",
+   "company": "MiniMax",
+   "scores": {
+    "webdev": {
+     "rank": 67,
+     "score": 1581.8,
+     "votes": 8688,
+     "low": 1574.2,
+     "high": 1589.4
+    }
+   },
+   "provider": "minimax",
+   "modelId": "MiniMax-M3.1-Flash",
+   "input": 0.15,
+   "output": 0.6,
+   "context": 1000000
+  },
+  {
+   "name": "Mistral Large 4",
+   "organization": "mistral",
+   "license": "Modified MIT",
+   "company": "Mistral",
+   "scores": {
+    "webdev": {
+     "rank": 70,
+     "score": 1574.5,
+     "votes": 5512,
+     "low": 1565.1,
+     "high": 1583.8
+    }
+   },
+   "provider": "mistral",
+   "modelId": "mistral-large-4",
+   "input": 0.7,
+   "output": 2.1,
+   "context": 1048576
+  },
+  {
+   "name": "Gemma 4 31B",
+   "organization": "google",
+   "license": "Apache 2.0",
+   "company": "Google",
+   "scores": {
+    "vision": {
+     "rank": 44,
+     "score": 1279.7,
+     "votes": 41862,
+     "low": 1274.3,
+     "high": 1285
+    }
+   },
+   "provider": null,
+   "modelId": null,
+   "input": null,
+   "output": null,
+   "context": null
+  },
+  {
+   "name": "Gemini 3.5 Flash-Lite",
+   "organization": "google",
+   "license": "Proprietary",
+   "company": "Google",
+   "scores": {
+    "vision": {
+     "rank": 52,
+     "score": 1269.2,
+     "votes": 10596,
+     "low": 1261.8,
+     "high": 1276.5
+    }
+   },
+   "provider": "google",
+   "modelId": "gemini-3.5-flash-lite",
+   "input": 0.3,
+   "output": 2.5,
+   "context": 1048576
+  },
+  {
+   "name": "Kimi K2.5 (Thinking)",
+   "organization": "moonshot",
+   "license": "Modified MIT",
+   "company": "Moonshot AI",
+   "scores": {
+    "vision": {
+     "rank": 53,
+     "score": 1269.1,
+     "votes": 27766,
+     "low": 1263.6,
+     "high": 1274.6
+    }
+   },
+   "provider": null,
+   "modelId": null,
+   "input": null,
+   "output": null,
+   "context": null
+  },
+  {
+   "name": "Qwen3.5-397B-A17B",
+   "organization": "alibaba",
+   "license": "Apache 2.0",
+   "company": "Alibaba",
+   "scores": {
+    "vision": {
+     "rank": 61,
+     "score": 1262.3,
+     "votes": 33208,
+     "low": 1257.3,
+     "high": 1267.4
+    }
+   },
+   "provider": null,
+   "modelId": null,
+   "input": null,
+   "output": null,
+   "context": null
+  },
+  {
+   "name": "Gemma 4 26B A4B",
+   "organization": "google",
+   "license": "Apache 2.0",
+   "company": "Google",
+   "scores": {
+    "vision": {
+     "rank": 64,
+     "score": 1259.2,
+     "votes": 23525,
+     "low": 1252.9,
+     "high": 1265.5
+    }
+   },
+   "provider": null,
+   "modelId": null,
+   "input": null,
+   "output": null,
+   "context": null
+  },
+  {
+   "name": "Gemini 2.5 Flash Preview (09-2025)",
+   "organization": "google",
+   "license": "Proprietary",
+   "company": "Google",
+   "scores": {
+    "vision": {
+     "rank": 68,
+     "score": 1252.8,
+     "votes": 4742,
+     "low": 1243.1,
+     "high": 1262.6
+    }
+   },
+   "provider": null,
+   "modelId": null,
+   "input": null,
+   "output": null,
+   "context": null
+  },
+  {
+   "name": "Kimi K2.5 (Instant)",
+   "organization": "moonshot",
+   "license": "Modified MIT",
+   "company": "Moonshot AI",
+   "scores": {
+    "vision": {
+     "rank": 69,
+     "score": 1252.7,
+     "votes": 4065,
+     "low": 1242.1,
+     "high": 1263.3
+    }
+   },
+   "provider": null,
+   "modelId": null,
+   "input": null,
+   "output": null,
+   "context": null
+  }
+ ]
+}

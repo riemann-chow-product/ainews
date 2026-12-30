@@ -1,0 +1,89 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import { modelCost, cycleDay, nextCycle, claimed, price, frontier, csv } from '../lib/cost.js';
+import { validUpdate, snapshot, mergeUpdates } from '../lib/sync.js';
+import { filterNews, stories, digest, cleanURL, tidySummary } from '../lib/news.js';
+import { promptFields, fillPrompt, promptCatalog } from '../lib/prompts.js';
+import { currentEvents, combineEvents } from '../lib/resets.js';
+import { summarize } from '../calendar.js';
+import { weekOf } from '../lib/time.js';
+import {parseFeed} from '../service/sources.js';
+import {price as matchPrice} from '../service/rank.js';
+
+test('reset calculations survive dates without times and keep unconfirmed events separate',()=>{
+  const rows=[{kind:'reset',date:'2026-02-01',time:''},{kind:'reset',date:'2026-02-03',time:'12:00'},{kind:'forecast',date:'2026-02-04'}];
+  assert.equal(summarize(rows).median,'2.5');
+  const merged=combineEvents('claude',[{...rows[0],id:'one'}],[{...rows[2],id:'one'}]);
+  assert.equal(merged[0].kind,'reset');
+});
+test('query history and separately reported forecast through public MCP',async()=>{
+  const fetcher=async(_,init)=>{
+    const request=JSON.parse(init.body);
+    const data=request.params.name==='list_reset_events'?
+      {product:'claude',events:[{kind:'reset',effective_at:'2025-05-30T16:05:00Z'}]}:
+      {products:[{product:'claude',announced_upcoming_reset:{kind:'banked',effective_at:'2099-05-15T00:00:00Z'}}]};
+    return new Response('event: message\ndata: '+JSON.stringify({result:{content:[{type:'text',text:JSON.stringify(data)}]}})+'\n\n');
+  };
+  const {records,statusAvailable}=await currentEvents('claude',{fetcher});
+  assert.equal(records[0].date,'2025-05-31');assert.equal(records[1].kind,'forecast');assert(statusAvailable);
+});
+test('news cleaning, keyword intersection, groups and reports',()=>{
+  assert.equal(cleanURL('javascript:alert(1)'),'');
+  assert.equal(cleanURL('https://name:pass@host.example/page'),'');
+  assert.equal(tidySummary('一段可读的正文 <span data-lark-record-data="{'),'一段可读的正文');
+  const feed='<rss><channel><item><title>Google releases Gemini model</title><link>https://example.org/a</link><pubDate>2026-09-19T07:00:00Z</pubDate><description>Some useful text &lt;span data-lark-record-data="abc"</description></item></channel></rss>';
+  const [a]=parseFeed({id:'deepmind',name:'Google DeepMind',type:'official'},feed,Date.parse('2026-09-20'));
+  const b={...a,id:'b',source:'aws',time:a.time-60_000};
+  assert.equal(a.summary,'Some useful text');
+  assert.equal(filterNews([a,b],{pick:true,q:'Gemini Google',tags:['gemini'],source:'deepmind'}).length,1);
+  assert.equal(filterNews([a],{since:'2026-09-20'}).length,0);
+  assert.equal(stories([a,b],a.time+2000)[0].providers,2);
+  assert.equal(stories([a],a.time+50*3600*1000).length,0);
+  assert.equal(digest([a,b],'weekly',weekOf(a.day)).total,2);
+  assert.equal(digest([a,b],'monthly','2026-08').total,0);
+  assert.equal(weekOf('2027-01-01'),'2026-12-28');
+});
+test('price calculator preserves missing prices, original currency and provider identity',()=>{
+  assert.equal(modelCost({input:2,output:5},1e6,2e5),3);
+  assert.equal(modelCost({input:2,output:null},1e6,2e5),null);
+  assert.equal(modelCost({input:0},1e6,0),0);
+  assert.equal(price(null),'—');assert.equal(price(.5,7),'¥3.5');
+  const m={id:'alpha',name:'Alpha',cost:{input:1,output:2},limit:{context:4096}};
+  const providers={vendor:{models:{a:m}}};
+  assert.equal(matchPrice('Alpha (high)','vendor',providers).input,1);
+  assert.equal(matchPrice('Alpha','other',providers).input,null);
+  providers.vendor.models.b={...m,id:'alpha-custom'};
+  assert.equal(matchPrice('Alpha','vendor',providers).input,null);
+  assert.match(csv([['=SUM(1,2)']]),/['"]'=SUM/);
+});
+test('price frontier considers the best cheaper option and excludes missing costs',()=>{
+  const rows=[{key:'a',cost:2,score:3},{key:'b',cost:2,score:4},{key:'c',cost:1,score:2},
+    {key:'d',cost:3,score:3},{key:'e',cost:null,score:10}];
+  const {leaders,better}=frontier(rows);
+  assert.deepEqual(leaders.map(r=>r.key),['c','b']);
+  assert.equal(better.get('a').key,'b');assert.equal(better.get('d').key,'b');
+});
+test('claim cycles use provider time, fall back to Beijing, and roll into a new year',()=>{
+  const daily={cycle:'daily',resetUtc:'00:00'},monthly={cycle:'monthly'};
+  const last=Date.parse('2026-12-31T15:59:59Z'),after=last+1000;
+  assert.equal(cycleDay(daily,after),'2026-12-31');
+  assert.equal(cycleDay(monthly,after),'2027-01-01');
+  assert.equal(nextCycle(monthly,last),after);
+  assert.equal(nextCycle(daily,last),Date.parse('2027-01-01T00:00Z'));
+  assert(claimed(monthly,'2026-12-01',last));assert(!claimed(monthly,'2026-12-31',after));
+  assert(claimed({cycle:'once'},'2020-01-01',after));
+});
+test('updated reading data merges by timestamp, including removals',()=>{
+  const row={category:'read',item:'id-1',changed:12,value:1};
+  const removed={...row,changed:13,value:null};
+  assert.deepEqual(mergeUpdates([removed],[row]),[removed]);
+  assert(!snapshot(mergeUpdates([row],[removed]),'read').size);
+  assert.equal(validUpdate({...row,item:'<script>'}),false);
+  assert.equal(validUpdate({...row,changed:Date.now()+3_600_000}),false);
+});
+test('editable prompts keep input literal without recursive expansion',()=>{
+  assert(promptCatalog.length>=28);
+  for(const item of promptCatalog)assert(promptFields(item.body).length>0);
+  assert.equal(fillPrompt('【a】【b】',{a:'【b】',b:'ok'}),'【b】ok');
+  assert.equal(fillPrompt('【a】',{a:'  '}),'【a】');
+});

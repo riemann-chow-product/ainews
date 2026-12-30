@@ -1,0 +1,113 @@
+import { sources } from '../lib/catalog.js';
+import { deduplicate, tidySummary } from '../lib/news.js';
+import { currentEvents, combineEvents, productById } from '../lib/resets.js';
+import { parseFeed } from './sources.js';
+import { refreshRanking } from './rank.js';
+import seed from '../data/news.json' with {type:'json'};
+import archive from '../data/resets.json' with {type:'json'};
+import ranking from '../data/leaderboard.json' with {type:'json'};
+
+const minute = 60_000;
+
+// A request may acquire a short lease to refresh a fixed source. Readers can still use the previous edition.
+async function claim(db, name, now) {
+  const row = await db.prepare(`INSERT INTO feed_cache (source, checked, next_try, payload)
+    VALUES (?,0,?,'null') ON CONFLICT(source) DO UPDATE SET next_try=excluded.next_try
+    WHERE feed_cache.next_try <= ? RETURNING source`).bind(name,now+minute,now).first();
+  return Boolean(row);
+}
+
+async function refresh(db, name, old, ttl, load) {
+  if (!await claim(db,name,Date.now())) return null;
+  try {
+    const result=await load(old?.etag,old);
+    const checked=Date.now();
+    const payload=result.same ? old.payload : JSON.stringify(result.data);
+    if (!payload || payload==='null' || payload.length>800000) throw Error('Invalid edition');
+    const etag=(result.same ? old.etag : result.etag) || null;
+    await db.prepare('UPDATE feed_cache SET checked=?, next_try=?, payload=?, etag=?, problem=NULL WHERE source=?')
+      .bind(checked,checked+ttl,payload,etag,name).run();
+    return {source:name,checked,payload,next_try:checked+ttl};
+  } catch (err) {
+    const next=Date.now()+Math.max(5*minute,Math.min(ttl,15*minute),err.retry || 0);
+    const problem=String(err.message).slice(0,100);
+    console.warn('Refresh failed',name,problem);
+    await db.prepare('UPDATE feed_cache SET next_try=?, problem=? WHERE source=?').bind(next,problem,name).run();
+    return null;
+  }
+}
+
+async function single(env,ctx,name,ttl,loader,wait=false) {
+  const row=await env.DB.prepare('SELECT * FROM feed_cache WHERE source=?').bind(name).first();
+  if (row?.next_try>Date.now()) return row;
+  const work=refresh(env.DB,name,row,ttl,loader);
+  if(wait) return await work || row;
+  ctx.waitUntil(work);
+  return row;
+}
+
+async function sourceUpdate(source,previous,etag) {
+  const headers={ accept:'application/rss+xml, application/xml, application/json, text/xml, */*;q=0.5',
+    'user-agent':'AINEWS/1.0 (+https://github.com/riemann-chow-product/ainews)' };
+  if (source.url.includes('api.github.com')) headers.accept='application/vnd.github+json';
+  if (etag) headers['if-none-match']=etag;
+  const res=await fetch(source.url,{headers,signal:AbortSignal.timeout(source.id==='geekpark'?18000:10500)});
+  if(res.status===304 && previous?.checked) return {same:true};
+  if(!res.ok) {
+    const error=Error('HTTP '+res.status);
+    const after=res.headers.get('retry-after');
+    if(after) error.retry=(Number(after)*1000 || Date.parse(after)-Date.now() || 0);
+    throw error;
+  }
+  const raw=await res.text();
+  if(raw.length>5_000_000) throw Error('Size limit');
+  const items=parseFeed(source,raw);
+  const old=previous?.checked ? JSON.parse(previous.payload) : [];
+  const merged=deduplicate([...items,...old]).slice(0,160);
+  return {etag:res.headers.get('etag'),data:merged};
+}
+
+export async function news(env,ctx) {
+  const all=await env.DB.prepare("SELECT * FROM feed_cache WHERE source LIKE 'news:%'").all();
+  const cache=new Map(all.results.map(row=>[row.source,row]));
+  const due=sources.filter(s=>(cache.get('news:'+s.id)?.next_try || 0)<=Date.now())
+    .sort((a,b)=>(cache.get('news:'+a.id)?.next_try || 0)-(cache.get('news:'+b.id)?.next_try || 0));
+  // Bound parallel requests, CPU and database writes. No background schedule is necessary.
+  if(due.length) ctx.waitUntil(Promise.allSettled(due.slice(0,4).map(source=>{
+    const key='news:'+source.id, previous=cache.get(key);
+    return refresh(env.DB,key,previous,source.type==='official'?60*minute:20*minute,etag=>sourceUpdate(source,previous,etag));
+  })));
+  const rows=[],status=[];
+  for(const source of sources) {
+    const entry=cache.get('news:'+source.id);
+    if(entry?.checked) rows.push(...JSON.parse(entry.payload));
+    status.push({id:source.id,checked:entry?.checked||null,stale:!!entry?.problem});
+  }
+  const items=deduplicate([...rows,...seed.items]).slice(0,2300).map(row=>
+    row.summary?{...row,summary:tidySummary(row.summary)}:row);
+  return {checkedAt:Math.max(seed.checkedAt,...status.map(s=>s.checked || 0)),sources:status,items};
+}
+
+export async function monitor(id,env,ctx) {
+  if(!Object.hasOwn(productById,id)) return null;
+  const row=await single(env,ctx,'reset:'+id,15*minute,async(_,old)=>{
+    const {records,statusAvailable,checkedBySource}=await currentEvents(id);
+    if(!records.length)throw Error('No valid events');
+    const previous=old?.checked?JSON.parse(old.payload):[];
+    const before=Array.isArray(previous)?previous:previous.records;
+    const retained=before.filter(item=>item.kind!=='forecast'||!statusAvailable);
+    const merged=combineEvents(id,retained,records).slice(0,540).map(({post,...entry})=>entry);
+    return {data:{records:merged,statusAvailable,checkedBySource}};
+  },true);
+  const current=row?.checked ? JSON.parse(row.payload) : [];
+  const events=combineEvents(id,archive.entries[id],Array.isArray(current)?current:current.records);
+  return {product:id,source:'Tooloy MCP',checkedAt:row?.checked || archive.checkedAt,
+    statusAvailable:!!current.statusAvailable,checkedBySource:current.checkedBySource||null,
+    stale:!!row?.problem || !row?.checked,events};
+}
+
+export async function leaderboard(env,ctx) {
+  const row=await single(env,ctx,'ranks',12*60*minute,async()=>({data:await refreshRanking()}));
+  const data=row?.checked ? JSON.parse(row.payload) : ranking;
+  return {...data,checkedAt:row?.checked||null,stale:!!row?.problem};
+}

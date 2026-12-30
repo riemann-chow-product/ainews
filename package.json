@@ -1,0 +1,26 @@
+{
+  "name": "ainews",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "build": "node scripts/build.mjs",
+    "serve": "node scripts/serve.mjs",
+    "check": "node scripts/check.mjs",
+    "test:routes": "node tests/browse.cjs",
+    "test:flows": "node tests/flows.cjs",
+    "build:service": "node scripts/service.mjs",
+    "seed": "node scripts/seed.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.27.4",
+    "fast-xml-parser": "5.12.2",
+    "fzstd": "0.1.1",
+    "hyparquet": "1.35.3",
+    "playwright": "1.62.1",
+    "uqr": "0.1.3"
+  }
+}
