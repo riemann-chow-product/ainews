@@ -2,8 +2,10 @@ import { sources, sourcesById, topics } from '../lib/catalog.js';
 import { filterNews, digest, stories } from '../lib/news.js';
 import { dayOf, periodOf, DAY } from '../lib/time.js';
 import { productById } from '../lib/resets.js';
+import { timeline } from '../lib/milestones.js';
 import { summarize } from '../calendar.js';
-import { news, monitor, leaderboard } from './data.js';
+import { articleId, lookupArchive, readIssue } from './archive.js';
+import { news, monitor, leaderboard, exchange } from './data.js';
 import { pagesURL } from './reader.js';
 import offers from '../data/offers.json' with {type:'json'};
 
@@ -35,24 +37,37 @@ export async function api(path,params,env,ctx) {
     return {...info,today,stats,events:params.has('date')?selected.filter(e=>e.date===params.get('date')):selected};
   }
   if(kind==='leaderboard') return leaderboard(env,ctx);
-  if(kind==='free-tokens') return {offers};
+  if(kind==='free-tokens') return {offers,exchange:await exchange(env,ctx)};
+  if(kind==='items'&&params.has('ids')){
+    const ids=params.get('ids').split(',');
+    if(!ids.length||ids.length>80||!ids.every(articleId))return null;
+    return {items:(await lookupArchive(env.DB,ids)).map(named)};
+  }
   const data=await news(env,ctx);
   const {checkedAt,items}=data;
   if(kind==='sources') return {checkedAt,sources:sources.map((s,i)=>({...s,...data.sources[i]}))};
-  if(kind==='topics') return {checkedAt,topics:topics.map(({id,name,type})=>({id,name,type,count:items.filter(i=>i.tags.includes(id)).length}))};
+  if(kind==='topics') {
+    if(sub) {
+      const topic=topics.find(t=>t.id===sub);
+      if(!topic)return null;
+      const rows=timeline(items,sub);
+      return {id:sub,name:topic.name,type:topic.type,checkedAt,total:rows.length,offset,
+        entries:rows.slice(offset,offset+limit).map(r=>r.id?named(r):{...r,kind:'milestone'})};
+    }
+    return {checkedAt,topics:topics.map(({id,name,type})=>({id,name,type,count:timeline(items,id).length}))};
+  }
   if(kind==='hot' || kind==='stories') {
     const groups=stories(items,Date.now(),kind==='hot'?48:168);
     if(sub || params.has('id')) return groups.find(g=>g.id===(sub || params.get('id'))) || null;
     return {checkedAt,stories:groups.slice(offset,offset+(kind==='hot'?Math.min(10,limit):limit))};
   }
   if(['daily','monthly','weekly'].includes(kind)) {
-    const keys=[...new Set(items.map(i=>periodOf(i.day,kind)))];
-    const key=(sub==='latest'?keys[0]:sub)||params.get('date')||keys[0];
-    if(!keys.includes(key)) return null;
-    return {checkedAt,available:keys,...digest(items,kind,key)};
+    const issue=await readIssue(env.DB,kind,sub==='latest'?null:sub||params.get('date'),items);
+    return issue?{checkedAt,...issue}:null;
   }
   if(kind==='items') {
-    const item=items.find(i=>i.id===(sub || params.get('id')));
+    const id=sub || params.get('id');
+    const item=items.find(i=>i.id===id)||(await lookupArchive(env.DB,[id]))[0];
     return item ? named(item) : null;
   }
   const results=filterNews(items,{q:params.get('q'),pick:kind==='featured',first:params.get('channel')==='firstParty',
@@ -118,6 +133,10 @@ async function call(name,args,env,ctx) {
     const models=value.models.filter(m=>m.scores[axis.id]).sort((a,b)=>a.scores[axis.id].rank-b.scores[axis.id].rank)
       .slice(0,n).map(m=>({name:m.name,company:m.company,input:m.input,output:m.output,...m.scores[axis.id]}));
     return {axis,source:value.source,credit:value.credit,priceUnit:'USD per million tokens',models};
+  }
+  if(name==='get_digest') {
+    const {archive,available,sections,...edition}=value;
+    return edition;
   }
   if(name==='reset_history') value.events=value.events.slice(0,30);
   return value;

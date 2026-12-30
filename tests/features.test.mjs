@@ -16,6 +16,16 @@ test('reset calculations survive dates without times and keep unconfirmed events
   const merged=combineEvents('claude',[{...rows[0],id:'one'}],[{...rows[2],id:'one'}]);
   assert.equal(merged[0].kind,'reset');
 });
+test('one post may include both an automatic reset and a separate banked credit',()=>{
+  const date='2026-06-18', id='2067399435009622521', time='09:00';
+  const row={date,id,time,kind:'reset'};
+  const merged=combineEvents('codex',[row,{...row,kind:'credit'}],[row,{...row,kind:'forecast'}]);
+  const pair=merged.filter(e=>e.id===id);
+  assert.equal(pair.length,2);
+  assert(pair.every(r=>r.note));
+  assert.equal(summarize(pair).credits,1);assert.equal(summarize(pair).resets,1);
+  assert.equal(combineEvents('claude',[{...row,id:'2120275296637321476'}])[0].kind,'credit');
+});
 test('query history and separately reported forecast through public MCP',async()=>{
   const fetcher=async(_,init)=>{
     const request=JSON.parse(init.body);

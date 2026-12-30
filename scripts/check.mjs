@@ -5,6 +5,7 @@ import {routes,nav,serviceURL,projectURL} from '../lib/routes.js';
 import {products} from '../lib/resets.js';
 import {pagesURL} from '../service/reader.js';
 import {topics,sources,topicsById,sourcesById} from '../lib/catalog.js';
+import {timeline,historicalNotes} from '../lib/milestones.js';
 import {promptCatalog} from '../lib/prompts.js';
 import {cleanURL} from '../lib/news.js';
 import {isDate} from '../lib/time.js';
@@ -52,9 +53,15 @@ for(const item of news.items) {
   assert(item.tags.every(k=>Object.hasOwn(topicsById,k)));
   assert.doesNotMatch(item.summary||'',/<\w+\s+|data-lark-record|&lt;span/i,item.id);
 }
+for(const note of historicalNotes){
+  assert(isDate(note.day)&&cleanURL(note.url)&&note.tags.every(k=>Object.hasOwn(topicsById,k)),note.title);
+}
+for(const {id} of topics)assert(timeline(news.items,id).length>0,'Empty topic '+id);
 for(const offer of offers){
   assert(cleanURL(offer.url)&&cleanURL(offer.claimUrl)&&isDate(offer.checkedAt));
-  if(offer.usd!==null)assert(offer.conversion);
+  assert(['daily','weekly','monthly','once','ongoing'].includes(offer.cycle));
+  if(offer.usd!==null)assert(offer.conversion&&Number.isFinite(offer.usd)&&offer.usd>=0);
+  if(offer.resetUtc)assert(/^([01]\d|2[0-3]):[0-5]\d$/.test(offer.resetUtc));
 }
 for(const axis of ranking.axes)assert(ranking.models.filter(m=>m.scores[axis.id]).length>=50);
 assert.equal(pagesURL,projectURL);

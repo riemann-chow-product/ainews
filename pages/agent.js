@@ -20,7 +20,7 @@ export function agentPage() {
   }
   function draw() {
     const common=heading(title(page),t('让你的 Agent 获取动态、热点、报告、模型价格和额度重置状态。','Give your agent access to AI updates, digests, rankings and usage resets.'),shareButton());
-    const rss=['featured','all','hot','daily','weekly','monthly'].map(k=>`<li>
+    const rss=channels.map(k=>`<li>
       <div><strong>${title(k)}</strong>${snippet(serviceURL+'/rss/'+k+'.xml','RSS')}</div>
       ${external(serviceURL+'/rss/'+k+'.xml',t('打开','Open'))}</li>`).join('');
     const request=`<button class="primary" id="run">${icon('play',14)}${t('发送测试请求','Test request')}</button>
@@ -45,7 +45,7 @@ export function agentPage() {
         <h3>${t('可用参数','Parameters')}</h3>
         <p>${t('资讯列表支持 q、source、category、tag、min、date、since、until、limit 和 offset。limit 最大为 100。日期用北京时间 YYYY-MM-DD。','News queries accept q, source, category, tag, min, date, since, until, limit and offset. Limit is capped at 100. Use YYYY-MM-DD in GMT+8.')}</p>
         <p>${t('用列表里的 id 读取单条内容。常用路径如下。','Look up individual items by returning IDs.')}</p>
-        ${snippet('/api/v1/items/{id}\n/api/v1/stories/{id}\n/api/v1/daily/{YYYY-MM-DD}\n/api/v1/weekly/{YYYY-MM-DD}\n/api/v1/monthly/{YYYY-MM}\n/api/v1/codex-resets/recent','API')}`
+        ${snippet('/api/v1/items/{id}\n/api/v1/topics/{id}\n/api/v1/stories/{id}\n/api/v1/daily/{YYYY-MM-DD}\n/api/v1/weekly/{YYYY-MM-DD}\n/api/v1/monthly/{YYYY-MM}\n/api/v1/codex-resets/recent','API')}`
     };
     mount(`<div class="agent-page">${common}<nav class="pills">${Object.entries(sections).map(([k,label])=>pill('section',k,label,current===k)).join('')}</nav>
       <article class="paper prose">${bodies[current]}</article>

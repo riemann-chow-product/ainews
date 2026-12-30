@@ -1,7 +1,10 @@
 import { sources } from '../lib/catalog.js';
 import { deduplicate, tidySummary } from '../lib/news.js';
 import { currentEvents, combineEvents, productById } from '../lib/resets.js';
+import { storeArchive } from './archive.js';
 import { parseFeed } from './sources.js';
+import { fetchExchange } from './exchange.js';
+import quote from '../data/exchange.json' with {type:'json'};
 import { refreshRanking } from './rank.js';
 import seed from '../data/news.json' with {type:'json'};
 import archive from '../data/resets.json' with {type:'json'};
@@ -75,7 +78,11 @@ export async function news(env,ctx) {
   // Bound parallel requests, CPU and database writes. No background schedule is necessary.
   if(due.length) ctx.waitUntil(Promise.allSettled(due.slice(0,4).map(source=>{
     const key='news:'+source.id, previous=cache.get(key);
-    return refresh(env.DB,key,previous,source.type==='official'?60*minute:20*minute,etag=>sourceUpdate(source,previous,etag));
+    return refresh(env.DB,key,previous,source.type==='official'?60*minute:20*minute,async etag=>{
+      const next=await sourceUpdate(source,previous,etag);
+      if(!next.same)await storeArchive(env.DB,next.data);
+      return next;
+    });
   })));
   const rows=[],status=[];
   for(const source of sources) {
@@ -83,6 +90,11 @@ export async function news(env,ctx) {
     if(entry?.checked) rows.push(...JSON.parse(entry.payload));
     status.push({id:source.id,checked:entry?.checked||null,stale:!!entry?.problem});
   }
+  // Backfill earlier editions once, then index only newly polled sources.
+  if(rows.length) await single(env,ctx,'archive:initial',365*24*60*minute,async()=>{
+    await storeArchive(env.DB,deduplicate(rows));
+    return {data:{complete:true}};
+  });
   const items=deduplicate([...rows,...seed.items]).slice(0,2300).map(row=>
     row.summary?{...row,summary:tidySummary(row.summary)}:row);
   return {checkedAt:Math.max(seed.checkedAt,...status.map(s=>s.checked || 0)),sources:status,items};
@@ -104,6 +116,15 @@ export async function monitor(id,env,ctx) {
   return {product:id,source:'Tooloy MCP',checkedAt:row?.checked || archive.checkedAt,
     statusAvailable:!!current.statusAvailable,checkedBySource:current.checkedBySource||null,
     stale:!!row?.problem || !row?.checked,events};
+}
+
+export async function exchange(env,ctx) {
+  const row=await single(env,ctx,'rates',6*60*minute,async(_,previous)=>{
+    const result=await fetchExchange();
+    if(previous?.checked&&result.data.date<JSON.parse(previous.payload).date)throw Error('Older reference rate');
+    return result;
+  });
+  return row?.checked?JSON.parse(row.payload):quote;
 }
 
 export async function leaderboard(env,ctx) {

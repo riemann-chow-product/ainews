@@ -24,11 +24,16 @@ async function exercise(browser,phone){
     const {default:worker}=await import('../service/index.js');
     const {pagesOrigin}=await import('../service/reader.js');
     const DB=localDB();
+    const {storeArchive}=await import('../service/archive.js');
+    const sample={...require('../data/news.json').items[0],id:'old-story',title:'Archived public bookmark'};
+    await storeArchive(DB,[sample]);
+    await DB.prepare('INSERT INTO reader_items(reader,category,item,changed,value) VALUES(?,?,?,?,?)')
+      .bind('test-reader','saved',sample.id,Date.now(),'1').run();
     local={DB};
     // Fulfill these private requests in a disposable local DB. They never leave this process.
     await context.route(serviceURL+'/**',async route=>{
       const from=route.request(),u=new URL(from.url());
-      if(!['/account','/api/sync','/api/feedback'].includes(u.pathname))return route.abort();
+      if(!['/account','/api/sync','/api/feedback','/api/v1/items'].includes(u.pathname))return route.abort();
       const headers=new Headers(from.headers());
       if(headers.get('origin')===base.origin)headers.set('origin',pagesOrigin);
       if(u.pathname!=='/api/feedback'){
@@ -139,7 +144,12 @@ async function exercise(browser,phone){
     await click('[data-follow="openai"]');await follow('a[href*="id=openai"]','topic/');
     assert.equal(await attr('[data-follow]','aria-pressed'),'true');
     await click('[data-order]');assert.match(await text('[data-order]'),/最早/);
-    pass('hot story, timeline order, topic filtering and follow state');
+    await click('.milestones-only');
+    assert.equal(await p.locator('.timeline-list [data-row]').count(),0);
+    const yr=await attr('.timeline-list time','datetime')||await text('.timeline-list time');
+    await click('[data-year="'+yr.slice(0,4)+'"]');
+    assert((await p.locator('.timeline-list .historical time').allTextContents()).every(d=>d.startsWith(yr.slice(0,4))));
+    pass('hot story, timeline order, historical milestones, year filter and follow state');
     await goto('daily/');
     await click('button[data-archive]');assert((await p.locator('#modal [aria-current]').count())>0);
     await close();
@@ -167,7 +177,13 @@ async function exercise(browser,phone){
     await goto('free-tokens/');assert.equal(await attr('[data-record=workers-ai]','aria-pressed'),'true');
     await click('[data-claims]');await click('[data-undo]');
     assert.equal(await attr('[data-record=workers-ai]','aria-pressed'),'false');
-    pass('credit collection, reload, claim history and undo');
+    await click('[data-cycle=weekly]');
+    await click('[data-record=napkin]');assert.equal(await attr('[data-record=napkin]','aria-pressed'),'true');
+    await click('[data-record=napkin]');
+    await click('[data-conversion]');await q('#currency input').fill('0');await click('#currency .primary');
+    assert.match(await text('#rate-summary'),/美元/);
+    await click('[data-conversion]');await click('#auto-rate');assert.match(await text('#rate-summary'),/ECB/);
+    pass('credit collection, weekly claims, reload, history, undo and currency settings');
     await goto('prompts/');await click('[data-kind=learn]');await click('[data-pin=plain]');
     await click('[data-kind=saved]');assert.equal(await p.locator('.prompt-card').count(),1);
     await follow('.prompt-card h3 a','prompt/');
@@ -215,6 +231,14 @@ async function exercise(browser,phone){
         pass('production anonymous account popup with platform sign-in URL');
       }
       await popup.close();
+    }
+    if(mock){
+      await goto('starred/');
+      assert.match(await text('[data-row=old-story]'),/Archived public bookmark/);
+      await follow('[data-open=old-story]','items/');
+      assert.equal(await text('h1'),'Archived public bookmark');
+      await goto('more/');
+      pass('saved article recovered from the archive after sync on another device');
     }
     await Promise.all([p.waitForNavigation({timeout:45000}),click('.account-page [data-language=en]')]);
     await ready();assert.equal(await attr('html','lang'),'en');

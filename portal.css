@@ -518,3 +518,7 @@ tbody tr:hover td { background-color:color-mix(in srgb,var(--accent) 4%,var(--su
   .report-tabs .btn { padding-inline:7px; }
   .row-actions button { width:30px; }
 }
+
+.historical .tag { background:var(--active); color:var(--accent); padding:2px 7px; font-size:11.5px; }
+.historical::before { background:var(--amber); }
+.milestones-only[aria-pressed=true] { color:var(--accent); background:var(--active); }

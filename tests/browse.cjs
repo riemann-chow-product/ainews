@@ -37,7 +37,7 @@ async function audit(browser,mobile,views){
     const response=await browserPage.goto(addr,{waitUntil:'domcontentloaded',timeout:65000});
     assert.equal(response.status(),200,addr);
     await browserPage.locator('body[data-ready=true]').waitFor({state:'attached',timeout:40000});
-    if(!offline&&route.endsWith('-reset'))await browserPage.waitForFunction(()=>document.body.dataset.source,{},{timeout:30000});
+    if(!offline&&(!route||route.endsWith('-reset')))await browserPage.waitForFunction(()=>document.body.dataset.source,{},{timeout:30000});
     if(route==='hot')story=await browserPage.locator('.hot-content h2 a').first().evaluate(a=>new URL(a.href).searchParams.get('id')).catch(()=>sample);
     if(route==='all')item=await browserPage.locator('[data-row]').first().getAttribute('data-row');
     const measurement=await browserPage.evaluate(()=>{

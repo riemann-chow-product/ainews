@@ -3,15 +3,18 @@ import { searchBox } from './articles.js';
 import { shareData } from '../lib/share.js';
 import { selection, setMany } from '../lib/state.js';
 import { price, claimed, cycleDay, nextCycle, remaining } from '../lib/cost.js';
-import { stamp, dayOf } from '../lib/time.js';
+import exchange from '../data/exchange.json' with {type:'json'};
+import { stamp, dayOf, weekOf } from '../lib/time.js';
 
-const cycles={daily:t('每日刷新','Daily'),monthly:t('每月刷新','Monthly'),once:t('一次性','One-time'),ongoing:t('长期免费','Ongoing')};
-const categories={'推理':'Inference','搜索':'Search','编程':'Coding','音频':'Audio','向量':'Embeddings','视频':'Video','图像':'Images','办公':'Office','开发':'Development'};
+const cycles={daily:t('每日刷新','Daily'),weekly:t('每周刷新','Weekly'),monthly:t('每月刷新','Monthly'),once:t('一次性','One-time'),ongoing:t('长期免费','Ongoing')};
+const categories={'推理':'Inference','搜索':'Search','编程':'Coding','音频':'Audio','向量':'Embeddings','视频':'Video','图像':'Images','办公':'Office','开发':'Development','对话':'Chat'};
 const tag=key=>t(key,categories[key]);
-const keyFor=(o,now)=>o.id+(o.cycle==='daily'?':'+cycleDay(o,now):o.cycle==='monthly'?':'+cycleDay(o,now).slice(0,7):'');
+const keyFor=(o,now)=>o.id+(o.cycle==='daily'?':'+cycleDay(o,now):o.cycle==='weekly'?':'+weekOf(cycleDay(o,now)):o.cycle==='monthly'?':'+cycleDay(o,now).slice(0,7):'');
 const isClaimed=(o,now)=>claimed(o,selection('claims').get(keyFor(o,now)),now);
 const button=(o,active)=>`<button data-record="${o.id}" aria-pressed="${active}" class="${active?'btn marked':'primary'}">${active?icon('check',15)+t('已记录','Recorded'):t('标记已领','Mark claimed')}</button>`;
-const money=value=>price(value,Number(get('rate'))||0);
+let quote=exchange;
+const offerRate=()=>get('offer-rate',quote.rate);
+const money=value=>price(value,offerRate());
 const initials=o=>o.name.split(/[\s-]/).map(s=>s[0]).slice(0,2).join('').toUpperCase();
 function logo(o) {
   const hue=Array.from(o.id).reduce((sum,c)=>sum+c.charCodeAt(0)*23,0)%360;
@@ -20,7 +23,11 @@ function logo(o) {
 export async function offersPage() {
   const saved=seed('offers').catch(()=>null);
   let offers;
-  try {offers=(await api('/api/v1/free-tokens',5000)).offers;}catch{}
+  try {
+    const response=await api('/api/v1/free-tokens',7500);
+    if(response.offers?.length&&response.offers.length>=((await saved)?.length||0))offers=response.offers;
+    if(response.exchange?.rate>0&&response.exchange.date>=quote.date)quote=response.exchange;
+  }catch{}
   document.body.dataset.source=offers?.length?'online':'archive';
   if(!offers?.length)offers=await saved;
   const list=new Map(offers.map(o=>[o.id,o]));
@@ -31,7 +38,7 @@ export async function offersPage() {
   const controls=`<div class="flex"><button class="muted-link" data-changes>${icon('reset',15)}${t('更新记录','Updates')}</button>${shareButton()}</div>`;
   mount(heading(title(page),t('免费额度与免费 API。按公开单价估算，使用资格以服务商条款为准。','Free credits and APIs. Estimates use published prices. Provider terms apply.'),controls)+
     `<div class="offer-tools flex"><a class="muted-link" href="${url('feedback',{kind:'offer'})}">${icon('plus',15)}${t('提报一条羊毛','Submit an offer')}</a>
-      <button data-conversion class="muted-link">${icon('info',14)}${t('怎么折算','Valuation')}</button></div>
+      <span class="meta" id="rate-summary"></span><button data-conversion class="muted-link">${icon('info',14)}${t('怎么折算','Valuation')}</button></div>
     <dl class="offer-totals paper"></dl>
     <section class="paper collection"><div class="between"><div><h2>${t('我的卡册','My collection')}</h2><span id="collection-count" class="meta"></span></div>
       <button class="muted-link" data-login>${icon('user',15)}${t('登录同步卡册','Sync collection')}</button></div>
@@ -45,7 +52,7 @@ export async function offersPage() {
       </div>
     </div>
     <div class="pills" id="cycles"></div><div id="offers"></div>
-    <p class="credits">${t('记录按钮只更新卡册。实际开通、登录和领取都在各服务商官网完成。无明确重置时间的额度按北京时间切换打卡周期。','Marking an offer updates your collection only. Redeem with each provider. Unknown reset times use Beijing calendar boundaries.')}</p>`);
+    <p class="credits">${t('记录按钮只更新卡册。实际开通、登录和领取都在各服务商官网完成。无明确重置时间的额度按北京时间切换打卡周期，周额度按周一重置。','Marking an offer updates your collection only. Redeem with each provider. Unknown reset times use Beijing calendar boundaries. Weekly credits roll over on Mondays.')}</p>`);
   function recordList() {
     return [...selection('claims').entries()].map(([key,day])=>({key,day,offer:list.get(key.split(':')[0])})).filter(r=>r.offer&&typeof r.day==='string');
   }
@@ -75,6 +82,7 @@ export async function offersPage() {
     $('.offer-totals').innerHTML=`<div><dt>${t('今天还能领','Available now')}</dt><dd>${money(usd)}</dd><small>${pending.filter(o=>o.usd!=null).length} ${t('项可折算','priced offers')}</small></div>
       <div><dt>${t('本月已领到','Recorded this month')}</dt><dd>${money(claimedUsd)}</dd><small>${recent.length} ${t('次记录','claims')}</small></div>
       <div><dt>${t('下次刷新','Next cycle')}</dt><dd id="countdown"></dd><small>${stamp(next)} GMT+8</small></div>`;
+    $('#rate-summary').textContent=offerRate()>0?(get('offer-rate')==null?'ECB '+quote.date:t('自定汇率','Custom rate'))+' · $1 ≈ ¥'+offerRate():t('美元计价','USD');
     tick();
     $('#collection-count').textContent=(offers.length-pending.length)+' / '+offers.length+t(' 张 · 当前周期',' cards this cycle');
     $('.mini-deck').innerHTML=offers.map(o=>`<button data-offer="${o.id}" class="mini-card ${isClaimed(o,now)?'collected':''}" title="${e(o.name)}">
@@ -96,7 +104,7 @@ export async function offersPage() {
     modal(o.name,`<div class="offer-details">
       <p class="accent">${e(o.amount)} · ${cycles[o.cycle]}</p><p>${e(o.description)}</p>
       <p>${o.usd!=null?'≈ '+money(o.usd)+' · '+e(o.conversion):t('没有可直接比较的公开单价，不计入金额。','No comparable list price. Excluded from totals.')}</p>
-      <p class="meta">${t('核对日期','Checked')} ${o.checkedAt} · ${external(o.url,t('查看官方条款','Provider terms'))}</p>
+      <p class="meta source-date">${t('核对日期','Checked')} ${o.checkedAt} · ${external(o.url,t('查看官方条款','Provider terms'))}</p>
       ${o.resetUtc?`<p class="meta">${t('刷新时间','Resets')} ${o.resetUtc} UTC · ${stamp(nextCycle(o)).slice(-5)} GMT+8</p>`:''}
       <div class="between">${external(o.claimUrl,t('去官网领取','Redeem with provider'))} ${button(o,isClaimed(o,Date.now()))}</div>
       <a href="${url('feedback',{kind:'correction',product:o.name})}" class="muted-link">${t('条款有变？提交纠错','Report changed terms')}</a></div>`);
@@ -121,10 +129,12 @@ export async function offersPage() {
     <div class="claim-history">${offers.slice().sort((a,b)=>b.checkedAt.localeCompare(a.checkedAt)).map(o=>`<div class="between">${external(o.url,o.name)}<time>${o.checkedAt}</time></div>`).join('')}</div>`));
   steps('[data-conversion]',()=>{
     modal(t('金额怎么计算','How valuation works'),`<p>${t('额度按服务商公开的同类付费单价折算成美元。未找到单价的项目保留领取入口，但不计入金额。可领取金额包括当前未记录的一次性额度和周期额度。','Public pay-as-you-go prices determine estimates. Missing prices are excluded. Current totals include one-time and recurring credits.')}</p>
-      <form class="form" id="currency"><label>${t('每美元折合人民币，填 0 显示美元','CNY per USD, 0 for USD')}<input name="rate" type="number" min="0" max="1000" step="0.0001" value="${e(get('rate',0))}"></label>
-      <button class="primary">${t('应用','Apply')}</button></form>
+      <p>${external(quote.source,t('欧洲央行参考汇率','ECB reference rates'))} · ${quote.date} · $1 ≈ ¥${quote.rate}</p>
+      <form class="form" id="currency"><label>${t('每美元折合人民币，填 0 显示美元','CNY per USD, 0 for USD')}<input name="rate" type="number" min="0" max="1000" step="0.00001" value="${e(offerRate())}"></label>
+      <div class="between"><button type="button" class="btn" id="auto-rate">${t('使用参考汇率','Use ECB rate')}</button><button class="primary">${t('应用','Apply')}</button></div></form>
       ${offers.filter(o=>o.usd!=null).map(o=>`<p>${external(o.url,o.name)} · ${price(o.usd)}<br>${e(o.conversion)}</p>`).join('')}`);
-    $('#currency').onsubmit=ev=>{ev.preventDefault();put('rate',Number(ev.target.elements.rate.value));$('#modal').close();draw();};
+    $('#auto-rate').onclick=()=>{put('offer-rate',null);$('#modal').close();draw();};
+    $('#currency').onsubmit=ev=>{ev.preventDefault();put('offer-rate',Number(ev.target.elements.rate.value));$('#modal').close();draw();};
   });
   $('#category').onchange=ev=>{category=ev.target.value;draw();};
   $('#query').oninput=ev=>{q=ev.target.value;draw();};

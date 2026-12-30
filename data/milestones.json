@@ -1,0 +1,418 @@
+[
+  {
+    "day": "2026-06-11",
+    "tags": [
+      "midjourney",
+      "image"
+    ],
+    "title": "Midjourney 将 V8.1 设为默认模型",
+    "publisher": "Midjourney",
+    "url": "https://updates.midjourney.com/v8-1-is-now-the-default-model/"
+  },
+  {
+    "day": "2026-04-26",
+    "tags": [
+      "openai",
+      "sora",
+      "video"
+    ],
+    "title": "OpenAI 在发布页注明 Sora 产品停止提供服务",
+    "publisher": "OpenAI",
+    "url": "https://openai.com/index/sora-is-here/"
+  },
+  {
+    "day": "2026-04-02",
+    "tags": [
+      "cursor",
+      "coding",
+      "agent"
+    ],
+    "title": "Cursor 3 引入集中管理智能体的工作区",
+    "publisher": "Cursor",
+    "url": "https://cursor.com/blog/cursor-3"
+  },
+  {
+    "day": "2025-12-15",
+    "tags": [
+      "manus",
+      "agent",
+      "coding"
+    ],
+    "title": "Manus 1.6 推出移动开发与设计视图",
+    "publisher": "Manus",
+    "url": "https://manus.im/en/blog/manus-max-release"
+  },
+  {
+    "day": "2025-10-29",
+    "tags": [
+      "cursor",
+      "coding",
+      "agent"
+    ],
+    "title": "Cursor 2.0 与编程模型 Composer 发布",
+    "publisher": "Cursor",
+    "url": "https://cursor.com/blog/2-0"
+  },
+  {
+    "day": "2025-10-07",
+    "tags": [
+      "cursor",
+      "coding",
+      "agent"
+    ],
+    "title": "Cursor 介绍 Plan Mode 编程工作流",
+    "publisher": "Cursor",
+    "url": "https://cursor.com/blog/plan-mode"
+  },
+  {
+    "day": "2025-09-30",
+    "tags": [
+      "openai",
+      "sora",
+      "video",
+      "audio"
+    ],
+    "title": "Sora 2 发布，视频生成加入同步音频",
+    "publisher": "OpenAI",
+    "url": "https://openai.com/index/sora-2/"
+  },
+  {
+    "day": "2025-07-17",
+    "tags": [
+      "openai",
+      "chatgpt",
+      "agent"
+    ],
+    "title": "ChatGPT 推出智能体模式",
+    "publisher": "OpenAI",
+    "url": "https://openai.com/index/introducing-chatgpt-agent/"
+  },
+  {
+    "day": "2025-07-09",
+    "tags": [
+      "xai",
+      "grok"
+    ],
+    "title": "xAI 发布 Grok 4",
+    "publisher": "xAI",
+    "url": "https://x.ai/news/grok-4"
+  },
+  {
+    "day": "2025-06-11",
+    "tags": [
+      "bytedance",
+      "seedance",
+      "video"
+    ],
+    "title": "字节跳动 Seed 公布 Seedance 1.0 视频生成研究",
+    "publisher": "ByteDance Seed",
+    "url": "https://seed.bytedance.com/zh/public_papers/seedance-1-0-exploring-the-boundaries-of-video-generation-models"
+  },
+  {
+    "day": "2025-06-08",
+    "tags": [
+      "elevenlabs",
+      "audio"
+    ],
+    "title": "ElevenLabs 发布开发者平台更新记录",
+    "publisher": "ElevenLabs",
+    "url": "https://elevenlabs.io/docs/changelog/2025/6/8"
+  },
+  {
+    "day": "2025-06-03",
+    "tags": [
+      "elevenlabs",
+      "audio"
+    ],
+    "title": "ElevenLabs 介绍语音生成模型 Eleven v3",
+    "publisher": "ElevenLabs",
+    "url": "https://elevenlabs.io/blog/eleven-v3"
+  },
+  {
+    "day": "2025-05-20",
+    "tags": [
+      "google",
+      "veo",
+      "video",
+      "audio"
+    ],
+    "title": "Google 公布支持同步声音生成的 Veo 3",
+    "publisher": "Google",
+    "url": "https://blog.google/innovation-and-ai/products/generative-media-models-io-2025/"
+  },
+  {
+    "day": "2025-05-20",
+    "tags": [
+      "google",
+      "veo",
+      "video"
+    ],
+    "title": "Google 推出使用 Veo 的视频创作工具 Flow",
+    "publisher": "Google",
+    "url": "https://blog.google/innovation-and-ai/products/google-flow-veo-ai-filmmaking-tool/"
+  },
+  {
+    "day": "2025-05-16",
+    "tags": [
+      "openai",
+      "codex",
+      "coding",
+      "agent"
+    ],
+    "title": "OpenAI 发布云端软件工程智能体 Codex",
+    "publisher": "OpenAI",
+    "url": "https://openai.com/index/introducing-codex/"
+  },
+  {
+    "day": "2025-05-02",
+    "tags": [
+      "midjourney",
+      "image"
+    ],
+    "title": "Midjourney V7 加入快速模式",
+    "publisher": "Midjourney",
+    "url": "https://updates.midjourney.com/fast-mode-for-v7/"
+  },
+  {
+    "day": "2025-04-16",
+    "tags": [
+      "openai",
+      "reason"
+    ],
+    "title": "OpenAI 发布 o3 和 o4-mini",
+    "publisher": "OpenAI",
+    "url": "https://openai.com/index/introducing-o3-and-o4-mini/"
+  },
+  {
+    "day": "2025-04-14",
+    "tags": [
+      "openai",
+      "gpt",
+      "coding"
+    ],
+    "title": "GPT-4.1 系列开放 API",
+    "publisher": "OpenAI",
+    "url": "https://openai.com/index/gpt-4-1/"
+  },
+  {
+    "day": "2025-04-04",
+    "tags": [
+      "midjourney",
+      "image"
+    ],
+    "title": "Midjourney 发布 V7 Alpha",
+    "publisher": "Midjourney",
+    "url": "https://updates.midjourney.com/v7-alpha/"
+  },
+  {
+    "day": "2025-03-16",
+    "tags": [
+      "baidu",
+      "multimodal",
+      "reason"
+    ],
+    "title": "百度发布文心大模型 4.5 和推理模型 X1",
+    "publisher": "百度",
+    "url": "https://home.baidu.com/home/index/news_detail/id/18020"
+  },
+  {
+    "day": "2025-02-19",
+    "tags": [
+      "xai",
+      "grok",
+      "reason"
+    ],
+    "title": "xAI 介绍 Grok 3 及其推理能力",
+    "publisher": "xAI",
+    "url": "https://x.ai/news/grok-3"
+  },
+  {
+    "day": "2025-02-14",
+    "tags": [
+      "stepfun",
+      "video"
+    ],
+    "title": "阶跃星辰公开 Step-Video-T2V 技术报告",
+    "publisher": "arXiv",
+    "url": "https://arxiv.org/abs/2502.10248"
+  },
+  {
+    "day": "2025-02-02",
+    "tags": [
+      "openai",
+      "chatgpt",
+      "agent"
+    ],
+    "title": "ChatGPT 加入深度研究功能",
+    "publisher": "OpenAI",
+    "url": "https://openai.com/index/introducing-deep-research/"
+  },
+  {
+    "day": "2024-12-13",
+    "tags": [
+      "google",
+      "notebooklm"
+    ],
+    "title": "Google 介绍 NotebookLM Plus 及产品更新",
+    "publisher": "Google",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/notebooklm-new-features-december-2024/"
+  },
+  {
+    "day": "2024-12-09",
+    "tags": [
+      "openai",
+      "sora",
+      "video"
+    ],
+    "title": "OpenAI 推出 Sora 视频生成产品",
+    "publisher": "OpenAI",
+    "url": "https://openai.com/index/sora-is-here/"
+  },
+  {
+    "day": "2024-12-05",
+    "tags": [
+      "openai",
+      "chatgpt"
+    ],
+    "title": "OpenAI 推出 ChatGPT Pro",
+    "publisher": "OpenAI",
+    "url": "https://openai.com/index/introducing-chatgpt-pro/"
+  },
+  {
+    "day": "2024-10-31",
+    "tags": [
+      "openai",
+      "chatgpt"
+    ],
+    "title": "ChatGPT 加入联网搜索",
+    "publisher": "OpenAI",
+    "url": "https://openai.com/index/introducing-chatgpt-search/"
+  },
+  {
+    "day": "2024-10-22",
+    "tags": [
+      "stability",
+      "image",
+      "open"
+    ],
+    "title": "Stable Diffusion 3.5 系列上线",
+    "publisher": "Stability AI",
+    "url": "https://stability.ai/news-updates/introducing-stable-diffusion-3-5"
+  },
+  {
+    "day": "2024-09-12",
+    "tags": [
+      "openai",
+      "reason",
+      "rl"
+    ],
+    "title": "OpenAI 说明如何用强化学习改进语言模型的推理过程",
+    "publisher": "OpenAI",
+    "url": "https://openai.com/index/learning-to-reason-with-llms/"
+  },
+  {
+    "day": "2024-09-11",
+    "tags": [
+      "google",
+      "notebooklm",
+      "audio"
+    ],
+    "title": "NotebookLM 增加根据来源生成音频概览的功能",
+    "publisher": "Google",
+    "url": "https://blog.google/innovation-and-ai/products/notebooklm-audio-overviews/"
+  },
+  {
+    "day": "2023-08-28",
+    "tags": [
+      "openai",
+      "chatgpt"
+    ],
+    "title": "OpenAI 推出面向企业的 ChatGPT Enterprise",
+    "publisher": "OpenAI",
+    "url": "https://openai.com/index/introducing-chatgpt-enterprise/"
+  },
+  {
+    "day": "2023-07-12",
+    "tags": [
+      "google",
+      "notebooklm",
+      "rag"
+    ],
+    "title": "Google 介绍以用户资料为依据的实验产品 NotebookLM",
+    "publisher": "Google",
+    "url": "https://blog.google/innovation-and-ai/technology/ai/notebooklm-google-ai/"
+  },
+  {
+    "day": "2023-02-01",
+    "tags": [
+      "openai",
+      "chatgpt"
+    ],
+    "title": "ChatGPT Plus 订阅计划公布",
+    "publisher": "OpenAI",
+    "url": "https://openai.com/index/chatgpt-plus/"
+  },
+  {
+    "day": "2023-01-23",
+    "tags": [
+      "microsoft",
+      "openai"
+    ],
+    "title": "微软与 OpenAI 扩大合作",
+    "publisher": "OpenAI",
+    "url": "https://openai.com/index/openai-and-microsoft-extend-partnership/"
+  },
+  {
+    "day": "2022-11-30",
+    "tags": [
+      "openai",
+      "chatgpt",
+      "gpt"
+    ],
+    "title": "ChatGPT 开放研究预览",
+    "publisher": "OpenAI",
+    "url": "https://openai.com/index/chatgpt/"
+  },
+  {
+    "day": "2022-09-21",
+    "tags": [
+      "openai",
+      "audio",
+      "open"
+    ],
+    "title": "OpenAI 发布语音识别系统 Whisper",
+    "publisher": "OpenAI",
+    "url": "https://openai.com/index/whisper/"
+  },
+  {
+    "day": "2022-05-24",
+    "tags": [
+      "openai",
+      "codex",
+      "coding"
+    ],
+    "title": "OpenAI 展示开发者用 Codex 构建的应用",
+    "publisher": "OpenAI",
+    "url": "https://openai.com/index/codex-apps/"
+  },
+  {
+    "day": "2021-08-10",
+    "tags": [
+      "openai",
+      "codex",
+      "coding"
+    ],
+    "title": "OpenAI 介绍能将自然语言转换为代码的 Codex 模型",
+    "publisher": "OpenAI",
+    "url": "https://openai.com/index/openai-codex/"
+  },
+  {
+    "day": "2015-12-11",
+    "tags": [
+      "openai"
+    ],
+    "title": "OpenAI 公布成立消息和早期研究方向",
+    "publisher": "OpenAI",
+    "url": "https://openai.com/index/introducing-openai/"
+  }
+]

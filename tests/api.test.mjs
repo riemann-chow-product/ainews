@@ -4,6 +4,7 @@ import worker from '../service/index.js';
 import { localDB } from './db.mjs';
 import { pagesOrigin } from '../service/reader.js';
 import { normalizeEvents } from '../lib/resets.js';
+import { storeArchive, readIssue, periodBounds } from '../service/archive.js';
 import { parseFeed } from '../service/sources.js';
 
 function environment(t) {
@@ -19,7 +20,7 @@ function environment(t) {
   };
   const post=(path,payload,headers={})=>call(path,{method:'POST',body:JSON.stringify(payload),
     headers:{origin:pagesOrigin,'content-type':'application/json',...headers}});
-  return {get,post,call,drain:()=>Promise.all(tasks)};
+  return {DB,get,post,call,drain:()=>Promise.all(tasks)};
 }
 
 test('agent APIs and feeds remain useful on an upstream outage',async t=>{
@@ -37,7 +38,13 @@ test('agent APIs and feeds remain useful on an upstream outage',async t=>{
     assert.ok(status.latest.date);
   }
   assert.equal((await get('/api/v1/leaderboard')).axes.length,8);
-  assert.ok((await get('/api/v1/free-tokens')).offers.length>=15);
+  const credits=await get('/api/v1/free-tokens');
+  assert.ok(credits.offers.length>=55&&credits.exchange.rate>0);
+  const topics=await get('/api/v1/topics');
+  assert(topics.topics.length>=68&&topics.topics.every(t=>t.count>0));
+  const history=await get('/api/v1/topics/openai?limit=100');
+  assert(history.entries.some(row=>row.kind==='milestone'));
+  assert.equal((await call('/api/v1/topics/unknown')).status,404);
   assert.ok((await get('/api/v1/weekly/latest')).total);
   assert.match(await (await call('/feed.xml')).text(),/<rss version="2.0">/);
   const mcp=async(method,params)=>(await post('/mcp',{id:1,jsonrpc:'2.0',method,params})).json();
@@ -45,6 +52,31 @@ test('agent APIs and feeds remain useful on an upstream outage',async t=>{
   const tool=await mcp('tools/call',{name:'reset_status',arguments:{product:'grok'}});
   assert.equal(JSON.parse(tool.result.content[0].text).product,'grok');
   assert.equal((await call('/api/v1/unknown')).status,404);
+  await drain();
+});
+
+test('older links, saved items and previous editions survive feed rotation',async t=>{
+  t.mock.method(globalThis,'fetch',async()=>new Response('',{status:503}));
+  const {DB,get,call,drain}=environment(t);
+  const old={id:'old-story',source:'openai',title:'Original title',time:Date.parse('2020-02-29T12:00:00Z'),
+    day:'2020-02-29',url:'https://example.org/old',category:'模型',tags:['openai'],score:72};
+  await storeArchive(DB,[old]);
+  await storeArchive(DB,[{...old,title:'Correction'}, {...old,id:'other-item',source:'googleai'}]);
+  assert.equal((await get('/api/v1/items/old-story')).title,'Correction');
+  const lookup=await get('/api/v1/items?ids=old-story,other-item,old-story');
+  assert.equal(lookup.items.length,2);
+  assert.equal((await call('/api/v1/items?ids=bad%20id')).status,404);
+  assert.deepEqual(periodBounds('monthly','2020-02'),['2020-02-01','2020-03-01']);
+  assert.equal(periodBounds('weekly','2020-02-27'),null);
+  for(const [period,date] of [['daily','2020-02-29'],['weekly','2020-02-24'],['monthly','2020-02']]){
+    const report=await get('/api/v1/'+period+'/'+date);
+    assert.equal(report.total,2);
+    assert.equal(report.sources,2);
+    assert.equal(report.picks.length,2);
+    assert(report.archive.find(r=>r.key===date));
+  }
+  const combined=await readIssue(DB,'daily',old.day,[old]);
+  assert.equal(combined.total,2);
   await drain();
 });
 

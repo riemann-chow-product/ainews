@@ -84,12 +84,15 @@ const users={_mohansolo:'Varun',ClaudeDevs:'Claude Developers',claudeai:'Claude'
 function sourceCard(s,r) {
   const author=s.author||product.name,name=Object.hasOwn(users,author)?users[author]:author;
   const isX=/^https:\/\/(?:www\.)?(x|twitter)\.com\//.test(s.url);
+  const note=r.sources?.[0]?.url===s.url?r.note:'';
   const body=s.excerpt||r.scope||product.name+' '+titles[r.kind]+' · '+r.date;
+  const primary=note?t(note,body):body;
   return `<article class="post">
     <header><span class="avatar">${e(name[0])}</span><div><strong>${e(name)}</strong><small>${isX?'@':''}${e(author)}</small></div></header>
-    <blockquote>${e(body)}</blockquote>
+    <blockquote>${e(primary)}</blockquote>
     <footer class="between"><time>${e(s.posted?.slice(5).replace('-','/')||r.date)}</time>
     ${external(s.url,isX?t('在 X 查看','Open on X'):t('查看来源','Original'),12)}</footer>
+    ${note&&s.excerpt?`<details class="english"><summary>${icon('right',12)}${t('原文摘录','Chinese summary')}</summary><p>${e(t(s.excerpt,note))}</p></details>`:''}
   </article>`;
 }
 function sources(r,all) {

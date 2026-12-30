@@ -14,18 +14,18 @@ const entries=(rows,type)=>Object.entries(Object.groupBy(rows,r=>periodOf(r.day,
 export function reports(data) {
   const tabs=tabbar(['daily','weekly','monthly'].map(k=>[k,title(k)]),page);
   const periods=entries(data.items,page);
-  const dates=periods.map(([k])=>k);
+  const dates=data.issue?.available||periods.map(([k])=>k);
   if(!dates.length)return mount(`<h1>${title(page)}</h1>${tabs}`+empty(t('暂无内容','No reports')));
   const selected=params.get('date');
-  const key=dates.includes(selected)?selected:dates[0];
+  const key=data.issue?.key||(dates.includes(selected)?selected:dates[0]);
   const index=dates.indexOf(key);
-  const result=digest(data.items,page,key);
+  const result=data.issue||digest(data.items,page,key);
   const label=title(page)+' · '+periodLabel(key);
   const highlights=result.picks.slice(0,3);
   const issue=url(page,{date:key});
   const meta=t('从 '+result.sources+' 个来源的 '+result.total+' 条动态中选出 '+result.picks.length+' 条',
     result.picks.length+' picks from '+result.total+' items across '+result.sources+' sources');
-  const archive=periods.map(([d,rows])=>[d,rows.reduce((best,row)=>best.score<row.score?row:best,rows[0])]);
+  const archive=data.issue?.archive.map(row=>[row.key,row])||periods.map(([d,rows])=>[d,rows.reduce((best,row)=>best.score<row.score?row:best,rows[0])]);
   const periodLink=(d,row)=>`<a href="${url(page,{date:d})}" ${d===key?'aria-current="page"':''}><time>${e(periodLabel(d))}</time>
     <span>${e(segment(row.title,58))}</span></a>`;
   const dateButton=(d,dir)=>d?`<a class="round" aria-label="${dir==='left'?t('上一期','Previous'):t('下一期','Next')}" href="${url(page,{date:d})}">${icon(dir,16)}</a>`:

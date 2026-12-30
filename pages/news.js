@@ -1,12 +1,13 @@
-import { $, $$, e, t, page, url, params, title, stateURL, icon, heading, mount, modal, empty, steps, has, toggle, groupLabel, pill, setTitle, external, shareButton, get, toast, copy } from '../lib/ui.js';
+import { $, $$, e, t, page, url, params, title, stateURL, icon, heading, mount, modal, empty, steps, has, toggle, groupLabel, pill, setTitle, external, shareButton, get, toast, copy, api } from '../lib/ui.js';
 import { shareData } from '../lib/share.js';
 import { topics, topicsById, sources } from '../lib/catalog.js';
 import { stories, isOfficial } from '../lib/news.js';
 import { selection, setMany } from '../lib/state.js';
 import { stamp, beijing, dayOf } from '../lib/time.js';
+import { timeline } from '../lib/milestones.js';
 import { feed } from './feed.js';
 import { reports } from './reports.js';
-import { getFeed, withSaved, listenArticles, publisher, topicName, itemCard, itemLine, rowActions, tagLinks, avatar, storyURL, searchBox, feedState, segment, attribution } from './articles.js';
+import { getFeed, loadArchive, restoreSaved, withSaved, listenArticles, publisher, topicName, itemCard, itemLine, rowActions, tagLinks, avatar, storyURL, searchBox, feedState, segment, attribution } from './articles.js';
 
 const id=params.get('id');
 function unavailable(route) {
@@ -97,7 +98,7 @@ const attributionText=row=>publisher(row)+' · '+beijing(row.time);
 function topicBrowser(data) {
   const types=[...new Set(topics.map(k=>k.type))];
   let type=[...types,'following'].includes(params.get('type'))?params.get('type'):'';
-  const prepared=topics.map(k=>({...k,rows:data.items.filter(row=>row.tags.includes(k.id))}));
+  const prepared=topics.map(k=>({...k,rows:timeline(data.items,k.id)}));
   mount(heading(t('你想了解什么的历史？','Explore a timeline'),'','')+
     `<div class="topics-search">${searchBox(t('搜索公司、产品、模型或技术协议','Search companies, products, models and protocols'),params.get('q')||'')}</div>
     <div class="between topic-tools"><div class="pills" id="topic-filters"></div><span id="topic-total" class="meta"></span></div>
@@ -128,24 +129,30 @@ function topicBrowser(data) {
 const followButton=key=>`<button class="follow-link" data-follow="${e(key)}" aria-pressed="${has('follows',key)}">${has('follows',key)?icon('check',14)+t('已关注','Following'):icon('plus',14)+t('关注','Follow')}</button>`;
 function topic(data) {
   if(!Object.hasOwn(topicsById,id))return unavailable('topics');
-  const info=topicsById[id],rows=data.items.filter(row=>row.tags.includes(id));
+  const info=topicsById[id],rows=timeline(data.items,id);
   setTitle(info.name);
   const years=[...new Set(rows.map(r=>r.day.slice(0,4)))];
-  let newest=true,year='',limit=30;
+  let newest=true,year='',limit=30,historyOnly=false;
   mount(`<div class="reading-page">
     <div class="between return-row"><a class="muted-link" href="${url('topics')}">${icon('left',17)}${title('topics')}</a>${shareButton()}</div>
     <div class="between"><h1>${e(info.name)}</h1><div id="follow">${followButton(id)}</div></div>
     <div class="meta">${groupLabel(info.type)} · ${rows.length} ${t('条记录','items')}${rows.length?' · '+rows.at(-1).day+' — '+rows[0].day:''}</div>
     <div class="between block-head"><div class="pills" id="years"></div><button class="muted-link" data-order></button></div>
+    ${rows.some(r=>!r.id)?`<button class="btn milestones-only" aria-pressed="false">${icon('note',14)}${t('只看历史节点','Milestones only')}</button>`:''}
     <div class="timeline-list"></div><button class="wide btn" data-more>${t('加载更多','More')}</button>
     ${feedState(data)}</div>`);
   function draw(){
-    $('#years').innerHTML=['',...years].map(y=>pill('year',y,y||t('全部','All'),year===y)).join('');
+    $('#years').innerHTML=['',...years.filter(y=>!historyOnly||rows.some(r=>!r.id&&r.day.startsWith(y)))].map(y=>pill('year',y,y||t('全部','All'),year===y)).join('');
     $('[data-order]').textContent=newest?t('最新在前 ↓','Newest ↓'):t('最早在前 ↑','Oldest ↑');
-    const chosen=rows.filter(r=>r.day.startsWith(year));if(!newest)chosen.reverse();
-    $('.timeline-list').innerHTML=chosen.slice(0,limit).map(row=>itemCard(row,'timeline')).join('')||empty(t('该主题还没有收录新闻。关注后可从筛选页查看更新。','No items yet. Follow this topic to filter for new stories.'));
+    const chosen=rows.filter(r=>r.day.startsWith(year)&&(!historyOnly||!r.id));if(!newest)chosen.reverse();
+    $('.timeline-list').innerHTML=chosen.slice(0,limit).map(row=>row.id?itemCard(row,'timeline'):
+      `<article class="news-card timeline historical"><div class="meta flex"><time>${row.day}</time><span class="tag">${t('历史节点','Milestone')}</span></div>
+        <h3>${e(row.title)}</h3>
+        <div class="meta">${external(row.url,row.publisher)} · ${t('按来源标注的日期','Publisher date')}</div>
+      </article>`).join('')||empty(t('该主题还没有收录新闻。关注后可从筛选页查看更新。','No items yet. Follow this topic to filter for new stories.'));
     $('[data-more]').hidden=chosen.length<=limit;
   }
+  steps('.milestones-only',b=>{historyOnly=!historyOnly;b.setAttribute('aria-pressed',String(historyOnly));year='';limit=30;draw();});
   steps('[data-year]',b=>{year=b.dataset.year;limit=30;draw();});
   steps('[data-order]',()=>{newest=!newest;draw();});
   steps('[data-more]',()=>{limit+=30;draw();});
@@ -172,8 +179,20 @@ function sourceList(data) {
 export async function newsPage() {
   const data=await getFeed();
   document.body.dataset.source=data.fallback?'archive':'online';
+  if(page==='items'||page==='story')await loadArchive(data,[id]);
+  if(page==='starred'){
+    await restoreSaved(data);
+    window.addEventListener('sync-complete',()=>location.reload());
+  }
+  if(!data.fallback&&['daily','weekly','monthly'].includes(page)) {
+    const key=params.get('date');
+    try {
+      const issue=await api('/api/v1/'+page+'/'+(/^\d{4}-\d{2}(-\d{2})?$/.test(key)?key:'latest'));
+      if(issue?.picks?.length&&issue.archive?.length)data.issue=issue;
+    }catch{}
+  }
   const render=({hot,story,topics:topicBrowser,topic,items:item,daily:reports,weekly:reports,monthly:reports,sources:sourceList})[page]||feed;
   render(data);
-  listenArticles(withSaved(data.items));
+  listenArticles(withSaved(data.issue?[...data.items,...data.issue.picks]:data.items));
 
 }

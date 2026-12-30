@@ -1,6 +1,6 @@
 import { $, $$, e, t, english, url, icon, has, external, groupLabel, steps, saveAction, page, get, seed, api } from '../lib/ui.js';
 import { sourcesById, topicsById } from '../lib/catalog.js';
-import { setMany } from '../lib/state.js';
+import { setMany, selection, cacheBookmarks } from '../lib/state.js';
 import { isOfficial, cleanURL } from '../lib/news.js';
 import { dayOf, shortDay, weekday, stamp, clock, DAY } from '../lib/time.js';
 import { share } from '../lib/share.js';
@@ -51,6 +51,26 @@ function archived() {
 export function withSaved(rows) {
   const seen=new Set(rows.map(item=>item.id));
   return [...rows,...archived().filter(r=>!seen.has(r.id)&&has('saved',r.id))];
+}
+export async function loadArchive(data,ids) {
+  const recent=withSaved(data.items);
+  const known=new Set(recent.map(r=>r.id));
+  const missing=ids.filter(id=>/^[a-z0-9]{1,7}-[a-z0-9]{1,7}$/.test(id)&&!known.has(id));
+  if(!missing.length)return;
+  const found=[];
+  for(let i=0;i<missing.length;i+=80) {
+    try {
+      const groups=missing.slice(i,i+80);
+      const res=await api('/api/v1/items?ids='+groups.join(','),7000);
+      for(const r of res.items)if(groups.includes(r.id)&&cleanURL(r.url))found.push(r);
+    } catch {break;}
+  }
+  if(!found.length)return;
+  data.items=[...data.items,...found];
+  cacheBookmarks(found);
+}
+export async function restoreSaved(data) {
+  await loadArchive(data,[...selection('saved').keys()]);
 }
 export function listenArticles(rows) {
   const index=new Map(rows.map(row=>[row.id,row]));
