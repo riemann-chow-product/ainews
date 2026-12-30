@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#13191c" media="(prefers-color-scheme: dark)">
+  <title>Codex 额度重置监控 · AINEWS</title>
+  <meta name="description" content="查看 Codex 额度重置记录、重置卡发放日期和 90 天统计，按北京时间浏览日历及原帖。">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a href="#main" class="skip">跳到正文</a>
+  <aside class="sidebar">
+    <a class="logo" href="./" aria-label="AINEWS 首页">
+      <svg viewBox="0 0 123 26" width="123" height="26" fill="none" stroke="currentColor" stroke-width="3.6" aria-hidden="true">
+        <path d="M2 24 10.5 2.5 19 24M6 16h9M27 2v22M37 24V3h1l13 20h1V2"/>
+        <path d="M76 4H61v18h15M61 13h12" stroke="var(--accent)"/>
+        <path d="m81 2 5 21h1l5-15 5 15h1l5-21M121 6c-4-5-14-4-14 2 0 7 14 3 14 10 0 6-10 7-15 2"/>
+      </svg>
+      <img src="mark.svg" width="28" height="28" alt="">
+    </a>
+    <nav class="wide-links" aria-label="主导航"></nav>
+    <nav class="rail-links" aria-label="快捷导航"></nav>
+    <div class="sidebar-footer">
+      <div class="actions">
+        <a href="https://github.com/riemann-chow-product/ainews" aria-label="GitHub 开源" data-icon="github" data-size="15"></a>
+        <button type="button" data-menu>更多</button>
+      </div>
+      <div class="notice">
+        <a href="https://aihot.news/codex-reset">参考页面 · AIHOT 重置监控</a>
+        <a href="https://github.com/riemann-chow-product/ainews">AINEWS · 非官方项目</a>
+      </div>
+    </div>
+  </aside>
+  <main id="main">
+    <div class="wrap">
+      <div class="topbar">
+        <button data-menu><span data-icon="left" data-size="25"></span>我的</button>
+        <strong>重置监控</strong>
+      </div>
+      <header class="heading">
+        <div class="between">
+          <h1><span class="sr-only">Codex 额度</span>重置监控</h1>
+          <button class="share" data-share><span data-icon="share" data-size="16"></span>分享</button>
+        </div>
+        <div class="intro">
+          <p>跟踪 Tibo 和 Andrew 发布的 Codex 额度重置和重置卡发放消息</p>
+          <p>全部为北京时间 · GMT+8</p>
+        </div>
+      </header>
+      <div class="tabs">
+        <nav aria-label="产品">
+          <a aria-current="page" href="./">Codex</a>
+          <a href="https://aihot.news/antigravity-reset">Antigravity</a>
+          <a href="https://aihot.news/claude-reset">Claude</a>
+          <a href="https://aihot.news/grok-bot-reset">Grok Bot</a>
+          <a href="https://aihot.news/minimax-reset">MiniMax</a>
+        </nav>
+      </div>
+      <p class="checked"></p>
+      <noscript>请启用 JavaScript 查看重置记录，或<a href="https://x.com/thsottiaux">打开原帖作者主页</a>。</noscript>
+      <section class="overview" aria-label="最近动态">
+        <div class="latest">
+          <div id="latest"></div>
+          <div id="upcoming"></div>
+        </div>
+        <details class="original">
+          <summary>查看原帖<span data-icon="down" data-size="13"></span></summary>
+          <div id="original"></div>
+        </details>
+      </section>
+      <h2 class="stats-title">近 90 天</h2>
+      <dl id="stats"></dl>
+      <section class="calendar">
+        <h2>重置日历</h2>
+        <p>点日期查看适用范围和原帖。预告不计入次数。</p>
+        <div class="panel">
+          <div class="picker">
+            <div class="between">
+              <h3 id="month" aria-live="polite"></h3>
+              <div class="controls">
+                <button class="return" hidden>回到今天</button>
+                <button id="prev" aria-label="上个月" data-icon="left" data-size="15"></button>
+                <button id="next" aria-label="下个月" data-icon="right" data-size="15"></button>
+              </div>
+            </div>
+            <div class="month-meta">
+              <p id="totals"></p>
+              <button class="return" hidden>回到今天</button>
+            </div>
+            <div class="weekdays" aria-hidden="true">
+              <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span>
+            </div>
+            <div id="days" role="grid" aria-labelledby="month" aria-description="使用方向键切换日期"></div>
+            <ul class="legend">
+              <li class="reset">已确认重置</li>
+              <li class="credit">重置卡</li>
+              <li class="forecast">重置预告</li>
+            </ul>
+          </div>
+          <aside id="detail" aria-labelledby="day-title"></aside>
+        </div>
+      </section>
+      <details class="guide">
+        <summary><span data-icon="right" data-size="13"></span>怎样看重置记录？</summary>
+        <div>
+          <p><strong>记录时间。</strong>所有日期按北京时间显示。原帖时间与用户实际收到额度的时间可能不同。</p>
+          <p><strong>统计方法。</strong>按核对日期向前统计 90 天。同一天的自动重置只计一次，发卡单独计数。预告和方式未明确的记录不计入两项统计。</p>
+          <p><strong>重置卡。</strong>需要手动使用才会恢复额度。实际发放范围请以账户为准。</p>
+          <p><strong>到账区间。</strong>区间来自公开的个别账户观察记录，不代表所有账户同时到账。</p>
+          <p><strong>消息来源。</strong>本页是独立整理的历史快照，收录 2026 年 10 月起的记录，按日链接到公开原帖。可前往 <a href="https://aihot.news/codex-reset">AIHOT</a> 查看最新监控结果。</p>
+        </div>
+      </details>
+      <footer class="foot">
+        <span><i></i>历史记录快照</span>
+        <span>AINEWS 整理 · 非 OpenAI 官方页面</span>
+      </footer>
+    </div>
+  </main>
+  <nav class="dock" aria-label="底部导航"><div></div></nav>
+  <button id="to-top" aria-label="回到顶部" data-icon="up" data-size="18" hidden></button>
+  <dialog id="menu" aria-label="更多">
+    <div class="between"><strong>更多</strong><button data-close aria-label="关闭" data-icon="close" data-size="18"></button></div>
+    <p>外观</p>
+    <div id="theme">
+      <button data-mode="auto">跟随系统</button><button data-mode="light">浅色</button><button data-mode="dark">深色</button>
+    </div>
+    <nav aria-label="更多链接"></nav>
+    <a href="https://github.com/riemann-chow-product/ainews">GitHub 开源</a>
+  </dialog>
+  <dialog id="sharing" aria-label="分享">
+    <div class="between"><strong>分享</strong><button data-close aria-label="关闭" data-icon="close" data-size="18"></button></div>
+    <p id="share-title"></p>
+    <input aria-label="分享链接" readonly>
+    <button id="copy">复制链接</button>
+  </dialog>
+</body>
+</html>
