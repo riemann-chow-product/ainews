@@ -44,6 +44,14 @@ function navigation() {
   $('.dock div').innerHTML = [0, 2, 3, 6, 14].map(i => navLink(i, 23)).join('');
   $('#menu nav').innerHTML = list(0, 14);
   $$('[data-icon]').forEach(el => { el.innerHTML = icon(el.dataset.icon, Number(el.dataset.size)); });
+  $$('.sidebar, .wide-links').forEach(nav => {
+    let timer;
+    nav.addEventListener('scroll', () => {
+      nav.classList.add('scrolling');
+      clearTimeout(timer);
+      timer = setTimeout(() => nav.classList.remove('scrolling'), 650);
+    }, { passive: true });
+  });
   const toTop = $('#to-top');
   const updateTop = () => { toTop.hidden = scrollY < 480; };
   window.addEventListener('scroll', updateTop, { passive: true });

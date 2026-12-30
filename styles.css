@@ -75,6 +75,8 @@ time, dd, .latest p, #month, #totals, .day, .byline, .receipt, .year { font-vari
   padding: 24px 12px max(14px, env(safe-area-inset-bottom)); border-right-width: 1px;
   background: var(--sidebar); scrollbar-width: thin;
 }
+.sidebar, .wide-links { scrollbar-color: transparent transparent; }
+.sidebar.scrolling, .wide-links.scrolling { scrollbar-color: var(--edge) transparent; }
 .logo { display: flex; align-items: center; height: 50px; padding: 0 4px; flex: none; margin-bottom: 16px; }
 .logo img { display: none; }
 .wide-links { flex: 1; margin: 0 -4px; padding: 0 4px; overflow-y: auto; scrollbar-width: thin; }
