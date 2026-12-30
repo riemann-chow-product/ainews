@@ -31,10 +31,10 @@ function hot(data) {
     const latest=s.items[0];
     const subheading=latest.id===s.main.id?latest.summary:latest.title;
     return `<article class="paper hot-card ${i<3?'podium':''}">
-      <div class="trend"><b>${i<3?'NO.':''}${String(i+1).padStart(2,'0')}</b><span class="${change>0?'gain':''}">${change===null?t('新上榜','New'):(change>0?'↑ ':change<0?'↓ ':'')+Math.abs(change)+'%'}</span></div>
+      <div class="trend"><b>${String(i+1).padStart(2,'0')}</b><span class="${change>0?'gain':''}">${change===null?t('新上榜','New'):(change>0?'↑ ':change<0?'↓ ':'')+Math.abs(change)+'%'}</span></div>
       <div class="hot-content"><h2><a href="${storyURL(s)}">${e(s.main.title)}</a></h2>
         ${subheading?`<p><span>${t('最新进展','Latest')}</span>${e(subheading)}</p>`:''}
-        <footer><div class="stack">${s.items.slice(0,6).map(avatar).join('')}</div><span>${e(publisher(s.main))}${s.providers>1?t(' 等',' +'):''} · ${s.providers} ${t('个来源','sources')} · ${s.items.length} ${t('条报道','reports')}</span></footer>
+        <footer>${avatar(s.main)}<span>${e(publisher(s.main))}${s.providers>1?t(' 等',' +'):''} · ${s.providers} ${t('个来源','sources')} · ${s.items.length} ${t('条报道','reports')}</span></footer>
       </div>
       <div class="heat-number">${icon('fire',17)}${s.heat}</div>
     </article>`;

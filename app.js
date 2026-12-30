@@ -9,18 +9,15 @@ import { promptsPage } from './pages/prompts.js';
 import { infoPage, preferences } from './pages/info.js';
 
 const here=navPage(page);
-const compact=[0,1,2,3,6,14], phone=[0,2,3,6,14];
-function navLink(i,size=17,items=[]) {
+const compact=[0,1,2,3,6,7,14], phone=[0,2,3,6,7,14];
+function navLink(i,size=19,items=[]) {
   const [route,image,zh,en,shortZh,shortEn]=nav[i];
   const state=route===here || (route==='more'&&items.length&&!items.some(n=>nav[n][0]===here));
-  return `<a href="${url(route)}" ${state?'aria-current="page"':''}><span>${icon(image,size)}</span>${e(size>17?t(shortZh||zh,shortEn||en):t(zh,en))}</a>`;
+  return `<a href="${url(route)}" ${state?'aria-current="page"':''}><span>${icon(image,size)}</span>${e(items.length?t(shortZh||zh,shortEn||en):t(zh,en))}</a>`;
 }
 const list=(a,b)=>nav.slice(a,b).map((_,i)=>navLink(a+i)).join('');
-const logo=`<svg viewBox="0 0 123 26" width="123" height="26" fill="none" stroke="currentColor" stroke-width="3.6" aria-hidden="true">
-  <path d="M2 24 10.5 2.5 19 24M6 16h9M27 2v22M37 24V3h1l13 20h1V2"/>
-  <path d="M76 4H61v18h15M61 13h12" stroke="var(--accent)"/>
-  <path d="m81 2 5 21h1l5-15 5 15h1l5-21M121 6c-4-5-14-4-14 2 0 7 14 3 14 10 0 6-10 7-15 2"/>
-</svg>`;
+const logo=`<img src="${file('mark.svg?v=2')}" width="33" height="33" alt=""><span>AINEWS</span>`;
+const themeButton=`<button data-switch-theme aria-label="${t('切换外观','Toggle theme')}"></button>`;
 const barTitle=page.endsWith('-reset')?t('重置监控','Quota resets'):title(page);
 const back={items:'all',stories:'hot',story:'hot',topic:'topics',prompt:'prompts',search:'all',more:'featured'}[page]||'more';
 
@@ -29,20 +26,26 @@ document.title=title(page)+' · AINEWS';
 document.body.innerHTML=`
   <a href="#main" class="skip">${t('跳到正文','Skip to content')}</a>
   <aside class="sidebar">
-    <a class="logo" href="${url('featured')}" aria-label="AINEWS">${logo}<img src="${file('mark.svg')}" width="28" height="28" alt=""></a>
+    <a class="logo" href="${url('featured')}" aria-label="AINEWS">${logo}</a>
     <nav class="wide-links" aria-label="${t('主导航','Main navigation')}">
-      <h2>${t('内容','News')}</h2>${list(0,6)}<h2>${t('模型','Tools')}</h2>${list(6,10)}<hr>${list(10,14)}
+      <h2>${t('资讯','News')}</h2>${list(0,6)}
+      <h2>${t('工具','Tools')}</h2>${list(6,11)}
     </nav>
     <nav class="rail-links" aria-label="${t('快捷导航','Shortcuts')}">${compact.map(i=>navLink(i,20,compact)).join('')}</nav>
-    <div class="sidebar-footer"><div class="actions">
-      <a href="${repository}" aria-label="GitHub" rel="noopener noreferrer" target="_blank">${icon('github',15)}</a>
-      <button data-menu>${t('更多','More')}</button></div>
-      <div class="notice"><a href="${url('sources')}">${t('信息来源 · 数据状态','Sources & status')}</a>
-        <a href="${url('privacy')}">${t('AINEWS · 隐私说明','AINEWS · Privacy')}</a></div>
+    <div class="sidebar-footer">
+      <nav class="secondary-links" aria-label="${t('更多导航','More navigation')}">
+        ${navLink(13)}
+        <button data-menu aria-haspopup="dialog">${icon('more',19)}${t('更多','More')}</button>
+      </nav>
+      <div class="actions">
+        ${navLink(14)}
+        <a href="${repository}" title="GitHub" aria-label="GitHub" rel="noopener noreferrer" target="_blank">${icon('github',19)}</a>
+        ${themeButton}
+      </div>
     </div>
   </aside>
   <main id="main"><div class="wrap">
-    <div class="topbar"><button data-back>${icon('left',25)}${t(back==='more'?'我的':'返回',back==='more'?'Me':'Back')}</button><strong>${e(barTitle)}</strong></div>
+    <div class="topbar"><button data-back>${icon('left',25)}${t(back==='more'?'我的':'返回',back==='more'?'Me':'Back')}</button><strong>${e(barTitle)}</strong>${themeButton}</div>
     <div id="view">${waitBox()}</div>
   </div></main>
   <nav class="dock" aria-label="${t('底部导航','Navigation')}"><div>${phone.map(i=>navLink(i,23,phone)).join('')}</div></nav>
@@ -50,7 +53,7 @@ document.body.innerHTML=`
   <dialog id="menu" aria-label="${t('更多','More')}">
     <div class="between"><strong>${t('更多','More')}</strong>${closeButton()}</div>
     ${preferences()}
-    <nav aria-label="${t('更多链接','All links')}">${list(0,15)}${navLinkForSources()}</nav>
+    <nav aria-label="${t('更多链接','All links')}">${list(0,15)}${navLinkForSources()}<a href="${url('privacy')}">${icon('user',17)}${title('privacy')}</a><a href="${url('terms')}">${icon('daily',17)}${title('terms')}</a></nav>
   </dialog>
   <dialog id="sharing" aria-label="${t('分享','Share')}"></dialog>
   <dialog id="modal" aria-labelledby="modal-title"></dialog>
@@ -63,6 +66,13 @@ try {const m=localStorage.getItem('ainews-theme');if(['light','dark'].includes(m
 function appearance() {
   document.documentElement.dataset.theme=mode==='auto'?(dark.matches?'dark':'light'):mode;
   document.documentElement.dataset.font=get('font','normal');
+  const isDark=document.documentElement.dataset.theme==='dark';
+  const themeLabel=isDark?t('切换到浅色','Switch to light mode'):t('切换到深色','Switch to dark mode');
+  $$('[data-switch-theme]').forEach(b=>{
+    b.setAttribute('aria-label',themeLabel);b.title=themeLabel;
+    b.innerHTML=icon(isDark?'sun':'moon',19);
+  });
+  $$('meta[name=theme-color]').forEach(meta=>meta.content=isDark?'#111722':'#f6f8fc');
   $$('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
   $$('[data-font]').forEach(b=>b.value=get('font','normal'));
 }
@@ -83,14 +93,14 @@ $('[data-back]').onclick=()=>{
   else location.href=url(back);
 };
 
-steps('[data-menu],[data-close],[data-mode],[data-language],[data-share],[data-login]',b=>{
+steps('[data-menu],[data-switch-theme],[data-close],[data-mode],[data-language],[data-share],[data-login]',b=>{
   const a=b.dataset;
   if('menu'in a)$('#menu').showModal();
   if('close'in a)b.closest('dialog')?.close();
   if('login'in a)accountAction();
   if('share'in a)share(a.share?{date:a.share}:{});
-  if(a.mode){
-    mode=a.mode;try{localStorage.setItem('ainews-theme',mode);}catch{}
+  if(a.mode||'switchTheme'in a){
+    mode=a.mode||(document.documentElement.dataset.theme==='dark'?'light':'dark');try{localStorage.setItem('ainews-theme',mode);}catch{}
     appearance();
   }
   if(a.language&&put('language',a.language))location.reload();
@@ -110,7 +120,7 @@ document.addEventListener('keydown',ev=>{
   if(ev.key!=='/'||ev.ctrlKey||ev.altKey||ev.metaKey||ev.target.closest('input,textarea,select,dialog,[contenteditable]'))return;
   ev.preventDefault();
   const input=$('input[type=search]');
-  if(input){input.focus();input.select();}
+  if(input?.getClientRects().length){input.focus();input.select();}
   else location.href=url('search');
 });
 async function start() {

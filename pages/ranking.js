@@ -5,6 +5,7 @@ import { modelCost, domestic, frontier, price, csv } from '../lib/cost.js';
 import { searchBox } from './articles.js';
 const axisNames={overall:'Overall',coding:'Coding',science:'Science',office:'Office',qa:'Knowledge',chinese:'Chinese',webdev:'Web design',vision:'Vision'};
 const axisLabel=a=>t(a.label,axisNames[a.id]);
+const compactAxis={office:'办公',qa:'问答',webdev:'网页'};
 const views={rank:t('榜单','Rank'),price:t('价格','Price'),frontier:t('斩杀线','Frontier')};
 const finite=(v,fallback)=>v!==null&&v!==''&&Number.isFinite(Number(v))&&Number(v)>=0&&Number(v)<=1e10?Number(v):fallback;
 const context=n=>n>=1e6?(n/1e6).toFixed(2).replace(/0+$/,'').replace(/\.$/,'')+'M':n?Math.round(n/1000)+'K':'—';
@@ -94,6 +95,14 @@ export async function rankingPage() {
   <div class="between rank-hint"><span class="meta" id="rank-size"></span><button class="muted-link" id="clear-rank">${t('清除筛选','Clear filters')}</button></div>
   <div class="paper scroll-table ranking" id="rank-table"></div>
   ${credit(data)}`);
+  if(!english)for(const [axis,label] of Object.entries(compactAxis)){
+    const tab=$(`[data-tab="${axis}"]`);
+    if(tab){
+      const full=tab.textContent;
+      tab.setAttribute('aria-label',full);
+      tab.innerHTML=`<span class="rank-wide">${e(full)}</span><span class="rank-swipe">${label}</span>`;
+    }
+  }
   function write() {
     stateURL({axis:axis.id==='overall'?null:axis.id,view:mode==='rank'?null:mode,q,company,filter,
       compare:[...compare].join(','),input:mode!=='rank'?input:null,output:mode!=='rank'?output:null});
@@ -143,7 +152,7 @@ export async function rankingPage() {
       if(x==null||y==null)return x==null&&y==null?0:x==null?1:-1;
       return dir*(typeof x==='number'?x-y:String(x).localeCompare(y));
     });
-    $('#rank-size').textContent=t('当前展示 '+sorted.length+' 个模型，可按列重排。名次来自原榜。','Showing '+sorted.length+' models. Click a column to sort. Ranks are original.');
+    $('#rank-size').innerHTML=`${sorted.length} ${t('个模型','models')} · <span class="rank-wide">${t('点击表头排序，名次来自原榜','Select a column to sort by it')}</span><span class="rank-swipe">${t('左右滑动查看更多指标','Swipe for more columns')}</span>`;
     $('#graph').innerHTML=mode==='frontier'?makeGraph(visible,priceOf):'';
     if(mode==='frontier'&&visible.length)showChoice(visible[0].key);
     compareBar();

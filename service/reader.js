@@ -1,4 +1,5 @@
 import { validUpdate } from '../lib/sync.js';
+import { serviceBrand, serviceHead } from './view.js';
 export const pagesOrigin='https://riemann-chow-product.github.io';
 export const pagesURL=pagesOrigin+'/ainews/';
 
@@ -75,14 +76,12 @@ export async function feedback(req,env) {
 // No access token, app cookie, email address or user ID is relayed to Pages.
 export function account(req) {
   const signed=!!userOf(req);
-  const html=`<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>同步阅读记录 · AINEWS</title>
-    <style>html{color-scheme:light dark;font:16px/1.65 system-ui}body{max-width:32rem;margin:10vh auto;padding:1.5rem}
-    a{color:inherit}main{border:1px solid #89979d66;border-radius:18px;padding:24px}button,.primary{background:#176b75;color:white;text-decoration:none;display:inline-block;padding:10px 16px;border:0;border-radius:9px;font:inherit;cursor:pointer}small{color:#879598}</style>
-    <main><small>AINEWS</small><h1>同步阅读记录</h1>
-    ${signed?'<p id="status">已登录。确认后同步你的收藏、已读、关注、常用提示词与额度打卡。</p><button id="start">确认同步</button><p class="signout"><a target="_top" href="/signout-with-chatgpt?return_to=%2Faccount">退出登录</a></p><details><summary>管理云端记录</summary><p>删除云端副本后，本机保存的记录仍然存在。下次确认同步时会重新上传。</p><button id="delete-cloud">删除我的云端记录</button></details>':
+  const html=`<!doctype html><html lang="zh-CN"><head>${serviceHead}
+    <title>同步阅读记录 · AINEWS</title></head>
+    <main>${serviceBrand}<h1>同步阅读记录</h1>
+    ${signed?'<p id="status" role="status">已登录。确认后同步你的收藏、已读、关注、常用提示词与额度打卡。</p><button id="start">确认同步</button><p class="signout"><a target="_top" href="/signout-with-chatgpt?return_to=%2Faccount">退出登录</a></p><details><summary>管理云端记录</summary><p>删除云端副本后，本机保存的记录仍然存在。下次确认同步时会重新上传。</p><button id="delete-cloud">删除我的云端记录</button></details>':
       '<p>登录后可在不同设备之间合并阅读记录，访客的内容仅保存在本机。</p><a class="primary" target="_top" href="/signin-with-chatgpt?return_to=%2Faccount">使用 ChatGPT 登录</a>'}
-    <p><a href="${pagesURL}more/">返回 AINEWS</a></p></main>
+    <p class="return"><a href="${pagesURL}more/">返回 AINEWS</a></p></main>
     ${signed?`<script>
     const origin='${pagesOrigin}', statusLine=document.querySelector('#status'), start=document.querySelector('#start');
     document.querySelector('#delete-cloud').onclick=async()=>{

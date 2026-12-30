@@ -1,4 +1,4 @@
-import { $, $$, t, english, toast } from '../lib/ui.js';
+import { $, $$, t, english, toast, icon } from '../lib/ui.js';
 
 // Use a browser-supplied language pack only after the reader explicitly requests it.
 // Do not send any article, query, draft or account data to a translation service.
@@ -26,7 +26,10 @@ export async function offerTranslations() {
   const button=document.createElement('button');
   button.className='muted-link';
   button.dataset.translate='';
-  button.textContent=offered;
+  const label=document.createElement('span');
+  label.textContent=offered;
+  button.innerHTML=icon('translate',17);
+  button.append(label);
   button.setAttribute('aria-pressed','false');
   const hint=document.createElement('small');
   hint.className='meta';
@@ -34,14 +37,17 @@ export async function offerTranslations() {
   const explanation=status==='available'?t('使用浏览器本机翻译','On-device translation'):
     t('首次使用可能需要下载语言包','A language pack may download on first use');
   hint.textContent=explanation;
+  button.title=explanation;
+  hint.classList.add('sr-only');
   box.append(button,hint);
-  const before=$('.feed-tools')||anchor;
-  before.after(box);
+  const tools=$('.reading-tools');
+  if(tools)tools.append(box);
+  else anchor.after(box);
   let active=false, translator, run=0;
   const originals=new WeakMap(),dictionary=new Map();
   const pending=()=> $$(selectors,view).filter(node=>node.childElementCount===0&&!originals.has(node)&&isSource(node.textContent));
   function reset() {
-    run++;active=false;button.textContent=offered;button.setAttribute('aria-pressed','false');
+    run++;active=false;label.textContent=offered;hint.classList.add('sr-only');button.title=explanation;button.setAttribute('aria-pressed','false');
     for(const node of $$(selectors,view))if(originals.has(node)){
       node.textContent=originals.get(node);originals.delete(node);
     }
@@ -84,7 +90,7 @@ export async function offerTranslations() {
   observer.observe(view,{childList:true,subtree:true});
   button.onclick=async()=>{
     if(active){reset();refresh();return;}
-    button.disabled=true;
+    button.disabled=true;hint.classList.remove('sr-only');
     try {
       hint.textContent=t('准备语言包…','Preparing language pack…');
       translator??=await Translator.create({...languages,monitor(monitor){
@@ -92,7 +98,7 @@ export async function offerTranslations() {
           hint.textContent=t('下载语言包 ','Language pack ')+Math.round(e.loaded*100)+'%';
         });
       }});
-      active=true;run++;button.textContent=restored;button.setAttribute('aria-pressed','true');
+      active=true;run++;label.textContent=restored;button.title=restored;hint.classList.add('sr-only');button.setAttribute('aria-pressed','true');
       void translate();
     }catch{
       hint.textContent=t('语言包不可用，稍后可重试','Language pack unavailable. Try again later.');

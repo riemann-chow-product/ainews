@@ -3,16 +3,14 @@ import { feedback, sync, account, pagesOrigin, pagesURL, fail } from './reader.j
 import { openAPI, agentGuide } from './discovery.js';
 import { markdown } from './markdown.js';
 import { news } from './data.js';
+import { serviceBrand, serviceHead } from './view.js';
 
-const home=`<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>AINEWS API</title>
-<meta name="viewport" content="width=device-width, initial-scale=1"><style>
-html{color-scheme:light dark;font:16px/1.7 system-ui}body{max-width:42rem;margin:12vh auto;padding:0 1.5rem}
-a{color:inherit;text-underline-offset:.3em}li{padding:.45rem 0}small{color:#748486}
-</style><main><small>AINEWS / API</small><h1>AI 动态与重置记录</h1>
+const home=`<!doctype html><html lang="zh-CN"><head>${serviceHead}<title>AINEWS API</title></head>
+<main>${serviceBrand}<h1>AI 动态与重置记录</h1>
 <p>为 AINEWS 主站提供的只读数据服务。公开接口无需账号，时间按北京时间显示。</p><ul>
-<li><a href="${pagesURL}">重置监控</a> · <a href="${pagesURL}featured/">资讯首页</a></li>
-<li><a href="${pagesURL}agent/">Agent 接入指南</a> · <a href="/api/v1/">JSON 接口</a> · <a href="/feed.xml">RSS</a></li>
-<li><a href="/account">登录与个人同步</a> · <a href="${pagesURL}privacy/">隐私说明</a></li>
+<li><a href="${pagesURL}">重置监控</a><a href="${pagesURL}featured/">资讯首页</a></li>
+<li><a href="${pagesURL}agent/">Agent 接入指南</a><a href="/api/v1/">JSON 接口</a><a href="/feed.xml">RSS</a></li>
+<li><a href="/account">登录与个人同步</a><a href="${pagesURL}privacy/">隐私说明</a></li>
 </ul></main></html>`;
 
 async function route(req,url,env,ctx) {

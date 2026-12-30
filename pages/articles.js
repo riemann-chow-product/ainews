@@ -25,8 +25,8 @@ export function attribution(row,short=false) {
   return `<span class="attribution">${avatar(row)}<a href="${url('all',{source:row.source})}">${e(publisher(row))}</a>${isOfficial(row)?`<span class="verified" title="${t('一手','Primary')}">${icon('check',11)}</span>`:''}<span>·</span><time datetime="${new Date(row.time).toISOString()}">${short?clock(row.time):stamp(row.time)}</time></span>`;
 }
 export const rowActions=row=>`<span class="row-actions">
-  <button data-bookmark="${e(row.id)}" aria-pressed="${has('saved',row.id)}" aria-label="${t('收藏','Save')}" title="${t('收藏','Save')}">${icon('bookmark',16)}</button>
-  <button data-share-item="${e(row.id)}" aria-label="${t('分享动态','Share item')}">${icon('share',15)}</button></span>`;
+  <button data-bookmark="${e(row.id)}" aria-pressed="${has('saved',row.id)}" aria-label="${t('收藏','Save')}" title="${t('收藏','Save')}">${icon('bookmark',18)}</button>
+  <button data-share-item="${e(row.id)}" aria-label="${t('分享动态','Share item')}">${icon('share',17)}</button></span>`;
 export const score=row=>`<span class="score ${row.score>=68?'high':''}" title="${t('推荐分','Relevance')}">${row.score}</span>`;
 export function itemCard(row,style='') {
   return `<article data-row="${e(row.id)}" class="news-card ${style} ${has('read',row.id)?'viewed':''}">

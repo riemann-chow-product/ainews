@@ -14,6 +14,7 @@ createServer(async(req,res)=>{
     }
     const rel=path===''||path.endsWith('/')?path+'index.html':path;
     if(!['index.html','styles.css','portal.css','mark.svg','assets/app.js','agent/SKILL.md','llms.txt','openapi-v1.json'].includes(rel)
+       && !/^assets\/products\/(codex|antigravity|claude|grok|minimax)\.svg$/.test(rel)
        && !Object.keys(routes).some(k=>rel===k+'/index.html') && !/^data\/[a-z-]+\.json$/.test(rel))throw Error();
     const file=resolve(rel);
     if(!file.startsWith(root+sep))throw Error();

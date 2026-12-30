@@ -15,13 +15,13 @@ An independent AI news reader and quota tracker with a [GitHub Pages frontend](h
 
 ## Design and data boundaries
 
-The calendar layout and navigation were informed by AIHOT. AINEWS has independent branding, data processing, account records, editorial selections and prompt text. It does not embed the reference application or query its APIs. Every section has its own static entry point. Links to publishers, provider terms, original social posts, this repository and the AINEWS data service are intentional.
+AIHOT inspired the original tracker. The current layout pairs the reset calendar with a day view, and keeps the news feed in one reading column with a separate trending list. AINEWS has independent branding, data processing, account records, editorial selections and prompt text. It does not embed the reference application or query its APIs. Every section has its own static entry point. Links to publishers, provider terms, original social posts, this repository and the AINEWS data service are intentional.
 
 News consists of headline metadata, short excerpts and links. Source text retains its language. Browsers with a built-in Translator API can translate visible headlines and excerpts on the reader’s device after an explicit click. A language pack may need to download. Reading the original is always possible. See the [source status page](https://riemann-chow-product.github.io/ainews/sources/) for publisher availability. Scores and summaries can differ from those of other services. Digests are deterministic selections from the retained public feeds. A public metadata archive preserves article links, saved items and digest history as the live feed rotates. Its coverage begins with the imported feeds, and can have gaps when a publisher is unavailable.
 
 Reset data comes from [Tooloy MCP](https://tooloy.com/docs/mcp), public posts and dated editorial annotations in `records.js`, `data/event-notes.json` and `lib/resets.js`. A forecast with no fixed time is shown under the date of the announcement until a matching grant is reported. Historical delivery observations attributed to AIHOT are individual reports. A published time may differ from the delivery time for a particular account. The app never reads the visitor’s quota or credentials.
 
-Rankings use [LMArena leaderboard data](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), filtered by benchmark, joined and rounded. Prices are matched to a single provider and model in [Models.dev](https://models.dev/) under its [MIT license](data/MODELS-DEV-LICENSE). The included [uqr license](vendor/UQR-LICENSE) covers the QR encoder in the browser bundle. Third-party publications, marks and data retain their original rights and licenses.
+Rankings use [LMArena leaderboard data](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), filtered by benchmark, joined and rounded. Prices are matched to a single provider and model in [Models.dev](https://models.dev/) under its [MIT license](data/MODELS-DEV-LICENSE). The five local product icons come from [Lobe Icons](https://github.com/lobehub/lobe-icons) under its [MIT license](vendor/LOBE-ICONS-LICENSE). The included [uqr license](vendor/UQR-LICENSE) covers the QR encoder in the browser bundle. Third-party publications, marks and data retain their original rights and licenses.
 
 ## Architecture
 
@@ -48,13 +48,14 @@ npm run serve
 Open [the local preview](http://127.0.0.1:48081/ainews/). For browser tests, set `CHROME` to a Chrome executable or install Chromium with `npx playwright install chromium`. Run the following in another terminal.
 
 ```sh
+npm run test:layout
 FALLBACK=1 npm run test:routes
 FALLBACK=1 MOCK=1 npm run test:flows
 SITE_URL=https://riemann-chow-product.github.io/ainews/ npm run test:routes
 SITE_URL=https://riemann-chow-product.github.io/ainews/ npm run test:flows
 ```
 
-The local mock test isolates feedback and authenticated sync in disposable SQLite. Live checks use a fresh browser context, inspect the anonymous sign-in link and never submit feedback. Set `CAPTURE_DIR` to a temporary directory to save route screenshots and measurements. The route audit verifies that the reference host is absent from links and network activity. `npm run check` also verifies the built artifacts, cross-links, calendar dates, healthy seed structure and license metadata.
+The layout suite uses the bundled archive, a fixed Beijing date and ten screen sizes to exercise both themes, two languages, font settings, and calendar and reading layouts. The local mock test isolates feedback and authenticated sync in disposable SQLite. Live checks use a fresh browser context, inspect the anonymous sign-in link and never submit feedback. Set `CAPTURE_DIR` to a temporary directory to save route screenshots and measurements. The route audit verifies that the reference host is absent from links and network activity. `npm run check` also verifies the built artifacts, cross-links, calendar dates, healthy seed structure and license metadata.
 
 ## Publishing changes
 

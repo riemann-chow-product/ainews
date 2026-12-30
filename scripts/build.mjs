@@ -27,14 +27,14 @@ for(const path of ['',...Object.keys(routes)]) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#13191c" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f6f8fc" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111722" media="(prefers-color-scheme: dark)">
   <meta name="app-base" content="${prefix||'./'}">
   <meta name="referrer" content="no-referrer">
   <meta name="description" content="${title} · ${desc}">
   <title>${title} · AINEWS</title>
   <link rel="canonical" href="${canonical}">
-  <link rel="icon" href="${prefix}mark.svg" type="image/svg+xml">
+  <link rel="icon" href="${prefix}mark.svg?v=2" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="AINEWS" href="${serviceURL}/feed.xml">
   <link rel="alternate" type="text/markdown" href="${serviceURL}/api/v1/agent/${route.endsWith('-reset')?route+'s':['daily','weekly','monthly','leaderboard','free-tokens','hot','search'].includes(route)?route:'latest'}">
   <link rel="preconnect" href="${serviceURL}" crossorigin>

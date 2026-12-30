@@ -1,9 +1,9 @@
-import { $, $$, e, t, page, params, stateURL, url, title, icon, groupLabel, steps, get, put, drop, modal, toast, mount, empty, heading, shareButton, option, has, download, tabbar } from '../lib/ui.js';
+import { $, $$, e, t, file, page, params, stateURL, url, title, icon, groupLabel, steps, get, put, drop, modal, toast, mount, empty, heading, shareButton, option, has, download, tabbar } from '../lib/ui.js';
 import { shareData } from '../lib/share.js';
 import { filterNews, stories } from '../lib/news.js';
 import { sources, channels, topics, topicsById } from '../lib/catalog.js';
 import { selection, setMany } from '../lib/state.js';
-import { searchBox, storyURL, avatar, itemCard, dateText, feedState, withSaved, markdown } from './articles.js';
+import { searchBox, storyURL, itemCard, dateText, feedState, withSaved, markdown } from './articles.js';
 import { isDate } from '../lib/time.js';
 
 const featured=page==='featured',saved=page==='starred',searching=page==='search';
@@ -32,10 +32,12 @@ function safeFilters(input) {
 function miniHot(data) {
   const list=stories(data.items).slice(0,5);
   if(!list.length)return '';
-  return `<section class="mini-hot paper"><header class="between"><h2><i></i>${t('当前热点','Trending now')}</h2><a href="${url('hot')}">${t('完整榜单','All stories')}${icon('right',13)}</a></header>
-    <ol>${list.map((s,i)=>`<li><a href="${storyURL(s)}"><b>${i+1}</b>
-      <strong>${e(s.main.title)}</strong><span class="stack">${s.items.slice(0,5).map(avatar).join('')}</span>
-      <span class="source-count">${s.providers} ${t('来源','sources')}</span><span class="heat">${s.heat}</span>${icon('right',13)}</a></li>`).join('')}</ol></section>`;
+  return `<section class="mini-hot paper"><header class="between"><h2>${icon('fire',18)}${t('当前热点','Trending now')}</h2><a href="${url('hot')}">${t('完整榜单','All stories')}${icon('right',14)}</a></header>
+    <ol id="hot-preview">${list.map((s,i)=>`<li><a href="${storyURL(s)}">
+      <b>${String(i+1).padStart(2,'0')}</b><strong>${e(s.main.title)}</strong>
+      <span class="hot-meta">${s.providers} ${t('个来源','sources')} · ${t('热度 ','Heat ')}${s.heat}</span>
+    </a></li>`).join('')}</ol>
+    ${list.length>2?`<button class="peek-hot" aria-controls="hot-preview" aria-expanded="false">${icon('down',16)}<span>${t('展开热点','More stories')}</span></button>`:''}</section>`;
 }
 
 export function feed(data) {
@@ -46,9 +48,9 @@ export function feed(data) {
   const searchLabel=t('搜索','Search'),filterLabel=t('筛选','Filter');
   if(['all','featured'].includes(page)) {
     document.body.classList.add('feed-home');
-    $('.topbar').innerHTML=`<a class="mobile-brand" href="${url('featured')}" aria-label="AINEWS">A<span>I</span></a>
+    $('.topbar').innerHTML=`<a class="mobile-brand" href="${url('featured')}" aria-label="AINEWS"><img width="29" height="29" src="${file('mark.svg?v=2')}" alt=""></a>
     ${tabbar([['featured',t('精选','Featured')],['all',t('全部','All')]],page)}
-    <span class="mobile-actions"><button data-filter aria-label="${filterLabel}">${icon('filter',20)}</button><a href="${url('search')}" aria-label="${searchLabel}">${icon('search',20)}</a></span><strong hidden></strong>`;
+    <span class="mobile-actions">${shareButton()}<button data-filter aria-label="${filterLabel}">${icon('filter',20)}</button><a href="${url('search')}" aria-label="${searchLabel}">${icon('search',20)}</a></span><strong hidden></strong>`;
   }
   mount(`${heading(title(page),saved?t('收藏的文章会保留在本机，也可以登录后同步。','Bookmarks are stored locally and can be synced.'):
       '',saved?`<button class="btn" data-login>${icon('user',15)}${t('登录同步','Sync')}</button>`:shareButton())}
@@ -59,9 +61,13 @@ export function feed(data) {
       </form>
     </div>
     <div id="search-history"></div>
-    <div id="hotbox">${featured?miniHot(data):''}</div>
-    <div id="result-actions"></div>
-    <div id="feed-list"></div>${feedState(data)}`);
+    <div class="feed-layout">
+      <aside id="hotbox">${featured?miniHot(data):''}</aside>
+      <div class="feed-column">
+        <div class="reading-tools"><div id="result-actions"></div></div>
+        <div id="feed-list"></div>${feedState(data)}
+      </div>
+    </div>`);
   const list=$('#feed-list');
   const collapsed=new Set();
   const bookmarkOrder=()=>new Map([...selection('saved').keys()].map((token,i)=>[token,i]));
@@ -89,7 +95,7 @@ export function feed(data) {
     if(filters.sort==='score')results.sort((a,b)=>b.score-a.score);
     const active=displayFilters.some(k=>filters[k])||!!chan;
     const filtered=active||chan||filters.q;
-    $('#hotbox').hidden=!!filtered;
+    $('#hotbox').hidden=!featured||!!filtered||!$('.mini-hot');
     $('#channels').innerHTML=tabbar(groups.map(([id,label])=>[id,label,url(page,{...filters,channel:id})]),chan,t('栏目','Categories'));
     const nav=$('#channels .tabs'),picked=$('[aria-current]',nav);
     if(picked&&picked.offsetLeft+picked.offsetWidth>nav.offsetLeft+nav.clientWidth)nav.scrollLeft=picked.offsetLeft-nav.offsetLeft-20;
@@ -159,6 +165,11 @@ export function feed(data) {
   $('#query').onchange=remember;
   if(searching&&!filters.q)$('#query').focus();
   steps('[data-filter]',drawer);
+  steps('.peek-hot',b=>{
+    const expanded=b.getAttribute('aria-expanded')==='true';
+    b.setAttribute('aria-expanded',String(!expanded));
+    $('span',b).textContent=expanded?t('展开热点','More stories'):t('收起热点','Less');
+  });
   steps('#channels [data-tab]',(b,ev)=>{if(ev.ctrlKey||ev.metaKey||ev.shiftKey)return;ev.preventDefault();filters.channel=b.dataset.tab;update();});
   steps('[data-clear]',()=>{
     filters={channel:'',q:''};$('#query').value='';drop('filters');$('#modal').close();update();
