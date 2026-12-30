@@ -114,7 +114,15 @@ async function exercise(browser,phone){
     for(const slug of ['antigravity-reset','claude-reset','grok-bot-reset','minimax-reset','codex-reset']){
       await follow('[data-tab="'+slug+'"]',slug+'/');
       assert((await p.locator('#days button').count())>=28);
-      assert(await q('#stats dd').count());await click('.original > summary');
+      assert.equal(await p.locator('#stats dd').count(),4);
+      if(slug==='minimax-reset'){
+        await goto('minimax-reset/?date=2026-12-04');
+        assert.equal(await p.locator('#detail .credit').count(),2);
+        assert.match(await text('[data-day="2026-12-04"]'),/发卡×2/);
+        await click('[data-day="2026-12-29"]');assert.match(await text('#detail'),/正在发放/);
+        await click('[data-day="2026-12-30"]');assert.match(await text('#detail'),/重置卡/);
+      }
+      await click('.original > summary');
       assert((await p.locator('#original .post').count())>0);
     }
     pass('all five product tabs stay within Pages');

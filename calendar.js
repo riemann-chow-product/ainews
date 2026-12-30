@@ -24,7 +24,7 @@ export function summarize(events) {
   const credits = new Set();
   const resets = new Map();
   for (const event of events) {
-    if (event.kind === 'credit') credits.add(event.date);
+    if (event.kind === 'credit') credits.add(event.id || event.date);
     if (event.kind !== 'reset') continue;
     const time = Date.parse(event.date + 'T' + (event.time || '00:00') + ':00+08:00');
     resets.set(event.date, Math.min(time, resets.get(event.date) ?? Infinity));

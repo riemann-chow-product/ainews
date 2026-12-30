@@ -4,8 +4,9 @@ import { modelCost, cycleDay, nextCycle, claimed, price, frontier, csv } from '.
 import { validUpdate, snapshot, mergeUpdates } from '../lib/sync.js';
 import { filterNews, stories, digest, cleanURL, tidySummary } from '../lib/news.js';
 import { promptFields, fillPrompt, promptCatalog } from '../lib/prompts.js';
-import { currentEvents, combineEvents } from '../lib/resets.js';
+import { currentEvents, combineEvents, upcomingEvent } from '../lib/resets.js';
 import { summarize } from '../calendar.js';
+import archive from '../data/resets.json' with {type:'json'};
 import { weekOf } from '../lib/time.js';
 import {parseFeed} from '../service/sources.js';
 import {price as matchPrice} from '../service/rank.js';
@@ -25,6 +26,16 @@ test('one post may include both an automatic reset and a separate banked credit'
   assert(pair.every(r=>r.note));
   assert.equal(summarize(pair).credits,1);assert.equal(summarize(pair).resets,1);
   assert.equal(combineEvents('claude',[{...row,id:'2120275296637321476'}])[0].kind,'credit');
+});
+test('a pending card is not a confirmed reset and two separate grants on a day both count',()=>{
+  const rows=combineEvents('minimax',archive.entries.minimax);
+  const window=rows.filter(e=>e.date>='2026-10-02'&&e.date<='2026-12-30');
+  const forecast=upcomingEvent(window,'2026-12-30');
+  assert.equal(forecast.grant,'credit');assert(forecast.undated);
+  assert.equal(window.find(e=>e.date==='2026-12-29').phase,'in_progress');
+  assert.deepEqual(summarize(window),{resets:3,credits:4,latest:'2026-12-24',median:'6.3'});
+  assert.equal(summarize([...window,...window]).credits,4);
+  assert.equal(upcomingEvent([...window,{kind:'credit',date:'2027-01-01'}],'2027-01-02'),null);
 });
 test('query history and separately reported forecast through public MCP',async()=>{
   const fetcher=async(_,init)=>{

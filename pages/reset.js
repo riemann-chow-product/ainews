@@ -1,7 +1,7 @@
 import { $, $$, e, t, english, title, url, page, icon, mount, external, params, stateURL, shareButton, tabbar, reduced, api, seed, toast, file } from '../lib/ui.js';
 import { shareData } from '../lib/share.js';
 import { dayOf, stamp, isDate } from '../lib/time.js';
-import { products, combineEvents, currentEvents } from '../lib/resets.js';
+import { products, combineEvents, currentEvents, upcomingEvent } from '../lib/resets.js';
 import { posts } from '../records.js';
 import { addDays, dateLabel, grid, monthOf, moveMonth, summarize } from '../calendar.js';
 
@@ -14,6 +14,7 @@ const titles={reset:t('自动重置','automatic reset'),credit:t('重置卡发�
 const textTimes=n=>english?String(n):n+' 次';
 const auto=t('自动重置','Automatic resets'),credit=t('发放重置卡','Reset credits');
 const recent=()=>t('近 90 天','Last 90 days');
+let requestedDate=params.get('date');
 let records=[],selected,latest,first,last,checked,sourceState,lastTry=0;
 const observation=r=>posts[r?.id]?.observed?t('AIHOT 实测到账 '+posts[r.id].observed+'（北京时间）','AIHOT observed '+posts[r.id].observed+' GMT+8'):'';
 const intro=()=>t('跟踪 '+product.people+' 发布的 '+product.name+' 额度重置'+(product.credits?'和重置卡发放':'')+'消息',
@@ -46,7 +47,7 @@ function layout() {
           <div class="month-meta"><p id="totals"></p><button class="return" hidden>${back}</button></div>
           <div class="weekdays" aria-hidden="true">${(english?['M','T','W','T','F','S','S']:[...'一二三四五六日']).map(x=>'<span>'+x+'</span>').join('')}</div>
           <div id="days" role="grid" aria-labelledby="month" aria-description="${t('使用方向键切换日期','Use the arrow keys to move between days')}"></div>
-          <ul class="legend">${['reset',...(product.credits?['credit']:[]),'forecast'].map(k=>`<li class="${k}">${labels[k]}</li>`).join('')}</ul>
+          <ul class="legend">${['reset','credit','forecast'].map(k=>`<li class="${k}">${labels[k]}</li>`).join('')}</ul>
         </div>
         <aside id="detail" aria-labelledby="day-title"></aside>
       </div>
@@ -55,7 +56,7 @@ function layout() {
       <summary>${icon('right',13)}${t('怎样看重置记录？','How to read these records')}</summary>
       <div>
         <p><strong>${t('记录时间。','Timing. ')}</strong>${t('统一使用北京时间。公开发帖时间与账户实际收到额度的时间可能不同。','Dates use Beijing time. Delivery may differ from the post time.')}</p>
-        <p><strong>${t('统计方法。','Counting. ')}</strong>${t('按当天往前统计 90 天。同一天的自动重置只计一次，发卡单独计数。预告、临时加量和方式未明确的记录不计入两项统计。','Count distinct days in the last 90 days separately for resets and credits. Forecasts, boosts and unspecified methods are excluded.')}</p>
+        <p><strong>${t('统计方法。','Counting. ')}</strong>${t('按当天往前统计 90 天。同一天的自动重置只计一次，发卡按不同发放记录单独计数。预告、临时加量和方式未明确的记录不计入两项统计。','Count reset days and separate credit grants over the last 90 days. Forecasts, boosts and unspecified methods are excluded.')}</p>
         <p><strong>${t('重置卡。','Credits. ')}</strong>${t('需要手动使用才会恢复额度。实际发放范围请以账户为准。','Redeem credits manually. Check eligibility in your account.')}</p>
         <p><strong>${t('到账区间。','Observed times. ')}</strong>${t('来自公开的个别账户观察记录，不能代表所有账户。','Public delivery windows reflect individual accounts.')}</p>
         <p><strong>${t('来源与更新。','Sources. ')}</strong>${external('https://tooloy.com/docs/mcp','Tooloy MCP')} ${t('提供历史记录和来源索引。打开页面时检查更新，服务端每个产品缓存 15 分钟。点击上方核对时间可刷新。','provides event history and source links. Records are checked on page load with a 15 minute server cache. Tap the timestamp to refresh.')}</p>
@@ -108,7 +109,7 @@ function detailRow(r) {
   const receipt=item?.observed?observation(r)+t(' · 到账日期 '+display(date)+' · 核实于 '+date.slice(5).replace('-','/')+' '+time,' · Checked on '+date+' '+time)
     :scope||t('适用范围请以原帖和账户实际显示为准。','Check eligibility in the source and your account.');
   return `<article class="event ${e(kind)}">
-    <span class="event-label">${labels[kind]}</span><h4>${product.name} ${titles[kind]}</h4>
+    <span class="event-label">${r.phase==='in_progress'?t('正在发放','In progress'):labels[kind]}</span><h4>${product.name} ${r.grant==='credit'?t('重置卡','reset credit'):titles[kind]}</h4>
     <p class="byline">${item?'Tibo · '+e(item.at)+t(' 发帖',' posted'):display(date)+(time?' · '+e(time):'')+t(' 记录',' recorded')}</p>
     <p class="receipt">${e(receipt)}</p>${sources(r,false)}
     ${extra?`<details class="related"><summary>${icon('right',12)}${t('另有 1 条相关原帖，最早 ','1 related post · ')}${posts[extra].at}</summary>${post(extra)}</details>`:''}
@@ -129,23 +130,25 @@ function renderCalendar() {
   $('#month').textContent=t(month.slice(0,4)+' 年 '+Number(month.slice(5))+' 月',new Date(selected).toLocaleDateString('en',{timeZone:'UTC',month:'long',year:'numeric'}));
   $('#prev').disabled=month===monthOf(first);$('#next').disabled=month===monthOf(last);
   $$('.return').forEach(b=>{b.hidden=selected===today;});
-  $('#totals').innerHTML=`<span>${auto} ${textTimes(stats.resets)}</span>`+(product.credits?`<span>${credit} ${textTimes(stats.credits)}</span>`:'');
+  $('#totals').innerHTML=`<span>${auto} ${textTimes(stats.resets)}</span>`+`<span>${credit} ${textTimes(stats.credits)}</span>`;
   $('#days').innerHTML=grid(month).map(date=>{
     const current=date===selected, outside=monthOf(date)!==month;
     const events=records.filter(r=>r.date===date);
     const kinds=[...new Set(events.map(row=>row.kind))];
+    const grants=events.filter(row=>row.kind==='credit').length;
+    const badge=grants>1?t('发卡×','Credits ×')+grants:kinds.map(k=>kinds.length>1&&k==='reset'?t('已确认重置','Reset'):labels[k]).join(' ');
     const label=date+(date===today?t('，今天',', today'):'')+kinds.map(k=>' '+labels[k]).join('');
     return `<button class="day ${e(kinds[0]||'')} ${outside?'outside':''}" role="gridcell"
       aria-label="${e(label)}" aria-selected="${current}" ${date===today?'aria-current="date"':''}
       data-day="${date}" tabindex="${current?0:-1}" ${date<first||date>last?'disabled':''}>
-      <span>${Number(date.slice(8))}</span>${kinds.length?`<b class="badge">${labels[kinds[0]]}${kinds.length>1?' +':''}</b>`:''}
+      <span>${Number(date.slice(8))}</span>${kinds.length?`<b class="badge">${badge}</b>`:''}
     </button>`;
   }).join('');
   renderDetail();
 }
 function select(date,focus=false) {
   if(date<first||date>last||!isDate(date))return;
-  selected=date;stateURL({date});renderCalendar();
+  requestedDate=date;selected=date;stateURL({date});renderCalendar();
   if(focus)$('#days [aria-selected=true]').focus({preventScroll:true});
 }
 function setStatus() {
@@ -163,19 +166,18 @@ function render(data) {
   latest=confirmed[0]||records[0];
   first=monthOf([records.at(-1)?.date,today].filter(Boolean).sort()[0])+'-01';
   last=addDays(moveMonth(monthOf([records[0]?.date,today].filter(Boolean).sort().at(-1))+'-01',1),-1);
-  const requested=selected||params.get('date');
-  selected=isDate(requested)&&requested>=first&&requested<=last?requested:latest?.date||today;
+  const next=upcomingEvent(records,today);
+  const preferred=next?.undated&&next.date===today?today:latest?.date||today;
+  selected=isDate(requestedDate)&&requestedDate>=first&&requestedDate<=last?requestedDate:preferred;
   const stats=summarize(records.filter(r=>r.date>=addDays(today,-89)&&r.date<=today));
-  const next = records.filter(r=>r.kind==='forecast'&&r.date>=today).at(-1);
   const comment=latest?(observation(latest)||(latest.kind==='credit'?t('重置卡需手动使用。','Redeem manually. '):'')+(latest.scope||'')):'';
   $('#latest').innerHTML=`<h2>${labels[latest?.kind]||labels.reset}</h2><p>${latest?display(latest.date):'—'}</p>${comment?`<p class="comment">${e(comment)}</p>`:''}`;
-  $('#upcoming').innerHTML=`<h2>${t('下一轮','Next')}</h2><p>${next?display(next.date):t('暂无预告','No forecast')}</p>${next?.scope?`<p class="comment">${e(next.scope)}</p>`:''}`;
+  $('#upcoming').innerHTML=`<h2>${t('下一轮','Next')}</h2><p>${next?(next.undated?labels.forecast:display(next.date)):t('暂无预告','No forecast')}</p>${next?.scope?`<p class="comment">${e(next.scope)}</p>`:''}`;
   $('#original').innerHTML=sources(latest,true)+sources(next,true);
   $('.original').hidden=!$('#original').innerHTML;
-  const summaries=[[auto,textTimes(stats.resets)],...(product.credits?[[credit,textTimes(stats.credits)]]:[]),
-    [t('自动重置间隔中位数','Median interval'),stats.median?stats.median+t(' 天',' days'):'—'],
+  const summaries=[[auto,textTimes(stats.resets)],[credit,textTimes(stats.credits)],
+    [t('自动重置间隔中位数','Median interval'),stats.median?Number(stats.median)+t(' 天',' days'):'—'],
     [t('上次自动重置','Latest reset'),stats.latest?display(stats.latest):'—']];
-  $('#stats').classList.toggle('three',summaries.length===3);
   $('#stats').innerHTML=summaries.map(([key,value])=>`<div><dt>${key}</dt><dd>${value}</dd></div>`).join('');
   setStatus();renderCalendar();
   for(const selector of expanded) {const target=$(selector);if(target)target.open=true;}

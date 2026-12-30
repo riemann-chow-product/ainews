@@ -1,7 +1,7 @@
 import { sources, sourcesById, topics } from '../lib/catalog.js';
 import { filterNews, digest, stories, storyArchive } from '../lib/news.js';
 import { dayOf, periodOf, DAY } from '../lib/time.js';
-import { productById } from '../lib/resets.js';
+import { productById, upcomingEvent } from '../lib/resets.js';
 import { timeline } from '../lib/milestones.js';
 import { summarize } from '../calendar.js';
 import { articleId, lookupArchive, readIssue } from './archive.js';
@@ -35,7 +35,7 @@ export async function api(path,params,env,ctx) {
     const {events,...info}=await monitor(id,env,ctx);
     const today=dayOf();
     const stats=summarize(events.filter(e=>e.date>=dayOf(Date.now()-89*DAY) && e.date<=today));
-    if(sub==='status') return {...info,today,stats,latest:events.find(e=>['reset','credit'].includes(e.kind)),upcoming:events.find(e=>e.kind==='forecast' && e.date>=today) || null};
+    if(sub==='status') return {...info,today,stats,latest:events.find(e=>['reset','credit'].includes(e.kind)),upcoming:upcomingEvent(events,today)};
     const selected=sub==='recent'?events.filter(e=>e.date>=dayOf(Date.now()-6*DAY)):events;
     return {...info,today,stats,events:params.has('date')?selected.filter(e=>e.date===params.get('date')):selected};
   }
