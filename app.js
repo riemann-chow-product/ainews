@@ -1,6 +1,7 @@
 import { $, $$, e, t, english, title, url, file, page, icon, get, put, toast, mount, waitBox, empty, steps, reduced, closeButton, accountAction } from './lib/ui.js';
 import { nav, navPage, repository } from './lib/routes.js';
 import { share } from './lib/share.js';
+import { wordmark } from './lib/wordmark.js';
 import { resetPage } from './pages/reset.js';
 import { newsPage } from './pages/news.js';
 import { rankingPage } from './pages/ranking.js';
@@ -16,7 +17,7 @@ function navLink(i,size=19,items=[]) {
   return `<a href="${url(route)}" ${state?'aria-current="page"':''}><span>${icon(image,size)}</span>${e(items.length?t(shortZh||zh,shortEn||en):t(zh,en))}</a>`;
 }
 const list=(a,b)=>nav.slice(a,b).map((_,i)=>navLink(a+i)).join('');
-const logo=`<img src="${file('mark.svg?v=2')}" width="33" height="33" alt=""><span>AINEWS</span>`;
+const logo=`<img src="${file('mark.svg?v=2')}" width="33" height="33" alt="">${wordmark}`;
 const themeButton=`<button data-switch-theme aria-label="${t('切换外观','Toggle theme')}"></button>`;
 const barTitle=page.endsWith('-reset')?t('重置监控','Quota resets'):title(page);
 const back={items:'all',stories:'hot',story:'hot',topic:'topics',prompt:'prompts',search:'all',more:'featured'}[page]||'more';

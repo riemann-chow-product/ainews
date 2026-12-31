@@ -13,7 +13,7 @@ createServer(async(req,res)=>{
       res.writeHead(302,{Location:url.pathname+'/'+url.search});return res.end();
     }
     const rel=path===''||path.endsWith('/')?path+'index.html':path;
-    if(!['index.html','styles.css','portal.css','mark.svg','assets/app.js','agent/SKILL.md','llms.txt','openapi-v1.json'].includes(rel)
+    if(!['index.html','styles.css','portal.css','mark.svg','assets/wordmark.svg','assets/app.js','agent/SKILL.md','llms.txt','openapi-v1.json'].includes(rel)
        && !/^assets\/products\/(codex|antigravity|claude|grok|minimax)\.svg$/.test(rel)
        && !Object.keys(routes).some(k=>rel===k+'/index.html') && !/^data\/[a-z-]+\.json$/.test(rel))throw Error();
     const file=resolve(rel);

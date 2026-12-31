@@ -88,8 +88,13 @@ time, dd, .latest p, #month, #totals, .day, .receipt, #refresh { font-variant-nu
 .sidebar, .wide-links { scrollbar-color: transparent transparent; }
 .sidebar.scrolling, .wide-links.scrolling { scrollbar-color: var(--edge) transparent; }
 .logo {
-  display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 14px; flex: none;
-  font-size: 21px; font-weight: 750; letter-spacing: -.045em; margin-bottom: 8px;
+  display: flex; align-items: center; gap: 10px; height: 40px; padding-left: 14px; flex: none; margin-bottom: 8px;
+}
+.wordmark { flex-shrink: 1; min-width: 0; height: auto; }
+[data-theme="dark"] .wordmark .initials { fill: #92acff; }
+.wordmark .news { fill: currentColor; }
+@media (forced-colors: active) {
+  .logo .wordmark path { fill: LinkText; }
 }
 .wide-links { flex: 1; margin: 0 -6px; padding: 0 6px; overflow-y: auto; scrollbar-width: thin; }
 .wide-links h2 { margin: 27px 14px 8px; font-size: 12.5px; color: var(--quiet); font-weight: 500; letter-spacing: .06em; }
@@ -349,7 +354,7 @@ dialog nav { display: grid; grid-template-columns: 1fr 1fr; margin-top: 16px; }
 }
 @media (700px <= width < 1024px) {
   .sidebar { width: 78px; align-items: center; padding: 20px 7px max(14px, env(safe-area-inset-bottom)); }
-  .wide-links, .logo span, .sidebar-footer { display: none; }
+  .wide-links, .wordmark, .sidebar-footer { display: none; }
   .logo { justify-content: center; width: 44px; height: 44px; margin-bottom: 16px; padding: 0; }
   .rail-links { display: block; width: 100%; }
   .sidebar .rail-links a { flex-direction: column; gap: 5px; justify-content: center; height: 62px; font-size: 12px; line-height: 1.15; padding: 0; }

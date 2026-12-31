@@ -73,14 +73,24 @@ async function check(browser,[width,height,theme,lang,font]) {
       const dock=await box('.dock');
       assert(cal.y+cal.height<=dock.y,'Keep the complete December calendar above the dock');
     }
+    const brand=get('.logo .wordmark');
+    assert.equal(await brand.isVisible(),width>=1024);
+    assert.equal(await get('.logo').getAttribute('aria-label'),'AINEWS');
     if(width>=1024){
+      const mark=await box('.logo img'), type=await box('.logo .wordmark'), side=await box('.sidebar');
+      assert(mark.x+mark.width<type.x&&type.x+type.width<=side.x+side.width-12,'Keep the wordmark inside the sidebar');
+      assert(Math.abs(mark.y+mark.height/2-type.y-type.height/2)<1,'Center the icon and wordmark together');
+      const colors=()=>brand.evaluate(el=>[...el.querySelectorAll('path')].map(path=>getComputedStyle(path).fill));
+      const original=await colors();
       await get('.actions [data-switch-theme]').click();
       assert.notEqual(await get('html').getAttribute('data-theme'),theme);
+      assert.notDeepEqual(await colors(),original,'Adapt the wordmark to the selected theme');
       await get('.actions [data-switch-theme]').click();
     }
     await open('minimax-reset/?date=2026-12-04');
     assert.equal(await p.locator('[aria-selected=true] .dot.credit').count(),2);
     await open('featured/');
+    if(phone)assert(await get('.mobile-brand img').isVisible());
     if(lang==='zh'&&phone)assert(await fits('#channels .tabs'));
     await fillsMain('.feed-layout');
     const cards=p.locator('.news-card');
