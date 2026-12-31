@@ -41,21 +41,26 @@ export function reports(data) {
       <aside class="paper periods"><div class="between"><h2>${t('往期','Archive')}</h2><button data-archive>${icon('note',16)}</button></div>
         <div class="periods-list">${archiveList()}</div></aside>
       <article class="paper issue">
-        <div class="between"><div class="issue-title"><span>${key.slice(0,4)}</span><h2>${e(periodLabel(key))}</h2></div>
-          <div class="flex">${dateButton(dates[index+1],'left')}${dateButton(dates[index-1],'right')}</div>
+        <div class="issue-header">
+          <div class="between"><div class="issue-title"><span>${key.slice(0,4)}</span><h2>${e(periodLabel(key))}</h2></div>
+            <div class="flex">${dateButton(dates[index+1],'left')}${dateButton(dates[index-1],'right')}</div>
+          </div>
+          <p class="meta">${meta} · GMT+8</p>
+          <div class="flex issue-controls">
+            ${speak?`<button class="btn" data-speak aria-pressed="false">${icon('play',14)}${t('朗读','Listen')}</button>`:''}
+            <button class="btn" data-copy-md>${icon('copy',14)}${t('复制 Markdown','Copy Markdown')}</button>
+            <button class="btn" data-save-md>${icon('download',15)}${t('下载','Download')}</button></div>
         </div>
-        <p class="meta">${meta} · GMT+8</p>
-        <div class="flex issue-controls">
-          ${speak?`<button class="btn" data-speak aria-pressed="false">${icon('play',14)}${t('朗读','Listen')}</button>`:''}
-          <button class="btn" data-copy-md>${icon('copy',14)}${t('复制 Markdown','Copy Markdown')}</button>
-          <button class="btn" data-save-md>${icon('download',15)}${t('下载','Download')}</button></div>
         <section class="issue-highlights"><h3>${t('本期要点','Highlights')}</h3>
           <ol>${highlights.map((row,i)=>`<li><b>${String(i+1).padStart(2,'0')}</b><a href="${itemURL(row)}" data-open="${row.id}">${e(row.title)}</a></li>`).join('')}</ol>
         </section>
         <nav class="contents">${Object.keys(result.sections).map((name,i)=>`<a href="#part-${i}">${groupLabel(name)}</a>`).join('')}</nav>
         ${Object.entries(result.sections).map(([name,rows],i)=>`<section class="issue-section" id="part-${i}"><h3>${groupLabel(name)}</h3>
-          ${rows.map(row=>`<div class="issue-item"><h4><a href="${itemURL(row)}" data-open="${row.id}">${e(row.title)}</a></h4>
-            ${row.summary?`<p>${e(row.summary)}</p>`:''}
+          ${rows.map(row=>`<div class="issue-item">
+            <div class="issue-text">
+              <h4><a href="${itemURL(row)}" data-open="${row.id}">${e(row.title)}</a></h4>
+              ${row.summary?`<p>${e(row.summary)}</p>`:''}
+            </div>
             <div class="between"><span class="meta">${e(publisher(row))} · ${row.day}</span>${rowActions(row)}</div>
           </div>`).join('')}</section>`).join('')}
         <div class="between"><span class="meta">AINEWS · ${key}</span>${shareButton()}</div>

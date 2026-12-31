@@ -13,7 +13,7 @@ const presets=[
   [320,680,'light','en','large'],[375,812,'dark','zh','normal'],[390,844,'light','zh','normal'],
   [430,900,'dark','en','xl'],[768,1024,'light','zh','normal'],[860,900,'dark','zh','large'],
   [1024,768,'light','en','normal'],[1280,800,'dark','zh','normal'],[1440,960,'light','zh','normal'],
-  [1920,1080,'light','zh','xl']
+  [1920,1080,'light','zh','xl'],[2259,1123,'light','zh','normal'],[3440,1440,'dark','en','normal']
 ];
 
 async function check(browser,[width,height,theme,lang,font]) {
@@ -42,6 +42,14 @@ async function check(browser,[width,height,theme,lang,font]) {
     }
     const fits=selector=>get(selector).evaluate(el=>el.scrollWidth<=el.clientWidth+1);
     const box=async selector=>{const b=await get(selector).boundingBox();assert.ok(b,selector+' must be visible');return b;};
+    // Measure actual content relative to the end of the navigation rail, not the viewport center.
+    async function fillsMain(selector) {
+      if(width<1200)return;
+      const main=await box('main'), content=await box(selector);
+      const left=content.x-main.x,right=main.x+main.width-(content.x+content.width);
+      assert(left>=16&&left<=41&&Math.abs(left-right)<=1,
+        width+'px '+selector+' has '+left+'px and '+right+'px side gutters');
+    }
     await open('?date=2026-12-30');
     await p.waitForFunction(()=>document.body.dataset.source);
     await p.evaluate(()=>Promise.all([...document.querySelectorAll('.product-tabs img')].map(i=>i.decode())));
@@ -50,8 +58,14 @@ async function check(browser,[width,height,theme,lang,font]) {
     assert.equal(await get('[aria-selected=true]').getAttribute('data-day'),'2026-12-30');
     assert.equal(await get('[aria-current=date]').getAttribute('data-day'),'2026-12-31');
     if(lang==='en')assert.doesNotMatch(await get('#stats').innerText(),/次|天/);
+    await fillsMain('.overview');
+    await fillsMain('.panel');
     const cal=await box('.picker'), detail=await box('#detail');
-    if(width>=860)assert(cal.x+cal.width<=detail.x);
+    if(width>=860){
+      assert(cal.x+cal.width<=detail.x);
+      const panel=await box('.panel');
+      assert(Math.abs(cal.x-panel.x)<1&&Math.abs(detail.x+detail.width-panel.x-panel.width)<1);
+    }
     else assert(cal.y+cal.height<=detail.y+1);
     const nav=phone?'.dock':width>=1024?'.wide-links':'.rail-links';
     assert.match(await get(nav+' a[aria-current]').getAttribute('href'),/codex-reset/);
@@ -68,6 +82,7 @@ async function check(browser,[width,height,theme,lang,font]) {
     assert.equal(await p.locator('[aria-selected=true] .dot.credit').count(),2);
     await open('featured/');
     if(lang==='zh'&&phone)assert(await fits('#channels .tabs'));
+    await fillsMain('.feed-layout');
     const cards=p.locator('.news-card');
     const first=await cards.nth(0).boundingBox(),second=await cards.nth(1).boundingBox();
     assert(first.y+first.height<=second.y+1,'Stories should stack vertically');
@@ -79,6 +94,19 @@ async function check(browser,[width,height,theme,lang,font]) {
     }
     if(phone){await get('.mobile-actions .share').click();await get('#sharing [data-close]').click();}
     await open('daily/');
+    await fillsMain('.report-layout');
+    if(width>=1200){
+      const history=await box('.periods'), issue=await box('.issue'), reports=await box('.report-layout');
+      assert(history.x+history.width<issue.x&&Math.abs(issue.x+issue.width-reports.x-reports.width)<1);
+      if(width>=1920){
+        const headlines=p.locator('.issue-highlights li');
+        const a=await headlines.nth(0).boundingBox(),b=await headlines.nth(1).boundingBox();
+        assert(a.x+a.width<=b.x+1&&Math.abs(a.y-b.y)<1,'Wide digest highlights should sit side by side');
+        const pair=p.locator('.issue-section:has(.issue-item + .issue-item) .issue-item');
+        const one=await pair.nth(0).boundingBox(),two=await pair.nth(1).boundingBox();
+        assert(one.x+one.width<two.x&&Math.abs(one.y-two.y)<1,'Place digest entries side by side when space permits');
+      }
+    }
     assert(await get('.issue-highlights').evaluate(el=>[...el.querySelectorAll('b')].every(n=>
       n.offsetHeight<=parseFloat(getComputedStyle(n).lineHeight)+1)),'Keep each highlight number on one line');
     await open('leaderboard/');
@@ -86,6 +114,22 @@ async function check(browser,[width,height,theme,lang,font]) {
       assert(await fits('#view > .tabs'));
       const score=await box('.ranking tbody td:nth-child(4)');
       assert(score.x+score.width<=width+1,'Show full score beside the model');
+    }
+    if(width>=1200){
+      await fillsMain('.ranking');
+      for(const [route,selector] of [
+        ['all/','.feed-group'],['hot/','.hot-grid'],['stories/','#archive-list'],
+        ['topics/','#topic-cards'],['prompts/','.tile-grid'],['prompt/?id=plain','.prompt-workspace'],
+        ['more/','.account-grid'],['agent/','.agent-page > .paper'],['feedback/','.feedback-box']
+      ]){
+        await open(route);
+        await fillsMain(selector);
+        if(route==='all/'&&width>=1920){
+          const row='.news-card:has(.summary)';
+          const headline=await box(row+' h3'),summary=await box(row+' .summary');
+          assert(headline.x+headline.width<summary.x,'Keep the summary beside the headline on wide feeds');
+        }
+      }
     }
     console.log('PASS',width,height,theme,lang,font);
   }finally{await c.close();}
@@ -95,6 +139,6 @@ async function check(browser,[width,height,theme,lang,font]) {
   const browser=await chromium.launch(options);
   try {
     for(const preset of presets)await check(browser,preset);
-    console.log('PASS',presets.length,'responsive presets across five views');
+    console.log('PASS',presets.length,'responsive presets, including full-width desktop views');
   }finally{await browser.close();}
 })().catch(err=>{console.error(err);process.exitCode=1;});

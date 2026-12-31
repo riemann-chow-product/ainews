@@ -25,24 +25,35 @@ function more() {
   const idLabels={saved:t('已收藏','saved'),read:t('已读','read'),follows:t('已关注','following'),prompts:t('常用','prompts'),models:t('模型','models'),claims:t('打卡','claims')};
   mount(`<div class="account-page">
     ${heading(title(page),'','')}
-    <section class="paper account-card">
-      <button class="login-row" data-login><span class="account-icon">${icon('user',24)}</span>
-        <span><strong>${t('登录与同步','Sign in and sync')}</strong><small id="sync-state"></small></span>${icon('right',16)}</button>
-      <div class="linked-list">${entry('starred','bookmark',title('starred'))}</div>
-      ${preferences(true)}
-    </section>
-    <h2>${t('工具','Tools')}</h2>
-    <section class="linked-list paper">${[7,8,9,4,10].map(byIndex).join('')}${entry('search','search',t('搜索全部动态','Search all news'))}</section>
-    <h2>${t('本机记录','This device')}</h2>
-    <section class="paper data-box"><p id="counts"></p>
-      <div class="flex"><button class="btn" id="export-data">${icon('download',15)}${t('导出','Export')}</button>
-        <button class="btn" id="import-data">${icon('up',15)}${t('导入','Import')}</button>
-        <input type="file" id="import-file" accept="application/json,.json" hidden>
-        <button class="muted-link" id="clear-device">${t('清除本机记录','Clear device')}</button></div>
-      <p class="meta">${t('导出文件包括收藏、已读、关注、常用提示词、模型和额度记录。导入时同一条记录保留最新一次修改。','Exports include saved items, reading progress, follows, prompts, models and claims. Imports merge by last edit.')}</p></section>
-    <h2>${t('关于','About')}</h2>
-    <section class="linked-list paper">${[11,12,13].map(byIndex).join('')}${entry('sources','rss',title('sources'))}
-      ${entry('privacy','user',title('privacy'))}${entry('terms','daily',title('terms'))}</section>
+    <div class="account-grid">
+      <div>
+        <h2 class="preferences-heading">${t('账户与偏好','Account and preferences')}</h2>
+        <section class="paper account-card">
+          <button class="login-row" data-login><span class="account-icon">${icon('user',24)}</span>
+            <span><strong>${t('登录与同步','Sign in and sync')}</strong><small id="sync-state"></small></span>${icon('right',16)}</button>
+          <div class="linked-list">${entry('starred','bookmark',title('starred'))}</div>
+          ${preferences(true)}
+        </section>
+      </div>
+      <div>
+        <h2>${t('工具','Tools')}</h2>
+        <section class="linked-list paper">${[7,8,9,4,10].map(byIndex).join('')}${entry('search','search',t('搜索全部动态','Search all news'))}</section>
+      </div>
+      <div class="device">
+        <h2>${t('本机记录','This device')}</h2>
+        <section class="paper data-box"><p id="counts"></p>
+          <div class="flex"><button class="btn" id="export-data">${icon('download',15)}${t('导出','Export')}</button>
+            <button class="btn" id="import-data">${icon('up',15)}${t('导入','Import')}</button>
+            <input type="file" id="import-file" accept="application/json,.json" hidden>
+            <button class="muted-link" id="clear-device">${t('清除本机记录','Clear device')}</button></div>
+          <p class="meta">${t('导出文件包括收藏、已读、关注、常用提示词、模型和额度记录。导入时同一条记录保留最新一次修改。','Exports include saved items, reading progress, follows, prompts, models and claims. Imports merge by last edit.')}</p></section>
+      </div>
+      <div>
+        <h2>${t('关于','About')}</h2>
+        <section class="linked-list paper">${[11,12,13].map(byIndex).join('')}${entry('sources','rss',title('sources'))}
+          ${entry('privacy','user',title('privacy'))}${entry('terms','daily',title('terms'))}</section>
+      </div>
+    </div>
     <p class="credits">${external(repository,'GitHub')} · AINEWS</p>
   </div>`);
   function state() {
@@ -77,7 +88,7 @@ function feedback() {
     <section class="paper feedback-box">
       <form class="form" id="feedback-form">
         <label>${t('反馈类型','Category')}<select name="kind">${Object.entries(kinds).map(([key,name])=>option(key,name,selected)).join('')}</select></label>
-        <label>${t('具体内容','Details')}<textarea name="message" required rows="8" minlength="5" maxlength="2000" placeholder="${t('请至少输入 5 个字，尽量提供来源链接或复现步骤。','Use 5–2000 characters. Include a source or steps to reproduce.')}">${e(context?context+' · ':'')}</textarea></label>
+        <label class="message-field">${t('具体内容','Details')}<textarea name="message" required rows="8" minlength="5" maxlength="2000" placeholder="${t('请至少输入 5 个字，尽量提供来源链接或复现步骤。','Use 5–2000 characters. Include a source or steps to reproduce.')}">${e(context?context+' · ':'')}</textarea></label>
         <small class="meta" id="remaining"></small>
         <label>${t('联系方式（可选）','Contact (optional)')}<input name="contact" maxlength="180" placeholder="${t('邮箱或其他联系方式','Email or preferred contact')}"></label>
         <label hidden>Website<input name="website" tabindex="-1" autocomplete="off"></label>
@@ -148,7 +159,7 @@ function prose() {
   ];
   const rows=page==='changelog'?changelog:entries[page];
   mount(`<div class="reading-page">${heading(title(page),page==='changelog'?'2026 年 12 月 30 日':'','')}
-    <article class="paper prose">${rows.map(([name,body])=>`<h2>${e(name)}</h2><p>${e(body)}</p>`).join('')}
+    <article class="paper prose"><div class="doc-sections">${rows.map(([name,body])=>`<section><h2>${e(name)}</h2><p>${e(body)}</p></section>`).join('')}</div>
       <div class="flex doc-links">${['sources','feedback','privacy','terms','about'].filter(k=>k!==page).map(k=>`<a href="${url(k)}">${title(k)}</a>`).join('')}${external(repository,'GitHub')}</div>
     </article></div>`);
 }

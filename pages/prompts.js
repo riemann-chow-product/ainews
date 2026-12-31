@@ -15,12 +15,16 @@ function promptDetail(p) {
     <div class="between return-row"><a class="muted-link" href="${url('prompts',{category:p.category})}">${icon('left',16)}${title('prompts')}</a><div class="flex">${star(p)}${shareButton()}</div></div>
     <span class="kicker">${channels[p.category]}</span><h1>${e(p.name)}</h1>
     <p class="meta">${e(p.description)}</p>
-    <div class="paper prompt-body"><p id="prompt-preview"></p>
-    <div class="between"><button class="btn" data-save-prompt>${icon('download',15)}${t('下载','Download')}</button>
-      <button data-prompt-copy class="primary">${icon('copy',15)}${t('复制 Prompt','Copy prompt')}</button></div></div>
-    <div class="between block-head"><h2>${t('填入你的内容','Fill in the template')}</h2><button class="muted-link" data-reset-prompt>${t('清空','Clear')}</button></div>
-    <p class="meta">${t('只在本页预览，分享链接和海报只带原始模板。','Entries stay on this page. Shared links and posters use the blank template.')}</p>
-    <form class="form" id="prompt-form">${input}</form>
+    <div class="prompt-workspace">
+      <div class="paper prompt-body"><p id="prompt-preview"></p>
+      <div class="between"><button class="btn" data-save-prompt>${icon('download',15)}${t('下载','Download')}</button>
+        <button data-prompt-copy class="primary">${icon('copy',15)}${t('复制 Prompt','Copy prompt')}</button></div></div>
+      <section>
+        <div class="between block-head"><h2>${t('填入你的内容','Fill in the template')}</h2><button class="muted-link" data-reset-prompt>${t('清空','Clear')}</button></div>
+        <p class="meta">${t('只在本页预览，分享链接和海报只带原始模板。','Entries stay on this page. Shared links and posters use the blank template.')}</p>
+        <form class="form" id="prompt-form">${input}</form>
+      </section>
+    </div>
     <h2 class="block-head">${t('相关提示词','Related templates')}</h2>
     <div class="paper linked-list">${promptCatalog.filter(r=>r.category===p.category&&r!==p).slice(0,4).map(r=>`<a href="${promptURL(r)}">${e(r.name)}${icon('right',15)}</a>`).join('')}</div></div>`);
   const form=$('#prompt-form');
@@ -39,8 +43,8 @@ export function promptsPage() {
   let kind=Object.hasOwn(channels,params.get('category'))?params.get('category'):'all';
   let q=params.get('q')?.slice(0,140)||'';
   mount(heading(title(page),t('为学习、思考和写代码准备的 '+catalog.size+' 个模板。展开后可以填写自己的材料。',catalog.size+' editable templates for learning, reasoning and coding.'))+
-    `<div class="prompts-search">${searchBox(t('搜想做的事，比如做决定','Find a task or topic'),q)}</div>
-    <div class="pills" id="prompt-choices"></div><div id="library"></div>`);
+    `<div class="catalog-tools"><div class="prompts-search">${searchBox(t('搜想做的事，比如做决定','Find a task or topic'),q)}</div>
+    <div class="pills" id="prompt-choices"></div></div><div id="library"></div>`);
   function draw() {
     $('#prompt-choices').innerHTML=Object.entries(channels).map(([k,name])=>pill('kind',k,name,kind===k)).join('');
     const filtered=promptCatalog.filter(p=>(kind===p.category||kind==='all'||kind==='saved'&&has('prompts',p.id))&&

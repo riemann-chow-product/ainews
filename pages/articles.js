@@ -33,7 +33,7 @@ export function itemCard(row,style='') {
     <div class="between">${attribution(row,style!=='timeline')}<span class="row-attributes">${score(row)}${rowActions(row)}</span></div>
     <h3><a href="${itemURL(row)}" data-open="${e(row.id)}">${e(row.title)}</a></h3>
     ${row.summary?`<p class="summary">${e(row.summary)}</p>`:''}
-    <div class="row-foot"><span>${e(groupLabel(row.category))}</span>${tagLinks(row)}
+    <div class="row-foot"><span class="row-tags"><span>${e(groupLabel(row.category))}</span>${tagLinks(row)}</span>
       <span class="source-action" data-open="${e(row.id)}">${external(row.url,t('原文','Source'))}</span>
     </div>
   </article>`;

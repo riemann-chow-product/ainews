@@ -88,11 +88,15 @@ function story(data) {
   mount(`<div class="reading-page"><div class="between return-row"><a class="muted-link" href="${url(back)}">${icon('left',17)}${title(back)}</a>${shareButton()}</div>
     <h1>${e(row.title)}</h1>
     <div class="meta flex">${current?`<span class="heat-number">${icon('fire',16)}${current.heat}</span>`:''}${providers.length} ${t('个来源','sources')} · ${rows.length} ${t('篇报道','reports')} · ${stamp(latest.time)} ${t('更新','updated')}</div>
-    <div class="paper lead-story"><h2>${t('最新进展','Latest update')}</h2><p>${e(description)}</p><div class="tags">${tagLinks(row)}</div></div>
-    <div class="between block-head"><h2>${t('报道时间线','Timeline')}</h2>
-    <button class="muted-link" data-order>${t('最新在前','Newest first')} ${icon('down',13)}</button></div>
-    <div class="timeline-list"></div>
-    ${related.length?`<h2 class="block-head">${t('相关事件','Related stories')}</h2><div class="paper">${related.map(s=>`<div class="item-line"><time>${stamp(s.items[0].time)}</time><a href="${storyURL(s)}">${e(s.main.title)}</a></div>`).join('')}</div>`:''}
+    <div class="story-layout">
+      <div class="paper lead-story"><h2>${t('最新进展','Latest update')}</h2><p>${e(description)}</p><div class="tags">${tagLinks(row)}</div></div>
+      <section class="coverage">
+        <div class="between block-head"><h2>${t('报道时间线','Timeline')}</h2>
+        <button class="muted-link" data-order>${t('最新在前','Newest first')} ${icon('down',13)}</button></div>
+        <div class="timeline-list"></div>
+      </section>
+      ${related.length?`<section class="related-stories"><h2 class="block-head">${t('相关事件','Related stories')}</h2><div class="paper">${related.map(s=>`<div class="item-line"><time>${stamp(s.items[0].time)}</time><a href="${storyURL(s)}">${e(s.main.title)}</a></div>`).join('')}</div></section>`:''}
+    </div>
     ${feedState(data)}</div>`);
   let reverse=false;
   const draw=()=>$('.timeline-list').innerHTML=(reverse?rows.slice().reverse():rows).map(r=>itemCard(r,'timeline')).join('');
@@ -109,16 +113,22 @@ function item(data) {
   setTitle(row.title);
   mount(`<article class="reading-page"><div class="between return-row">
       <a class="muted-link" href="${url('all')}">${icon('left',17)}${title('all')}</a>${rowActions(row)}</div>
-      <div class="kicker">${groupLabel(row.category)} · ${t('推荐分','Score')} ${row.score}${isOfficial(row)?' · '+t('一手消息','First party'):''}</div>
-      <h1>${e(row.title)}</h1>
-      <div class="between meta">${attribution(row)}<button class="muted-link" data-read>${t('标为未读','Mark unread')}</button></div>
-      ${row.summary?`<p class="article-summary">${e(row.summary)}</p>`:`<p class="article-summary quiet">${t('该来源只提供标题，全文见发布者原文。','This feed offers a headline only. Read the full article at the source.')}</p>`}
-      <div class="tags">${tagLinks(row)}</div>
-      <div class="article-actions">${external(row.url,t('阅读原文','Read original'),16)}
-        ${cluster?`<a class="btn" href="${storyURL(cluster)}">${icon('fire',15)}${t('追踪热点','Follow story')}</a>`:''}
-        <button class="btn" data-copy-item>${icon('copy',14)}${t('复制摘要','Copy summary')}</button></div>
-      <div class="between block-head"><h2>${t('相关动态','Related news')}</h2><a class="muted-link" href="${url('all',{source:row.source})}">${e(publisher(row))} ${icon('right',14)}</a></div>
-      <div class="paper">${(related.length?related:data.items.filter(r=>r.source===row.source&&r.id!==id).slice(0,6)).map(itemLine).join('')}</div>
+      <div class="article-layout">
+        <div>
+          <div class="kicker">${groupLabel(row.category)} · ${t('推荐分','Score')} ${row.score}${isOfficial(row)?' · '+t('一手消息','First party'):''}</div>
+          <h1>${e(row.title)}</h1>
+          <div class="between meta">${attribution(row)}<button class="muted-link" data-read>${t('标为未读','Mark unread')}</button></div>
+          ${row.summary?`<p class="article-summary">${e(row.summary)}</p>`:`<p class="article-summary quiet">${t('该来源只提供标题，全文见发布者原文。','This feed offers a headline only. Read the full article at the source.')}</p>`}
+          <div class="tags">${tagLinks(row)}</div>
+          <div class="article-actions">${external(row.url,t('阅读原文','Read original'),16)}
+            ${cluster?`<a class="btn" href="${storyURL(cluster)}">${icon('fire',15)}${t('追踪热点','Follow story')}</a>`:''}
+            <button class="btn" data-copy-item>${icon('copy',14)}${t('复制摘要','Copy summary')}</button></div>
+        </div>
+        <section>
+          <div class="between block-head"><h2>${t('相关动态','Related news')}</h2><a class="muted-link" href="${url('all',{source:row.source})}">${e(publisher(row))} ${icon('right',14)}</a></div>
+          <div class="paper">${(related.length?related:data.items.filter(r=>r.source===row.source&&r.id!==id).slice(0,6)).map(itemLine).join('')}</div>
+        </section>
+      </div>
       ${feedState(data)}</article>`);
   steps('[data-read]',b=>{
     const state=toggle('read',id);
@@ -134,8 +144,8 @@ function topicBrowser(data) {
   let type=[...types,'following'].includes(params.get('type'))?params.get('type'):'';
   const prepared=topics.map(k=>({...k,rows:timeline(data.items,k.id)}));
   mount(heading(t('你想了解什么的历史？','Explore a timeline'),'','')+
-    `<div class="topics-search">${searchBox(t('搜索公司、产品、模型或技术协议','Search companies, products, models and protocols'),params.get('q')||'')}</div>
-    <div class="between topic-tools"><div class="pills" id="topic-filters"></div><span id="topic-total" class="meta"></span></div>
+    `<div class="catalog-tools"><div class="topics-search">${searchBox(t('搜索公司、产品、模型或技术协议','Search companies, products, models and protocols'),params.get('q')||'')}</div>
+    <div class="between topic-tools"><div class="pills" id="topic-filters"></div><span id="topic-total" class="meta"></span></div></div>
     <div id="topic-cards" class="tile-grid"></div>${feedState(data)}`);
   const draw=()=>{
     const q=$('#query').value.toLowerCase().trim();
