@@ -30,7 +30,7 @@ for(const path of ['',...Object.keys(routes)]) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#f6f8fc" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#111722" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#10141c" media="(prefers-color-scheme: dark)">
   <meta name="app-base" content="${prefix||'./'}">
   <meta name="referrer" content="no-referrer">
   <meta name="description" content="${title} · ${desc}">

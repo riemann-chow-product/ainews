@@ -771,3 +771,14 @@ tbody tr:hover td { background-color:color-mix(in srgb,var(--accent) 4%,var(--su
   .round:hover svg,.row-actions button:hover svg { transform:translateY(-1px); }
   .day:enabled:hover .day-num { transform:scale(1.04); }
 }
+
+[data-theme=dark] :is(.monogram,.offer-logo) {
+  color:color-mix(in srgb,hsl(var(--hue) 76% 73%) 40%,var(--ink));
+  background:color-mix(in srgb,hsl(var(--hue) 62% 57%) 17%,var(--surface));
+}
+[data-theme=dark] :is(.summary,.article-summary,.issue-item p) { color:var(--secondary); }
+[data-theme=dark] dialog::backdrop { background:#0307118c; }
+[data-theme=dark] dialog { box-shadow:0 12px 60px #05080e60; border-color:var(--edge); }
+[data-theme=dark] ::selection { color:var(--ink); background:#355387; }
+[data-theme=dark] input::placeholder { color:var(--quiet); opacity:1; }
+[data-theme=dark] :focus-visible { outline-color:#c6d5ff; }
