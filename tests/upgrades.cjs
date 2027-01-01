@@ -275,3 +275,17 @@ test('14','Search destinations, histories, tools and models by keyboard',async({
   await p.keyboard.press('Escape');
   assert(!await get('dialog[open]').isVisible());
 });
+
+test('15','Lead story, accurate issue metrics and responsive report columns',async({p,c,get,open,fits})=>{
+  for(const route of ['daily','weekly','monthly']){
+    await p.setViewportSize({width:2259,height:1123});
+    await open(route+'/');
+    assert.match(await get('.cover-time').textContent(),/分钟/);
+    const count=await p.locator('.issue-item').count();
+    assert.equal(Number(await get('.issue-cover dd').textContent()),count);
+    const mix=await p.locator('.issue-mix meter').evaluateAll(rows=>rows.reduce((n,r)=>n+r.value,0));
+    assert.equal(mix,count);
+    assert.notEqual(await get('.issue-cover a').getAttribute('href'),await get('.issue-highlights a').getAttribute('href'));
+    await p.setViewportSize({width:320,height:700});await fits();
+  }
+});
