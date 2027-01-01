@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { addDays, grid, moveMonth, summarize } from '../calendar.js';
+import { addDays, grid, moveMonth, summarize, resetPatterns } from '../calendar.js';
 import { checkedAt, records } from '../records.js';
 
 test('calendar weeks start on Monday and contain exactly seven days', () => {
@@ -36,4 +36,22 @@ test('the reporting window includes 90 Beijing dates and measures fractional day
   const history = records.filter(r => r.date >= start && r.date <= end);
   assert.deepEqual(summarize(history), { resets: 21, credits: 6, median: '2.2', latest: '2026-12-30' });
   assert.equal(summarize(history.filter(r => r.date.startsWith('2026-12'))).resets, 9);
+});
+
+test('reset patterns use confirmed civil days and never invent a midnight grant',()=>{
+  const rows=[
+    {date:'2026-12-01',time:'01:30'},
+    {date:'2026-12-21',time:'16:30'},
+    {date:'2026-12-21',time:'09:45'},
+    {date:'2026-12-22',time:'00:00',precision:'day'},
+    {date:'2026-12-23',kind:'credit'},
+    {date:'2026-12-24',kind:'forecast'},
+    {date:'2026-12-25',time:'',phase:'in_progress'},
+    {date:'2026-12-26',time:'00:00',precision:'unknown'},
+    {date:'2027-01-02',time:'22:59'}
+  ].map(row=>({kind:'reset',precision:'minute',...row}));
+  assert.deepEqual(resetPatterns(rows,'2027-01-01',30),{
+    intervals:[1,0,1,0,0],hours:[0,0,1,0,0,0],total:3,timed:1
+  });
+  assert.deepEqual(resetPatterns(rows,'2027-01-01',0).intervals,[1,0,1,0,1]);
 });
