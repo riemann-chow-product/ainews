@@ -1,4 +1,4 @@
-import { api, mcp, rss } from './api.js';
+import { api, mcp, rss, resetFeed } from './api.js';
 import { feedback, sync, account, pagesOrigin, pagesURL, fail } from './reader.js';
 import { openAPI, agentGuide } from './discovery.js';
 import { markdown } from './markdown.js';
@@ -40,6 +40,11 @@ async function route(req,url,env,ctx) {
   if(path==='/api/v1'||path.startsWith('/api/v1/')) {
     const data=await api(path.slice(8),url.searchParams,env,ctx);
     return data ? Response.json(data) : fail(404,'Not found');
+  }
+  const resets=path.match(/^\/feed\/resets\/([a-z-]+)\.xml$/);
+  if(resets){
+    const xml=await resetFeed(resets[1],env,ctx);
+    if(xml)return new Response(xml,{headers:{'content-type':'application/rss+xml; charset=utf-8'}});
   }
   const feed=path.match(/^\/(?:feed|(?:feed|rss)\/([a-z]+)|feed\/category\/([a-z-]+))\.xml$/);
   if(feed) {

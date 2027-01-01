@@ -289,3 +289,32 @@ test('15','Lead story, accurate issue metrics and responsive report columns',asy
     await p.setViewportSize({width:320,height:700});await fits();
   }
 });
+
+test('16','Consent, unsubscribe, RSS and one alert per confirmed event',async({p,c,get,open,fits})=>{
+  await c.addInitScript(()=>{
+    Object.defineProperty(window,'Notification',{value:{permission:'default',requestPermission:async()=>{
+      localStorage.asked='yes';return 'denied';
+    }}});
+  });
+  await open('codex-reset/');
+  await get('[data-reset-alerts]').click();
+  assert.equal(await p.evaluate(()=>localStorage.asked),undefined);
+  assert.match(await get('.subscription-options input').inputValue(),/feed\/resets\/codex\.xml$/);
+  assert.match(await get('.subscription-options a').getAttribute('href'),/blogtrottr/);
+  await get('[data-alert-toggle]').click();
+  await p.waitForFunction(()=>localStorage.asked);
+  assert.match(await get('[data-alert-state]').textContent(),/站内/);
+  await p.keyboard.press('Escape');
+  const events=[{id:'fixture',kind:'reset',date:new Date().toISOString().slice(0,10),time:'12:30'}];
+  await c.route('**/api/v1/codex-resets',r=>r.fulfill({json:{product:'codex',events}}));
+  await open('about/');
+  await get('#toast').waitFor();
+  assert.match(await get('#toast').textContent(),/Codex/);
+  await open('about/');
+  assert(!await get('#toast').isVisible());
+  await c.unroute('**/api/v1/codex-resets');
+  await open('codex-reset/');
+  await get('[data-reset-alerts]').click();
+  await get('[data-alert-toggle]').click();
+  assert.equal(await get('[data-reset-alerts]').getAttribute('aria-pressed'),'false');
+});
