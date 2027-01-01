@@ -111,3 +111,18 @@ test('05','Bookmark and dialog motion respects reduced motion',async({p,c,get,op
   await get('.heading [data-share]').click();
   assert.equal(await get('#sharing').evaluate(el=>getComputedStyle(el).animationName),'open-layer');
 });
+
+test('06','Keep night typography legible on surfaces and active states',async({p,c,get,open,fits})=>{
+  await p.emulateMedia({colorScheme:'dark'});
+  await open('featured/');
+  const ratios=await p.evaluate(()=>{
+    const vars=getComputedStyle(document.documentElement);
+    const rgb=k=>vars.getPropertyValue('--'+k).trim().slice(1).match(/../g).map(c=>parseInt(c,16)/255);
+    const l=k=>rgb(k).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((sum,v,i)=>sum+v*[.2126,.7152,.0722][i],.05);
+    return ['ink','secondary','quiet','accent','ok','amber'].map(key=>l(key)/l('surface')).concat(l('accent')/l('active'));
+  });
+  assert(ratios.every(r=>r>=4.5),JSON.stringify(ratios));
+  assert.equal(await get('meta[name=theme-color]').getAttribute('content'),'#10141c');
+  await get('.actions [data-switch-theme]').click();
+  assert.equal(await get('html').getAttribute('data-theme'),'light');
+});

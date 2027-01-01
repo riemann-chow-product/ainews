@@ -77,7 +77,7 @@ function appearance() {
     b.setAttribute('aria-label',themeLabel);b.title=themeLabel;
     b.innerHTML=icon(isDark?'sun':'moon',19);
   });
-  $$('meta[name=theme-color]').forEach(meta=>meta.content=isDark?'#111722':'#f6f8fc');
+  $$('meta[name=theme-color]').forEach(meta=>meta.content=isDark?'#10141c':'#f6f8fc');
   $$('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
   $$('[data-font]').forEach(b=>b.value=get('font','normal'));
 }

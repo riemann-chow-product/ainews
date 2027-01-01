@@ -28,28 +28,28 @@
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #111722;
-  --surface: #1a2231;
-  --sidebar: #161e2b;
+  --bg: #10141c;
+  --surface: #1b222e;
+  --sidebar: #141b26;
   --ink: #e6ebf5;
-  --secondary: #b8c3d7;
-  --quiet: #9daac1;
-  --line: #2a3447;
-  --edge: #39465c;
-  --soft: #242e40;
-  --well: #232e42;
-  --inset: #222c3e;
-  --raised: #303f58;
+  --secondary: #bfcbdb;
+  --quiet: #a2b1c7;
+  --line: #303b4b;
+  --edge: #485770;
+  --soft: #262f3f;
+  --well: #202b3b;
+  --inset: #212c3d;
+  --raised: #334358;
   --brand: #92acff;
-  --accent: #9bb4ff;
-  --active: #283b63;
+  --accent: #a7beff;
+  --active: #263957;
   --ok: #7adfbc;
   --green-dot: #59d6a9;
   --blue: #9fbbff;
   --blue-dot: #8daeff;
   --amber: #f2c080;
   --gold-dot: #efb85c;
-  --shadow: none;
+  --shadow: 0 2px 8px #04091620;
   --thumb: 0 1px 3px #0003;
 }
 * { box-sizing: border-box; padding: 0; margin: 0; border: 0 solid var(--line); }
