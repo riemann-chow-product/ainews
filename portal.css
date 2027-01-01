@@ -753,3 +753,21 @@ tbody tr:hover td { background-color:color-mix(in srgb,var(--accent) 4%,var(--su
 @container feed (max-width:480px) {
   .feed-group .row-tags .tag:nth-of-type(n+3) { display:none; }
 }
+
+/* Motion follows reader preferences and never delays navigation or actions. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes reveal-content { from { opacity:.4; transform:translateY(3px); } }
+  @keyframes open-layer { from { opacity:0; transform:translateY(6px) scale(.99); } }
+  @keyframes saved-mark { 45% { transform:scale(1.22) rotate(-6deg); } }
+  body[data-ready=true] #view { animation:reveal-content .17s ease-out; }
+  dialog[open] { animation:open-layer .16s ease-out; }
+  .row-actions button { transition:opacity .13s,color .15s,background-color .15s; }
+  [data-bookmark].saved-now svg { animation:saved-mark .28s ease-out; transform-origin:center; }
+  .rail-toggle svg,.round svg,.day-num,.row-actions button svg { transition:transform .16s,background-color .15s,color .15s; }
+  .wait-box { animation:reveal-content .16s .12s backwards; }
+  .btn:active, .share:active, .round:active, .primary:active { transform:scale(.98); }
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .round:hover svg,.row-actions button:hover svg { transform:translateY(-1px); }
+  .day:enabled:hover .day-num { transform:scale(1.04); }
+}
