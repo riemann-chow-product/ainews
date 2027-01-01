@@ -1,7 +1,7 @@
 import { $, $$, e, t, file, page, params, stateURL, url, title, icon, groupLabel, steps, get, put, drop, modal, toast, mount, empty, heading, shareButton, option, has, download, tabbar } from '../lib/ui.js';
 import { swipe } from '../lib/swipe.js';
 import { shareData } from '../lib/share.js';
-import { filterNews, stories } from '../lib/news.js';
+import { filterNews, stories, groupCoverage } from '../lib/news.js';
 import { sources, channels, topics, topicsById } from '../lib/catalog.js';
 import { selection, setMany } from '../lib/state.js';
 import { searchBox, storyURL, itemCard, dateText, feedState, withSaved, markdown } from './articles.js';
@@ -110,6 +110,13 @@ export function feed(data) {
     if(filters.sort==='score')results.sort((a,b)=>b.score-a.score);
     const active=displayFilters.some(k=>filters[k])||!!chan;
     const filtered=active||chan||filters.q;
+    const coverage=new Map();
+    if(!saved&&!searching&&!filtered){
+      results=groupCoverage(results).map(([lead,...others])=>{
+        if(others.length)coverage.set(lead.id,others);
+        return lead;
+      });
+    }
     $('#hotbox').hidden=!featured||!!filtered||!$('.mini-hot');
     $('#channels').innerHTML=tabbar(groups.map(([id,label])=>[id,label,url(page,{...filters,channel:id})]),chan,t('栏目','Categories'));
     const nav=$('#channels .tabs'),picked=$('[aria-current]',nav);
@@ -145,7 +152,7 @@ export function feed(data) {
     list.innerHTML=days.map(day=>`<section class="day-block">
       ${day?`<button class="date-head" data-fold="${day}" aria-expanded="${!collapsed.has(day)}"><strong>${dateText(day)}</strong>
         <span>${grouping[day].length} ${t('条','items')}</span>${icon('down',15)}</button>`:''}
-      <div class="feed-group ${featured?'featured':'dense'}" ${collapsed.has(day)?'hidden':''}>${visible[day].map(row=>itemCard(row,leads.has(row.id)?'lead':'')).join('')}</div></section>`).join('')+
+      <div class="feed-group ${featured?'featured':'dense'}" ${collapsed.has(day)?'hidden':''}>${visible[day].map(row=>itemCard(row,leads.has(row.id)?'lead':'',coverage.get(row.id))).join('')}</div></section>`).join('')+
       (results.length>limit?`<button data-more class="btn wide">${t('加载更多','Load more')} ${icon('down',14)}</button>`:'');
   }
   function writeURL() {

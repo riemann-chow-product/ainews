@@ -829,3 +829,14 @@ tbody tr:hover td { background-color:color-mix(in srgb,var(--accent) 4%,var(--su
  .brief-link { font-size:13px; }
  .brief-link svg { display:none; }
 }
+
+.coverage-links { grid-column:1/-1; grid-row:4; min-width:0; margin-top:6px; }
+.coverage-links summary { display:inline-flex; align-items:center; gap:4px; color:var(--accent); font-size:14px; min-height:34px; }
+.coverage-links > div { display:grid; gap:4px; border-left:2px solid var(--edge); margin:8px 0 12px 6px; padding-left:16px; }
+.coverage-links a { font-weight:550; }
+.coverage-links a:hover { color:var(--accent); }
+.coverage-links p { font-size:var(--read-size); color:var(--secondary); line-height:1.7; }
+#feed-list.compact .coverage-links { grid-row:3; margin:0; }
+@container feed (min-width:1040px) {
+  #feed-list:not(.compact) .coverage-links { grid-column:2/-1; }
+}
