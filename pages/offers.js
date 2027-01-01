@@ -4,12 +4,13 @@ import { shareData } from '../lib/share.js';
 import { selection, setMany } from '../lib/state.js';
 import { price, claimed, cycleDay, nextCycle, remaining } from '../lib/cost.js';
 import exchange from '../data/exchange.json' with {type:'json'};
-import { stamp, dayOf, weekOf } from '../lib/time.js';
+import { stamp, dayOf } from '../lib/time.js';
+import { claimKey as keyFor } from '../lib/credit-alerts.js';
+import { offerBell, offerReminder, watchesOffer } from './offer-reminder.js';
 
 const cycles={daily:t('每日刷新','Daily'),weekly:t('每周刷新','Weekly'),monthly:t('每月刷新','Monthly'),once:t('一次性','One-time'),ongoing:t('长期免费','Ongoing')};
 const categories={'推理':'Inference','搜索':'Search','编程':'Coding','音频':'Audio','向量':'Embeddings','视频':'Video','图像':'Images','办公':'Office','开发':'Development','对话':'Chat'};
 const tag=key=>t(key,categories[key]);
-const keyFor=(o,now)=>o.id+(o.cycle==='daily'?':'+cycleDay(o,now):o.cycle==='weekly'?':'+weekOf(cycleDay(o,now)):o.cycle==='monthly'?':'+cycleDay(o,now).slice(0,7):'');
 const isClaimed=(o,now)=>claimed(o,selection('claims').get(keyFor(o,now)),now);
 const button=(o,active)=>`<button data-record="${o.id}" aria-pressed="${active}" class="${active?'btn marked':'primary'}">${active?icon('check',15)+t('已记录','Recorded'):t('标记已领','Mark claimed')}</button>`;
 let quote=exchange;
@@ -48,7 +49,7 @@ export async function offersPage() {
       ${searchBox(t('搜索服务或用途','Search services'),q)}
       <div class="flex">
         <select id="category" aria-label="${t('用途','Use case')}">${option('',t('全部用途','All uses'),category)}${categories.map(k=>option(k,tag(k),category)).join('')}</select>
-        <select id="collection-view" aria-label="${t('领取状态','Claim status')}">${option('all',t('全部状态','All statuses'),show)}${option('open',t('还没领','Unclaimed'),show)}${option('done',t('已记录','Recorded'),show)}</select>
+        <select id="collection-view" aria-label="${t('领取状态','Claim status')}">${option('all',t('全部状态','All statuses'),show)}${option('open',t('还没领','Unclaimed'),show)}${option('done',t('已记录','Recorded'),show)}${option('watch',t('已设提醒','Reminders'),show)}</select>
       </div>
     </div>
     <div class="pills" id="cycles"></div><div id="offers"></div>
@@ -64,7 +65,7 @@ export async function offersPage() {
         <div class="offer-price"><strong>${e(o.amount)}</strong>${o.usd!=null?`<small>≈ ${money(o.usd)}</small>`:''}</div>
       </header>
       <p>${e(o.description)}</p>
-      <footer class="between"><button class="muted-link" data-offer="${o.id}">${t('详情与条款','Terms')} ${icon('right',13)}</button>
+      <footer class="between"><div class="flex">${offerBell(o)}<button class="muted-link" data-offer="${o.id}">${t('详情与条款','Terms')} ${icon('right',13)}</button></div>
         <div class="flex">${external(o.claimUrl,t('去领取','Redeem'))}${button(o,marked)}</div></footer></article>`;
   }
   let next=0;
@@ -90,7 +91,7 @@ export async function offersPage() {
     $('#history-link').innerHTML=records.length?`<button class="muted-link" data-claims>${t('查看领取记录','Claim history')} (${records.length}) ${icon('right',13)}</button>`:'';
     $('#cycles').innerHTML=[['',t('全部','All')],...Object.entries(cycles)].map(([k,v])=>pill('cycle',k,v,k===cycle)).join('');
     const filtered=offers.filter(o=>(!cycle||o.cycle===cycle)&&(!category||category===o.category)&&
-      (show==='all'||show==='open'&&!isClaimed(o,now)||show==='done'&&isClaimed(o,now))&&
+      (show==='all'||show==='watch'&&watchesOffer(o.id)||show==='open'&&!isClaimed(o,now)||show==='done'&&isClaimed(o,now))&&
       (o.name+' '+o.description+' '+o.category+' '+tag(o.category)).toLowerCase().includes(q.trim().toLowerCase()));
     $('#offers').innerHTML=Object.entries(cycles).map(([k,name])=>{
       const items=filtered.filter(o=>o.cycle===k);
@@ -107,6 +108,7 @@ export async function offersPage() {
       <p class="meta source-date">${t('核对日期','Checked')} ${o.checkedAt} · ${external(o.url,t('查看官方条款','Provider terms'))}</p>
       ${o.resetUtc?`<p class="meta">${t('刷新时间','Resets')} ${o.resetUtc} UTC · ${stamp(nextCycle(o)).slice(-5)} GMT+8</p>`:''}
       <div class="between">${external(o.claimUrl,t('去官网领取','Redeem with provider'))} ${button(o,isClaimed(o,Date.now()))}</div>
+      <div class="flex">${offerBell(o)}${t('额度提醒','Credit reminders')}</div>
       <a href="${url('feedback',{kind:'correction',product:o.name})}" class="muted-link">${t('条款有变？提交纠错','Report changed terms')}</a></div>`);
   }
   function history() {
@@ -122,6 +124,7 @@ export async function offersPage() {
     $('#modal').close();draw();
     toast(active?t('已撤销记录','Record removed'):t('已记入卡册，请在服务商官网完成领取。','Recorded. Redeem on the provider site.'));
   });
+  steps('[data-offer-bell]',b=>offerReminder(list.get(b.dataset.offerBell),draw));
   steps('[data-offer]',b=>detail(list.get(b.dataset.offer)));
   steps('[data-claims]',history);
   steps('[data-undo]',b=>{setMany('claims',[b.dataset.undo],null);draw();history();});
