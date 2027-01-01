@@ -822,6 +822,54 @@
         }
       }
     },
+    "/price-history": {
+      "get": {
+        "summary": "Latest model prices or observed USD per million tokens by UTC date",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "model",
+            "description": "Exact provider/model ID",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Public AINEWS data",
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Content unchanged"
+          },
+          "400": {
+            "description": "Invalid parameter or cursor"
+          },
+          "404": {
+            "description": "No matching entry"
+          },
+          "410": {
+            "description": "Expired edition, restart from the snapshot"
+          }
+        }
+      }
+    },
     "/free-tokens": {
       "get": {
         "summary": "Free AI credits, provider terms and ECB exchange rates",

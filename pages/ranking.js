@@ -1,4 +1,6 @@
 import { $, $$, e, t, english, page, title, url, params, stateURL, icon, option, pill, has, toggle, get, put, mount, heading, tabbar, empty, steps, shareButton, external, seed, api, modal, toast, download } from '../lib/ui.js';
+import { priceDialog, drawPricePanel, managePriceAlerts } from './prices.js';
+import { rateKey } from '../lib/rates.js';
 import { shareData } from '../lib/share.js';
 import { itemKey } from '../lib/news.js';
 import { modelCost, domestic, frontier, price, csv } from '../lib/cost.js';
@@ -90,6 +92,7 @@ export async function rankingPage() {
     <div class="calc-fields">${field('input',t('输入 Token','Input tokens'),input)}${field('output',t('输出 Token','Output tokens'),output)}
     ${field('rate',t('每美元折合人民币，0 表示用美元','CNY per USD, 0 for USD'),rate,'0.001')}</div>
     <p class="meta" id="unit"></p>
+    <button class="muted-link" data-manage-rates>${icon('bell',15)}${t('管理价格提醒','Manage price alerts')}</button>
   </section>
   <div id="graph"></div><div id="compare-bar"></div>
   <div class="between rank-hint"><span class="meta" id="rank-size"></span><button class="muted-link" id="clear-rank">${t('清除筛选','Clear filters')}</button></div>
@@ -126,6 +129,7 @@ export async function rankingPage() {
     switch(key) {
       case 'name':return `<div class="model-name"><button class="round save-model" aria-label="${t('收藏模型','Save model')}" aria-pressed="${has('models',r.key)}" data-model-save="${r.key}">${icon('star',15)}</button>
           <button class="model-detail" data-model="${r.key}">${e(r.name)}<small>${e(r.company)}</small></button></div>`;
+      case 'input':return rateKey(r)?`<button class="mini-rate" data-prices="${r.key}" title="${t('历史价格','Price history')}" aria-label="${e(r.name)} · ${priceOf(r.input)} · ${t('历史价格','Price history')}">${priceOf(r.input)} ${icon('stats',15)}</button>`:priceOf(r.input);
       case 'rank':return `<span class="rank-place ${r.rank<=3?'top':''}">${r.rank}</span>`;
       case 'score':return `<strong class="accent" title="${e(r.low)}–${e(r.high)}">${r.score.toFixed(1)}</strong>`;
       case 'votes':return r.votes.toLocaleString('en-US');
@@ -169,13 +173,16 @@ export async function rankingPage() {
       [labels.cost,r=>priceOf(cost(r))],[labels.context,r=>context(r.context)],
       ...data.axes.map(a=>[axisLabel(a),r=>{const s=r.scores[a.id];return s?'#'+s.rank+' · '+s.score:'—';}]),
       [t('当前维度评分区间','Score interval'),r=>{const s=r.scores[axis.id];return s?s.low+'–'+s.high:'—';}]];
-    modal(rows.length>1?t('模型对比','Model comparison'):rows[0].name,`<div class="scroll-table"><table class="model-comparison">
+    modal(rows.length>1?t('模型对比','Model comparison'):rows[0].name,`${rows.length===1&&rateKey(rows[0])?'<section class="rate-panel"></section>':''}<div class="scroll-table"><table class="model-comparison">
       <thead><tr><th>${t('指标','Metric')}</th>${names.map(n=>'<th>'+e(n)+'</th>').join('')}</tr></thead>
       <tbody>${sections.map(([name,fn])=>`<tr><th>${e(name)}</th>${rows.map(r=>`<td>${e(fn(r))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
       <p>${t('估算用量','Estimate')} · ${input.toLocaleString('en-US')} + ${output.toLocaleString('en-US')} tokens</p>
       ${rows.length===1?`<a class="accent" href="${url('all',{q:rows[0].company})}">${t('查看相关动态','Related news')} ${icon('right',14)}</a>`:''}
       ${credit(data)}`,'model-modal');
+    if(rows.length===1&&rateKey(rows[0]))void drawPricePanel($('#modal .rate-panel'),rows[0],data);
   }
+  steps('[data-prices]',b=>priceDialog(models.find(r=>r.key===b.dataset.prices),data));
+  steps('[data-manage-rates]',managePriceAlerts);
   steps('[data-method]',()=>modal(t('排序与价格','Ranking and prices'),`<p>${t('各维度选取 LMArena 对应评测排名前 50 的配置。同一模型的不同推理档位可能分别入榜。名次以该维度发布值为准，筛选或排序不会改写名次。','The top 50 configurations per LMArena category are included. Multiple reasoning settings may appear. Original ranks stay fixed while sorting.')}</p>
     <p>${t('价格按 Models.dev 可对应的模型和提供方匹配。输入和输出分别乘以每百万 Token 单价后相加。切换到价格页可按自己的用量和汇率计算。','Public provider prices from Models.dev are multiplied by input and output usage. Edit usage and exchange rate on the pricing tab.')}</p>
     <p>${t('斩杀线连接每个预算下评分最高的模型。缺少报价的配置不参与。相近分数可能处于同一置信区间。','The frontier joins the highest scoring model at each price. Unpriced configurations are excluded. Score intervals may overlap.')}</p>${credit(data)}`));
@@ -214,4 +221,10 @@ export async function rankingPage() {
   };
   shareData(()=>({title:axisLabel(axis)+' · '+title(page),text:sorted.slice(0,5).map(r=>'#'+r.rank+' '+r.name+' · '+r.score).join('\n')+'\n'+data.credit}));
   draw();
+  const target=params.get('prices');
+  if(target){
+    const match=models.find(m=>rateKey(m)===target);
+    if(match)priceDialog(match,data);
+    else managePriceAlerts();
+  }
 }

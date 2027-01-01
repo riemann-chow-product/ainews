@@ -1,6 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import { claimKey, offerDue, offerCalendar } from '../lib/credit-alerts.js';
+import { priceChange, priceSeries, changedRates, ratesFor } from '../lib/rates.js';
 import { modelCost, cycleDay, nextCycle, claimed, price, frontier, csv } from '../lib/cost.js';
 import { validUpdate, snapshot, mergeUpdates } from '../lib/sync.js';
 import { filterNews, stories, digest, cleanURL, tidySummary } from '../lib/news.js';
@@ -131,4 +132,19 @@ test('credit reminders observe the claim ledger and separate actual expiry from 
   assert(cal.includes('DTSTART:20270101T235000Z\r\n'));
   assert(cal.includes('TRIGGER:-PT15M'));
   assert(cal.includes('SUMMARY:A\\,B'));
+});
+
+test('price changes never infer missing, zero-base or cross-provider amounts',()=>{
+  const id='a/model';
+  assert.equal(priceChange(2,1.5),-25);
+  assert.equal(priceChange(0,1),null);
+  assert.equal(priceChange(1,0),-100);
+  const rates=ratesFor([{provider:'a',modelId:'model',input:2,output:4},{provider:'b',modelId:'model',input:null,output:3}]);
+  assert.deepEqual(rates,{[id]:[2,4]});
+  assert.equal(priceSeries([{day:'2026-12-20',rates},{day:'2026-12-20',rates}],id).length,1);
+  const watch={[id]:{time:1,pair:[3,4]}};
+  assert.equal(changedRates(watch,{checkedAt:2,rates}).length,1);
+  assert.equal(changedRates(watch,{checkedAt:2,stale:true,rates}).length,0);
+  assert.equal(changedRates(watch,{checkedAt:1,rates}).length,0);
+  assert.equal(changedRates(watch,{checkedAt:3,rates:{[id]:[3,4]}}).length,0);
 });

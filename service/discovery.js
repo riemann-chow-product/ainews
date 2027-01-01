@@ -31,6 +31,7 @@ add('/topics','All supported topics');
 add('/topics/{id}','Topic timeline with dated milestones',paging);
 add('/sources','Source health and most recent checks');
 add('/leaderboard','Arena scores with provider pricing and source attribution');
+add('/price-history','Latest model prices or observed USD per million tokens by UTC date',[query('model',null,'Exact provider/model ID')]);
 add('/free-tokens','Free AI credits, provider terms and ECB exchange rates');
 add('/selected/snapshot','Page through a snapshot of selected articles',[cursor,limit]);
 add('/selected/changes','Read subsequent upserts and removals',[{...cursor,required:true},limit]);

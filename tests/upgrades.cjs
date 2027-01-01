@@ -375,3 +375,32 @@ test('19','Opt-in credit reminders, calendar export, expiry and removal',async({
   await get('[data-unwatch]').click();
   assert.equal(await bell.getAttribute('aria-pressed'),'false');
 });
+
+test('20','Dated historical rates, one notification per change and removal',async({p,c,get,open,fits})=>{
+  await c.addInitScript(()=>{Object.defineProperty(window,'Notification',{value:{permission:'denied'}});});
+  const id='deepseek/deepseek-v4-pro';
+  await open('leaderboard/?prices='+encodeURIComponent(id));
+  await get('.rate-chart').waitFor();
+  assert.equal(await p.locator('.rate-chart svg').count(),2);
+  await get('.rate-panel summary').click();
+  assert(await p.locator('.rate-log tbody tr').count()>=8);
+  assert.match(await get('.rate-log a').getAttribute('href'),/github.com\/anomalyco\/models.dev\/tree\//);
+  await get('[data-rate-watch]').click();
+  assert.equal(await get('[data-rate-watch]').getAttribute('aria-pressed'),'true');
+  const newer={checkedAt:Date.now()+100000,rates:{[id]:[.22,.88]}};
+  await c.route('**/api/v1/price-history',r=>r.fulfill({json:newer}));
+  await open('about/');
+  await get('#toast').waitFor();
+  assert.match(await get('#toast').innerText(),/价格变动/);
+  await open('about/');
+  assert(!await get('#toast').isVisible());
+  await open('leaderboard/?view=price');
+  await get('[data-manage-rates]').click();
+  await get('[data-remove-rate]').click();
+  assert.equal(await p.locator('[data-remove-rate]').count(),0);
+  await p.keyboard.press('Escape');
+  await get('[data-prices]').click();
+  await get('.rate-chart').waitFor();
+  await p.setViewportSize({width:320,height:700});
+  assert(await get('#modal').evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+});

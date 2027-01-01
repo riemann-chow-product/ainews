@@ -182,3 +182,26 @@ test('Reset RSS has dated Pages links, scoped event IDs and a bounded product li
   assert.equal((await call('/feed/resets/other.xml')).status,404);
   await drain();
 });
+
+test('price history combines dated catalog evidence with cached live observations',async t=>{
+  const {get,call,drain}=environment(t);
+  let requests=0;
+  const id='deepseek-v4-pro';
+  t.mock.method(globalThis,'fetch',async url=>{
+    assert.equal(url,'https://models.dev/api.json');requests++;
+    return Response.json({deepseek:{models:{[id]:{id,cost:{input:.5,output:1.5}}}}});
+  });
+  const path='/api/v1/price-history?model=deepseek%2F'+id;
+  const first=await get(path);
+  assert(first.stale);
+  assert(first.history.some(p=>p.sha&&p.day==='2026-06-30'));
+  await drain();
+  const latest=await get('/api/v1/price-history');
+  assert.deepEqual(latest.rates['deepseek/'+id],[.5,1.5]);
+  assert.equal(latest.stale,false);
+  const record=await get(path);
+  assert.equal(record.history.at(-1).input,.5);
+  assert.equal(new Set(record.history.map(p=>p.day)).size,record.history.length);
+  assert.equal((await call('/api/v1/price-history?model=missing')).status,404);
+  assert.equal(requests,1);
+});
