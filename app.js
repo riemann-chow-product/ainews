@@ -9,12 +9,14 @@ import { offersPage } from './pages/offers.js';
 import { promptsPage } from './pages/prompts.js';
 import { infoPage, preferences } from './pages/info.js';
 
+import { setupNavigation } from './pages/navigation.js';
+
 const here=navPage(page);
 const compact=[0,1,2,3,6,7,14], phone=[0,2,3,6,7,14];
 function navLink(i,size=19,items=[]) {
   const [route,image,zh,en,shortZh,shortEn]=nav[i];
   const state=route===here || (route==='more'&&items.length&&!items.some(n=>nav[n][0]===here));
-  return `<a href="${url(route)}" ${state?'aria-current="page"':''}><span>${icon(image,size)}</span>${e(items.length?t(shortZh||zh,shortEn||en):t(zh,en))}</a>`;
+  return `<a data-route="${route}" href="${url(route)}" ${state?'aria-current="page"':''}><span>${icon(image,size)}</span><span class="nav-title">${e(items.length?t(shortZh||zh,shortEn||en):t(zh,en))}</span></a>`;
 }
 const list=(a,b)=>nav.slice(a,b).map((_,i)=>navLink(a+i)).join('');
 const logo=`<img src="${file('mark.svg?v=2')}" width="33" height="33" alt="">${wordmark}`;
@@ -27,16 +29,17 @@ document.title=title(page)+' · AINEWS';
 document.body.innerHTML=`
   <a href="#main" class="skip">${t('跳到正文','Skip to content')}</a>
   <aside class="sidebar">
-    <a class="logo" href="${url('featured')}" aria-label="AINEWS">${logo}</a>
-    <nav class="wide-links" aria-label="${t('主导航','Main navigation')}">
-      <h2>${t('资讯','News')}</h2>${list(0,6)}
+    <div class="brand-row"><a class="logo" href="${url('featured')}" aria-label="AINEWS">${logo}</a>
+    <button class="rail-toggle" aria-controls="primary-nav">${icon('panel',18)}</button></div>
+    <nav id="primary-nav" class="wide-links" aria-label="${t('主导航','Main navigation')}">
+      <h2 class="nav-heading">${t('资讯','News')}<button data-edit-nav aria-label="${t('管理置顶','Manage pins')}" title="${t('管理置顶','Manage pins')}">${icon('pin',16)}</button></h2>${list(0,6)}
       <h2>${t('工具','Tools')}</h2>${list(6,11)}
     </nav>
     <nav class="rail-links" aria-label="${t('快捷导航','Shortcuts')}">${compact.map(i=>navLink(i,20,compact)).join('')}</nav>
     <div class="sidebar-footer">
       <nav class="secondary-links" aria-label="${t('更多导航','More navigation')}">
         ${navLink(13)}
-        <button data-menu aria-haspopup="dialog">${icon('more',19)}${t('更多','More')}</button>
+        <button data-menu aria-label="${t('更多','More')}" aria-haspopup="dialog">${icon('more',19)}${t('更多','More')}</button>
       </nav>
       <div class="actions">
         ${navLink(14)}
@@ -61,6 +64,7 @@ document.body.innerHTML=`
   <div id="toast" role="status" hidden></div>`;
 
 function navLinkForSources() {return `<a href="${url('sources')}">${icon('rss',17)}${title('sources')}</a>`;}
+setupNavigation();
 const dark=matchMedia('(prefers-color-scheme: dark)');
 let mode='auto';
 try {const m=localStorage.getItem('ainews-theme');if(['light','dark'].includes(m))mode=m;}catch {}

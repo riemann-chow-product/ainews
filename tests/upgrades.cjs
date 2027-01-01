@@ -49,3 +49,20 @@ test('01','Shared identity and downloadable poster',async({get,open})=>{
   });
   assert.deepEqual(colors,[[65,103,233],[255,255,255],[65,103,233]]);
 });
+
+test('02','Pin, collapse and track unread news',async({p,c,get,open,fits})=>{
+  await p.clock.setFixedTime(new Date(require('../data/news.json').items[0].time+60000));
+  await open('all/');
+  assert(await get('.unread-count').isVisible());
+  await get('[data-edit-nav]').click();
+  await get('.pin-options [value="leaderboard"]').check();
+  await p.keyboard.press('Escape');
+  await get('.rail-toggle').click();
+  await open('featured/');
+  assert.equal(await get('#primary-nav a').getAttribute('data-route'),'leaderboard');
+  assert.equal(await get('.rail-toggle').getAttribute('aria-expanded'),'false');
+  assert.equal(await get('.wordmark').isVisible(),false);
+  await get('.rail-toggle').click();
+  assert(await get('.wordmark').isVisible());
+  assert.equal(await p.locator('#primary-nav [aria-current]').count(),1);
+});

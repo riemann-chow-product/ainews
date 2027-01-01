@@ -222,6 +222,7 @@ function sourceList(data) {
 }
 export async function newsPage() {
   const data=await getFeed();
+  window.dispatchEvent(new CustomEvent('feed-loaded',{detail:data.items}));
   document.body.dataset.source=data.fallback?'archive':'online';
   if(page==='items'||page==='story')await loadArchive(data,[id]);
   if(page==='starred'){
