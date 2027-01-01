@@ -93,8 +93,11 @@ async function exercise(browser,phone){
     await click('.original > summary');
     // The overview follows the latest public event, which can be newer
     // than the historical date selected through this URL.
-    assert(await q('#original .post').isVisible());
+    // The native toggle event updates the separate panel after the click.
+    await q('#original .post').waitFor({state:'visible'});
     await click('.original > summary');
+    await q('#original').waitFor({state:'hidden'});
+    assert.equal(await attr('#days [aria-selected=true]','data-day'),'2026-12-30');
     await click('#detail .english summary');assert(await q('#detail [lang=en]').isVisible());
     await click('#detail .english summary');
     await click('#detail .related summary');assert(await q('#detail .related article').isVisible());
@@ -127,7 +130,7 @@ async function exercise(browser,phone){
         await click('[data-day="2026-12-30"]');assert.match(await text('#detail'),/重置卡/);
       }
       await click('.original > summary');
-      assert((await p.locator('#original .post').count())>0);
+      await q('#original .post').waitFor({state:'visible'});
     }
     pass('all five product tabs stay within Pages');
     if(phone)await follow('.dock a[href*="/featured/"]','featured/');

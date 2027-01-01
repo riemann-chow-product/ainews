@@ -460,10 +460,13 @@ test('23','Keep historical sources independent and recover from interrupted tran
   await p.waitForFunction(()=>document.body.dataset.source==='online');
   assert.equal(await get('#day-title time').getAttribute('datetime'),'2026-12-30');
   await get('.original > summary').click();
+  await get('#original blockquote').waitFor({state:'visible'});
   assert.match(await get('#original blockquote').innerText(),/全量重置/);
   await get('#original .english summary').click();
   assert.equal(await get('#original [lang=en]').innerText(),'New year message');
   await get('.original > summary').click();
+  await get('#original').waitFor({state:'hidden'});
+  assert.equal(await get('#day-title time').getAttribute('datetime'),'2026-12-30');
   await get('#detail .english summary').click();
   assert.notEqual(await get('#detail [lang=en]').innerText(),'New year message');
   const sample=require('../data/news.json').items.find(r=>r.id==='s1vri5-1qx8q4');
