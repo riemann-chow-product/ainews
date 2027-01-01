@@ -1,8 +1,28 @@
 import { $, $$, e, t, english, page, title, params, url, mount, modal, steps, tabbar, icon, copy, download, shareButton, groupLabel, toast, empty, option } from '../lib/ui.js';
 import { shareData } from '../lib/share.js';
 import { periodOf, weekday } from '../lib/time.js';
+import { contextFor } from '../lib/context.js';
+import { issueMetrics } from '../lib/issue.js';
 import { digest } from '../lib/news.js';
 import { itemURL, rowActions, publisher, markdown, feedState, dateText, segment } from './articles.js';
+
+function cover(top,picks){
+  const {minutes,primary,publishers,categories}=issueMetrics(picks);
+  const keyPoint=contextFor(top,english).why;
+  return `<section class="issue-cover">
+    <div><div class="cover-line"><b>${t('本期头条','Lead story')}</b><span>${e(publisher(top))}</span></div>
+      <h3><a data-localize data-open="${e(top.id)}" href="${itemURL(top)}">${e(top.title)}</a></h3>
+      ${top.summary?`<p data-localize>${e(top.summary)}</p>`:''}
+      <p class="cover-insight"><strong>${t('阅读提示','Reading note')}</strong> ${e(keyPoint)}</p>
+    </div>
+    <aside>
+      <div class="cover-time">${icon('clock',16)}${t('约 '+minutes+' 分钟读完','About '+minutes+' min read')}</div>
+      <dl>${[[picks.length,t('入选','Picks')],[publishers,t('入选来源','Publishers')],[primary,t('一手报道','First party')]]
+        .map(([value,label])=>`<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl>
+      <div class="issue-mix">${categories.map(({name,n})=>`<span>${groupLabel(name)}</span><meter min="0" max="${picks.length}" value="${n}" aria-label="${groupLabel(name)}"></meter><b>${n}</b>`).join('')}</div>
+    </aside>
+  </section>`;
+}
 
 function periodLabel(key) {
   if(english)return key;
@@ -21,7 +41,7 @@ export function reports(data) {
   const index=dates.indexOf(key);
   const result=data.issue||digest(data.items,page,key);
   const label=title(page)+' · '+periodLabel(key);
-  const highlights=result.picks.slice(0,3);
+  const highlights=result.picks.slice(1,4);
   const issue=url(page,{date:key});
   const meta=t('从 '+result.sources+' 个来源的 '+result.total+' 条动态中选出 '+result.picks.length+' 条',
     result.picks.length+' picks from '+result.total+' items across '+result.sources+' sources');
@@ -33,7 +53,7 @@ export function reports(data) {
   function archiveList(year='') {return archive.filter(([d])=>d.startsWith(year)).map(([d,row])=>periodLink(d,row)).join('');}
   const markdownText='# '+label+'\n\n'+meta+'\n\n'+Object.entries(result.sections).map(([k,rows])=>'## '+groupLabel(k)+'\n\n'+markdown(rows)).join('\n\n')+'\n\n[AINEWS]('+issue+')\n';
   const speak=!!window.speechSynthesis&&!!window.SpeechSynthesisUtterance;
-  const top=highlights[0];
+  const top=result.picks[0];
   mount(`<div class="reports-page">
     <div class="report-header between"><h1>${title(page)}</h1>${shareButton()}</div>
     <div class="between report-tabs">${tabs}<button class="btn" data-archive>${icon('note',16)}${t('往期','Archive')}</button></div>
@@ -51,7 +71,8 @@ export function reports(data) {
             <button class="btn" data-copy-md>${icon('copy',14)}${t('复制 Markdown','Copy Markdown')}</button>
             <button class="btn" data-save-md>${icon('download',15)}${t('下载','Download')}</button></div>
         </div>
-        <section class="issue-highlights"><h3>${t('本期要点','Highlights')}</h3>
+        ${top?cover(top,result.picks):''}
+        <section class="issue-highlights" ${highlights.length?'':'hidden'}><h3>${t('本期要点','Highlights')}</h3>
           <ol>${highlights.map((row,i)=>`<li><b>${String(i+1).padStart(2,'0')}</b><a href="${itemURL(row)}" data-open="${row.id}">${e(row.title)}</a></li>`).join('')}</ol>
         </section>
         <nav class="contents">${Object.keys(result.sections).map((name,i)=>`<a href="#part-${i}">${groupLabel(name)}</a>`).join('')}</nav>
@@ -85,7 +106,7 @@ export function reports(data) {
     const play=()=>{
       if(playing){stop();speechSynthesis.cancel();return;}
       playing=true;button.innerHTML=icon('stop',14)+t('停止','Stop');button.setAttribute('aria-pressed','true');
-      const parts=[label,meta,...result.picks.map(row=>[row.title,row.summary].filter(Boolean).join('。'))];
+      const parts=[label,meta,...$$('.issue-item').map(node=>[$('h4 a',node)?.textContent,$('p',node)?.textContent].filter(Boolean).join('。'))];
       function next(){
         if(!playing||!parts.length){stop();return;}
         const sentence=new SpeechSynthesisUtterance(parts.shift());
@@ -98,5 +119,5 @@ export function reports(data) {
     button.onclick=play;
     window.addEventListener('pagehide',()=>{if(playing){stop();speechSynthesis.cancel();}});
   }
-  shareData(()=>({title:label,url:issue,text:meta+'\n\n'+highlights.map((r,i)=>(i+1)+'. '+r.title).join('\n')}));
+  shareData(()=>({title:label,url:issue,text:meta+'\n\n'+result.picks.slice(0,3).map((r,i)=>(i+1)+'. '+r.title).join('\n')}));
 }

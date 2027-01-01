@@ -878,3 +878,29 @@ tbody tr:hover td { background-color:color-mix(in srgb,var(--accent) 4%,var(--su
 #matches small { flex:none; font-size:13px; max-width:36%; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; color:var(--quiet); }
 .jump-hint { padding-top:12px; border-top:1px solid var(--line); margin-top:12px; }
 @media(width<700px) { #modal.jump-search { margin-top:clamp(14px,5dvh,42px); padding:14px; } }
+
+.issue-cover { display:grid; gap:24px; border-top:1px solid var(--edge); margin-bottom:24px; padding-top:22px; align-items:start; }
+.cover-line,.cover-time { display:flex; align-items:center; flex-wrap:wrap; gap:6px 12px; font-size:14px; color:var(--quiet); }
+.cover-line b,.cover-insight strong { color:var(--accent); font-weight:600; }
+.issue-cover h3 { font-size:clamp(22px,2.45cqi,32px); line-height:1.45; letter-spacing:-.02em; font-weight:680; margin-block:10px; overflow-wrap:anywhere; }
+.issue-cover p { color:var(--secondary); font-size:var(--read-size); line-height:1.8; overflow-wrap:anywhere; }
+.cover-insight { margin-top:12px; }
+.cover-insight strong { margin-right:6px; font-size:14px; }
+.issue-cover aside { padding:16px 20px; background:var(--well); border-radius:14px; }
+.issue-cover dl { display:flex; justify-content:space-between; gap:8px; margin-top:12px; }
+.issue-cover dl div { display:flex; flex-direction:column-reverse; }
+.issue-cover dd { font-size:22px; margin:0; }
+.issue-mix { display:grid; align-items:center; gap:6px 12px; grid-template-columns:auto 1fr auto; color:var(--secondary); font-size:13px; margin-top:16px; }
+.issue-mix b { font-weight:550; font-variant-numeric:tabular-nums; }
+.issue-mix meter { appearance:none; width:100%; height:6px; background:var(--edge); border-radius:6px; }
+.issue-mix meter::-webkit-meter-bar { background:var(--edge); border:none; }
+.issue-mix meter::-webkit-meter-optimum-value { background:var(--brand); border-radius:6px; }
+.issue-mix meter::-moz-meter-bar { background:var(--brand); }
+@container issue (min-width:720px) {
+  .issue-cover { grid-template-columns:minmax(0,1fr) clamp(252px,29cqi,380px); gap:clamp(24px,4cqi,80px); }
+}
+@container issue (width < 500px){
+  .issue-cover { gap:16px; margin-bottom:14px; }
+  .issue-cover aside { padding:14px; }
+  .issue-mix { display:none; }
+}

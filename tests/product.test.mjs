@@ -49,3 +49,11 @@ test('Recommendations use explicit interests and keep unread matches ahead of re
   assert.equal(ranked.at(-1).item.id,rows[0].id);
   assert.equal(personalFeed(rows,[],new Set()).length,0);
 });
+
+import {issueMetrics} from '../lib/issue.js';
+test('Reading estimates and selected publisher counts reflect the issue',()=>{
+  const metrics=issueMetrics([{title:'读'.repeat(351),category:'行业',source:'aws'},{title:'More news',source:'aws',category:'行业'}]);
+  assert.equal(metrics.minutes,2);
+  assert.equal(metrics.publishers,1);
+  assert.deepEqual(metrics.categories,[{name:'行业',n:2}]);
+});
