@@ -86,3 +86,14 @@ test('03','Remember density and keep headline actions available',async({p,c,get,
   await get('[data-density]').click();
   assert(await get('.feed-group .summary').isVisible());
 });
+
+test('04','Give at most one strong lead to each day without moving stories',async({p,c,get,open,fits})=>{
+  await open('featured/');
+  assert(await get('.lead-label').isVisible());
+  for(const day of await p.locator('.day-block').all()){
+    assert(await day.locator('.lead-label').count()<=1);
+    for(const mark of await day.locator('.lead .score').all())assert(Number(await mark.textContent())>=80);
+  }
+  await get('[data-unread]').click();
+  assert.equal(await p.locator('.lead-label').count(),0);
+});

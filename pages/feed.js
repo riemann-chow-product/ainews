@@ -135,10 +135,16 @@ export function feed(data) {
     const days=byDate?[...new Set(shown.map(i=>i.day))]:[''];
     const grouping=byDate?Object.groupBy(results,item=>item.day):{'':results};
     const visible=byDate?Object.groupBy(shown,item=>item.day):{'':shown};
+    // Highlight one eligible lead per date without changing the order of the feed.
+    const leads=new Set();
+    if(!saved&&byDate&&!filtered)for(const group of Object.values(grouping)){
+      const best=group.reduce((top,row)=>row.score>top.score?row:top);
+      if(best.score>=80&&group.length>1)leads.add(best.id);
+    }
     list.innerHTML=days.map(day=>`<section class="day-block">
       ${day?`<button class="date-head" data-fold="${day}" aria-expanded="${!collapsed.has(day)}"><strong>${dateText(day)}</strong>
         <span>${grouping[day].length} ${t('条','items')}</span>${icon('down',15)}</button>`:''}
-      <div class="feed-group ${featured?'featured':'dense'}" ${collapsed.has(day)?'hidden':''}>${visible[day].map(row=>itemCard(row)).join('')}</div></section>`).join('')+
+      <div class="feed-group ${featured?'featured':'dense'}" ${collapsed.has(day)?'hidden':''}>${visible[day].map(row=>itemCard(row,leads.has(row.id)?'lead':'')).join('')}</div></section>`).join('')+
       (results.length>limit?`<button data-more class="btn wide">${t('加载更多','Load more')} ${icon('down',14)}</button>`:'');
   }
   function writeURL() {
