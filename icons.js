@@ -1,4 +1,5 @@
 const shapes = {
+  pulse:'M2 12h4l3-9 5 18 3-9h5',
   bell:'M4 17h16l-2-4V9a6 6 0 1 0-12 0v4ZM10 20a2.25 2.25 0 0 0 4 0',
   panel:'M3 5q0-1 1-1h16q1 0 1 1v14q0 1-1 1H4q-1 0-1-1ZM9 4v16M17 9l-3 3 3 3',
   pin:'M9 4h9l-1 2v5l3 4H7l3-4V6ZM13 15v6',

@@ -426,3 +426,26 @@ test('21','Task profiles, cost limits, rankings and price details',async({p,c,ge
   await p.setViewportSize({width:320,height:720});await fits();
   await get('[data-result]').click();await get('.rate-chart').waitFor();
 });
+
+test('22','Official platform states, incidents and stale fallback',async({p,c,get,open,fits})=>{
+  await open('status/');
+  assert.equal(await p.locator('.platform-card').count(),6);
+  assert.equal(await p.locator('.platform-card [data-health=unknown]').count(),6);
+  await get('#platform-filter').selectOption('openai');
+  assert.match(await get('.service-event').textContent(),/OpenAI/);
+  await get('[data-status-filter=resolved]').click();
+  assert.match(await get('.service-event').textContent(),/恢复/);
+  await c.route('**/api/v1/platform-status',r=>r.fulfill({json:{services:[
+    {id:'openai',state:'disruption',checkedAt:Date.now(),records:[{id:'test',name:'API delay',state:'monitoring',
+      url:'https://status.openai.com/',last:Date.now(),reported:Date.now()}]},
+    {id:'claude',state:'normal',checkedAt:Date.now()-2*3600000,records:[]}
+  ]}}));
+  await get('[data-status-refresh]').click();
+  await get('[data-provider=openai] [data-health=disruption]').waitFor();
+  assert.equal(await p.locator('[data-provider=claude] [data-health=unknown]').count(),1);
+  await get('[data-status-filter=active]').click();
+  assert.match(await get('.service-event').innerText(),/API delay/);
+  await p.setViewportSize({width:320,height:680});await fits();
+  await get('[data-choose-service=github]').click();
+  assert.equal(await get('#platform-filter').inputValue(),'github');
+});

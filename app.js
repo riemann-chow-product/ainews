@@ -5,6 +5,7 @@ import { wordmark } from './lib/wordmark.js';
 import { monitorsPage } from './pages/monitors.js';
 import { resetPage } from './pages/reset.js';
 import { newsPage } from './pages/news.js';
+import { statusPage } from './pages/status.js';
 import { advisorPage } from './pages/advisor.js';
 import { rankingPage } from './pages/ranking.js';
 import { offersPage } from './pages/offers.js';
@@ -37,7 +38,7 @@ document.body.innerHTML=`
     <button class="rail-toggle" aria-controls="primary-nav">${icon('panel',18)}</button></div>
     <nav id="primary-nav" class="wide-links" aria-label="${t('主导航','Main navigation')}">
       <h2 class="nav-heading">${t('资讯','News')}<button data-edit-nav aria-label="${t('管理置顶','Manage pins')}" title="${t('管理置顶','Manage pins')}">${icon('pin',16)}</button></h2>${navLink(0)}${navLink(16)}${navLink(15)}${list(1,6)}
-      <h2>${t('工具','Tools')}</h2>${navLink(6)}${navLink(18)}${navLink(7)}${navLink(17)}${list(8,11)}
+      <h2>${t('工具','Tools')}</h2>${navLink(6)}${navLink(18)}${navLink(7)}${navLink(17)}${navLink(19)}${list(8,11)}
     </nav>
     <nav class="rail-links" aria-label="${t('快捷导航','Shortcuts')}">${compact.map(i=>navLink(i,20,compact)).join('')}</nav>
     <div class="sidebar-footer">
@@ -156,7 +157,7 @@ async function start() {
   }
   const render=page==='monitors'?monitorsPage:page.endsWith('-reset')?resetPage:
     ['foryou','brief','featured','all','hot','daily','weekly','monthly','items','stories','story','topic','topics','starred','search','sources'].includes(page)?newsPage:
-    page==='advisor'?advisorPage:page==='leaderboard'?rankingPage:page==='free-tokens'?offersPage:
+    page==='status'?statusPage:page==='advisor'?advisorPage:page==='leaderboard'?rankingPage:page==='free-tokens'?offersPage:
     ['prompt','prompts'].includes(page)?promptsPage:infoPage;
   startAlerts();
   try {await render();}

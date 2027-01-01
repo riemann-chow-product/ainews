@@ -119,6 +119,17 @@ async function check(browser,[width,height,theme,lang,font]) {
     }
     assert(await get('.issue-highlights').evaluate(el=>[...el.querySelectorAll('b')].every(n=>
       n.offsetHeight<=parseFloat(getComputedStyle(n).lineHeight)+1)),'Keep each highlight number on one line');
+    await open('status/');
+    await fillsMain('.platform-cards');
+    if(width>=1024){
+      const nav=await box('.wide-links'),current=await box('.wide-links [aria-current]');
+      assert(current.y>=nav.y-1&&current.y+current.height<=nav.y+nav.height+1,'Active platform status link must be fully visible');
+      if(height>=900)assert(await get('.wide-links').evaluate(el=>el.scrollHeight<=el.clientHeight+1),'Desktop navigation is clipped');
+    }
+    await open('advisor/');
+    await fillsMain('.advisor-layout');
+    await open('monitors/');
+    await fillsMain('.monitors');
     await open('leaderboard/');
     if(phone&&lang==='zh'){
       assert(await fits('#view > .tabs'));
