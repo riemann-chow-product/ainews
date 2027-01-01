@@ -1,5 +1,5 @@
 import { $, $$, e, t, english, page, title, url, params, mount, icon, option, heading, steps, get, put, modal, toast, external, download, serviceURL, copy } from '../lib/ui.js';
-import { nav, repository } from '../lib/routes.js';
+import { nav, homePages, repository } from '../lib/routes.js';
 import { clearDevice, historyRows, selection, merge } from '../lib/state.js';
 import { validUpdate } from '../lib/sync.js';
 import { stamp, dayOf, beijing } from '../lib/time.js';
@@ -12,6 +12,8 @@ export function preferences(content=false) {
     <div class="pref-line"><span>${t('外观','Appearance')}</span>
       <div ${content?'':'id="theme"'} class="segment">${modes.map(([key,label])=>`<button data-mode="${key}">${label}</button>`).join('')}</div>
     </div>
+    <label class="pref-line"><span>${t('默认首页','Home page')}</span>
+      <select data-home-page>${homePages.map(key=>option(key,key==='codex-reset'?t('重置监控','Quota resets'):title(key),get('home','codex-reset'))).join('')}</select></label>
     <label class="pref-line"><span>Aa　${t('字体','Font')}</span>
       <select data-font>${fonts.map(([key,label])=>option(key,label,get('font','normal'))).join('')}</select></label>
     <label class="pref-line"><span>${t('资讯语言','Reading language')}</span>
@@ -39,7 +41,7 @@ function more() {
       </div>
       <div>
         <h2>${t('工具','Tools')}</h2>
-        <section class="linked-list paper">${[15,7,8,9,4,10].map(byIndex).join('')}${entry('search','search',t('搜索全部动态','Search all news'))}</section>
+        <section class="linked-list paper">${[16,15,7,8,9,4,10].map(byIndex).join('')}${entry('search','search',t('搜索全部动态','Search all news'))}</section>
       </div>
       <div class="device">
         <h2>${t('本机记录','This device')}</h2>

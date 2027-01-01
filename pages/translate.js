@@ -19,7 +19,7 @@ async function availability(){
 export async function offerTranslations(){
   const view=$('#view');
   const anchor=$('.reading-page .meta, .issue .meta, #view > .heading, .feed-tools, .reading-tools');
-  if(!anchor||(!view.querySelector(selectors)&&!$('#feed-list')))return;
+  if(!anchor||(!view.querySelector(selectors)&&!$('#feed-list,#personal-feed')))return;
   const [published,status]=await Promise.all([english?{}:seed('news-zh').catch(()=>({})),availability()]);
   const native=['available','downloadable','downloading'].includes(status)&&globalThis.Translator?.create;
   const local=new Map(),originals=new WeakMap(),failed=new Set();

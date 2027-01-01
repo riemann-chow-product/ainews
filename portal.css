@@ -853,3 +853,11 @@ tbody tr:hover td { background-color:color-mix(in srgb,var(--accent) 4%,var(--su
  .insight-panel .insight { grid-template-columns:max-content minmax(0,1fr); gap:14px 18px; }
  .insight-panel .insight dt { margin:0; padding-top:4px; }
 }
+
+.taste-settings { margin-bottom:var(--gap); padding:16px clamp(14px,2vw,26px) 22px; }
+.taste-settings .pills { margin-top:10px; gap:8px; }
+.taste-settings .pill[aria-pressed=false] { background:var(--well); }
+.why-recommended { color:var(--accent); font-size:13px; overflow-wrap:anywhere; }
+[data-home][aria-pressed=true] { background:var(--active); color:var(--accent); }
+#personal-feed .nothing { background:var(--surface); border-radius:var(--radius); }
+.prefs [data-home-page] { max-width:56%; }
