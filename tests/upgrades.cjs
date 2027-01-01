@@ -97,3 +97,17 @@ test('04','Give at most one strong lead to each day without moving stories',asyn
   await get('[data-unread]').click();
   assert.equal(await p.locator('.lead-label').count(),0);
 });
+
+test('05','Bookmark and dialog motion respects reduced motion',async({p,c,get,open,fits})=>{
+  await open('all/');
+  const mark=get('[data-bookmark]');
+  await mark.click();
+  assert.equal(await mark.evaluate(el=>getComputedStyle(el.querySelector('svg')).animationName),'none');
+  await mark.click();
+  await p.emulateMedia({reducedMotion:'no-preference'});
+  await mark.click();
+  assert.equal(await mark.getAttribute('aria-pressed'),'true');
+  assert.equal(await mark.evaluate(el=>getComputedStyle(el.querySelector('svg')).animationName),'saved-mark');
+  await get('.heading [data-share]').click();
+  assert.equal(await get('#sharing').evaluate(el=>getComputedStyle(el).animationName),'open-layer');
+});
