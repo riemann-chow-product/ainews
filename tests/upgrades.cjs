@@ -253,3 +253,25 @@ test('13','Resume at the same article after new stories arrive',async({p,c,get,o
   await get('.new-arrivals').click();
   await p.waitForFunction(()=>scrollY===0);
 });
+
+test('14','Search destinations, histories, tools and models by keyboard',async({p,c,get,open,fits})=>{
+  await open('about/');
+  await p.keyboard.press('Control+k');
+  const input=get('#jump-query');
+  await input.fill('GPT');
+  await get('#matches [href*="/leaderboard/"]').waitFor();
+  await input.fill('GitHub');
+  await get('#matches [href*="/items/"]').waitFor();
+  await input.fill('今日必读');
+  await p.keyboard.press('ArrowDown');
+  assert.equal(await input.getAttribute('aria-activedescendant'),'match-1');
+  await p.keyboard.press('ArrowUp');
+  await p.keyboard.press('Enter');
+  await p.waitForURL('**/brief/');
+  await get('.brief-entry').waitFor();
+  await p.keyboard.press('Meta+k');
+  await get('#matches [href*="/search/"]').waitFor();
+  assert.match(await get('#matches').textContent(),/最近搜索/);
+  await p.keyboard.press('Escape');
+  assert(!await get('dialog[open]').isVisible());
+});
