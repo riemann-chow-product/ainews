@@ -5,6 +5,7 @@ import { shareData } from '../lib/share.js';
 import { dayOf, stamp, isDate, weekday } from '../lib/time.js';
 import { trendSection, drawTrends } from './trends.js';
 import { products, combineEvents, currentEvents, upcomingEvent } from '../lib/resets.js';
+import notes from '../data/event-notes.json' with {type:'json'};
 import { posts } from '../records.js';
 import { addDays, dateLabel, grid, monthOf, moveMonth, summarize } from '../calendar.js';
 
@@ -98,7 +99,10 @@ const users={_mohansolo:'Varun',ClaudeDevs:'Claude Developers',claudeai:'Claude'
 function sourceCard(s,r) {
   const author=s.author||product.name,name=Object.hasOwn(users,author)?users[author]:author;
   const isX=/^https:\/\/(?:www\.)?(x|twitter)\.com\//.test(s.url);
-  const note=r.sources?.[0]?.url===s.url?r.note:'';
+  // A reader can receive newer announcements before the API cache
+  // carries the matching editorial note. Keep the original one click away.
+  const localNote=Object.hasOwn(notes,r.id)?notes[r.id]:null;
+  const note=r.sources?.[0]?.url===s.url?(localNote||r.note):'';
   const body=s.excerpt||r.scope||product.name+' '+titles[r.kind]+' · '+r.date;
   const primary=note?t(note,body):body;
   return `<article class="post">
@@ -106,7 +110,7 @@ function sourceCard(s,r) {
     <blockquote>${e(primary)}</blockquote>
     <footer class="between"><time>${e(s.posted?.slice(5).replace('-','/')||r.date)}</time>
     ${external(s.url,isX?t('在 X 查看','Open on X'):t('查看来源','Original'),12)}</footer>
-    ${note&&s.excerpt?`<details class="english"><summary>${icon('right',12)}${t('原文摘录','Chinese summary')}</summary><p>${e(t(s.excerpt,note))}</p></details>`:''}
+    ${note&&s.excerpt?`<details class="english"><summary>${icon('right',12)}${t('原文摘录','Chinese summary')}</summary><p lang="${english?'zh-CN':/[\u4e00-\u9fff]/.test(s.excerpt)?'zh-CN':'en'}">${e(t(s.excerpt,note))}</p></details>`:''}
   </article>`;
 }
 function sources(r,all) {

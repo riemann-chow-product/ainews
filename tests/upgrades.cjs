@@ -449,3 +449,46 @@ test('22','Official platform states, incidents and stale fallback',async({p,c,ge
   await get('[data-choose-service=github]').click();
   assert.equal(await get('#platform-filter').inputValue(),'github');
 });
+
+test('23','Keep historical sources independent and recover from interrupted translation downloads',async({p,c,get,open,fits})=>{
+  await p.clock.install({time:new Date('2027-01-01T04:15:00Z')});
+  const latest={id:'2138805081932001443',kind:'reset',date:'2027-01-01',time:'09:10',precision:'minute',
+    sources:[{author:'thsottiaux',posted:'2027-01-01 09:10',url:'https://x.com/thsottiaux/status/2138805081932001443',excerpt:'New year message'}]};
+  const seed=require('../data/resets.json').entries.codex;
+  await c.route('**/api/v1/codex-resets',r=>r.fulfill({json:{product:'codex',checkedAt:Date.now(),events:[latest,...seed]}}));
+  await open('?date=2026-12-30');
+  await p.waitForFunction(()=>document.body.dataset.source==='online');
+  assert.equal(await get('#day-title time').getAttribute('datetime'),'2026-12-30');
+  await get('.original > summary').click();
+  assert.match(await get('#original blockquote').innerText(),/全量重置/);
+  await get('#original .english summary').click();
+  assert.equal(await get('#original [lang=en]').innerText(),'New year message');
+  await get('.original > summary').click();
+  await get('#detail .english summary').click();
+  assert.notEqual(await get('#detail [lang=en]').innerText(),'New year message');
+  const sample=require('../data/news.json').items.find(r=>r.id==='s1vri5-1qx8q4');
+  await c.route('**/data/news-zh.json',r=>r.fulfill({json:{}}));
+  await c.addInitScript(()=>{
+    let attempts=0;
+    Object.defineProperty(window,'Translator',{configurable:true,value:{
+      availability:async()=> 'downloadable',
+      create:({signal})=>{
+        signal.addEventListener('abort',()=>localStorage.aborts=String(+(localStorage.aborts||0)+1));
+        return ++attempts<3?new Promise(()=>{}):Promise.resolve({translate:async()=> '重试成功'});
+      }
+    }});
+  });
+  await open('items/?id='+sample.id);
+  await get('[data-translate]').click();
+  assert.match(await get('[data-translate]').innerText(),/取消/);
+  await get('[data-translate]').click();
+  await p.waitForFunction(()=>localStorage.aborts==='1');
+  assert.equal(await get('h1').innerText(),sample.title);
+  await get('[data-translate]').click();
+  await p.clock.fastForward(76000);
+  assert.match(await get('.translate-controls [role=status]').textContent(),/超时/);
+  assert.equal(await p.evaluate(()=>localStorage.aborts),'2');
+  await get('[data-translate]').click();
+  await get('h1[data-translated]').waitFor();
+  assert.equal(await get('h1').innerText(),'重试成功');
+});
