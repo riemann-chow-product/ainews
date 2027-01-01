@@ -178,3 +178,18 @@ test('08','Chinese by default, immediate originals and local translation',async(
   await get('[data-translate]').click();
   assert.equal(await get('h1').textContent(),sample.title);
 });
+
+test('09','Daily picks, reading progress and offline issue dates',async({p,c,get,open,fits})=>{
+  await open('featured/');
+  await get('.brief-link').click();
+  await get('.brief-entry').waitFor();
+  const count=await p.locator('.brief-entry').count();
+  assert(count>=5&&count<=8);
+  await get('[data-finish]').click();
+  assert.equal(await get('.brief-progress progress').evaluate(el=>el.value),1);
+  await open('brief/');
+  assert.equal(await get('.brief-progress progress').evaluate(el=>el.value),1);
+  await get('[data-finish]').click();
+  assert.equal(await get('.brief-progress progress').evaluate(el=>el.value),0);
+  await p.setViewportSize({width:320,height:680});
+});

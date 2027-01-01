@@ -32,7 +32,7 @@ document.body.innerHTML=`
     <div class="brand-row"><a class="logo" href="${url('featured')}" aria-label="AINEWS">${logo}</a>
     <button class="rail-toggle" aria-controls="primary-nav">${icon('panel',18)}</button></div>
     <nav id="primary-nav" class="wide-links" aria-label="${t('主导航','Main navigation')}">
-      <h2 class="nav-heading">${t('资讯','News')}<button data-edit-nav aria-label="${t('管理置顶','Manage pins')}" title="${t('管理置顶','Manage pins')}">${icon('pin',16)}</button></h2>${list(0,6)}
+      <h2 class="nav-heading">${t('资讯','News')}<button data-edit-nav aria-label="${t('管理置顶','Manage pins')}" title="${t('管理置顶','Manage pins')}">${icon('pin',16)}</button></h2>${navLink(0)}${navLink(15)}${list(1,6)}
       <h2>${t('工具','Tools')}</h2>${list(6,11)}
     </nav>
     <nav class="rail-links" aria-label="${t('快捷导航','Shortcuts')}">${compact.map(i=>navLink(i,20,compact)).join('')}</nav>
@@ -57,7 +57,7 @@ document.body.innerHTML=`
   <dialog id="menu" aria-label="${t('更多','More')}">
     <div class="between"><strong>${t('更多','More')}</strong>${closeButton()}</div>
     ${preferences()}
-    <nav aria-label="${t('更多链接','All links')}">${list(0,15)}${navLinkForSources()}<a href="${url('privacy')}">${icon('user',17)}${title('privacy')}</a><a href="${url('terms')}">${icon('daily',17)}${title('terms')}</a></nav>
+    <nav aria-label="${t('更多链接','All links')}">${list(0,nav.length)}${navLinkForSources()}<a href="${url('privacy')}">${icon('user',17)}${title('privacy')}</a><a href="${url('terms')}">${icon('daily',17)}${title('terms')}</a></nav>
   </dialog>
   <dialog id="sharing" aria-label="${t('分享','Share')}"></dialog>
   <dialog id="modal" aria-labelledby="modal-title"></dialog>
@@ -131,7 +131,7 @@ document.addEventListener('keydown',ev=>{
 });
 async function start() {
   const render=page.endsWith('-reset')?resetPage:
-    ['featured','all','hot','daily','weekly','monthly','items','stories','story','topic','topics','starred','search','sources'].includes(page)?newsPage:
+    ['brief','featured','all','hot','daily','weekly','monthly','items','stories','story','topic','topics','starred','search','sources'].includes(page)?newsPage:
     page==='leaderboard'?rankingPage:page==='free-tokens'?offersPage:
     ['prompt','prompts'].includes(page)?promptsPage:infoPage;
   try {await render();}

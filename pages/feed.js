@@ -65,7 +65,7 @@ export function feed(data) {
     <div class="feed-layout">
       <aside id="hotbox">${featured?miniHot(data):''}</aside>
       <div class="feed-column">
-        <div class="reading-tools"><div id="result-actions"></div><button class="muted-link density" data-density aria-controls="feed-list"></button></div>
+        <div class="reading-tools">${featured?`<a class="brief-link" href="${url('brief')}">${icon('book',16)}${title('brief')}</a>`:''}<div id="result-actions"></div><button class="muted-link density" data-density aria-controls="feed-list"></button></div>
         <div id="feed-list"></div>${feedState(data)}
       </div>
     </div>`);
