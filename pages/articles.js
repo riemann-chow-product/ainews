@@ -31,7 +31,7 @@ export const score=row=>`<span class="score ${row.score>=68?'high':''}" title="$
 export function itemCard(row,style='') {
   return `<article data-row="${e(row.id)}" class="news-card ${style} ${has('read',row.id)?'viewed':''}">
     <div class="between">${attribution(row,style!=='timeline')}<span class="row-attributes">${score(row)}${rowActions(row)}</span></div>
-    <h3><a href="${itemURL(row)}" data-open="${e(row.id)}">${e(row.title)}</a></h3>
+    <h3>${style==='lead'?`<span class="lead-label" title="${t('当日推荐分最高，至少 80 分','Daily top score of 80 or more')}">${t('重点','Top pick')}</span>`:''}<a href="${itemURL(row)}" data-open="${e(row.id)}">${e(row.title)}</a></h3>
     ${row.summary?`<p class="summary">${e(row.summary)}</p>`:''}
     <div class="row-foot"><span class="row-tags"><span>${e(groupLabel(row.category))}</span>${tagLinks(row)}</span>
       <span class="source-action" data-open="${e(row.id)}">${external(row.url,t('原文','Source'))}</span>
