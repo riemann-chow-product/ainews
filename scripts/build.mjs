@@ -21,7 +21,7 @@ for(const path of ['',...Object.keys(routes)]) {
   const prefix=path?'../':'';
   const file=path?path+'/index.html':'index.html';
   const canonical=projectURL+route+'/';
-  const data=route.endsWith('-reset')?'resets':route==='leaderboard'?'leaderboard':route==='free-tokens'?'offers':
+  const data=route==='monitors'||route.endsWith('-reset')?'resets':route==='leaderboard'?'leaderboard':route==='free-tokens'?'offers':
     ['foryou','brief','featured','all','hot','topics','starred','items','stories','story','search','topic','daily','weekly','monthly','sources'].includes(route)?'news':null;
   if(path)await mkdir(path,{recursive:true});
   await writeFile(file,`<!doctype html>

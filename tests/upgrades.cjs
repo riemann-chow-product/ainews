@@ -333,3 +333,19 @@ test('17','Reset interval and hour distributions across time windows',async({p,c
   await get('.trends summary').click();
   assert.equal(await get('#trend-results').isVisible(),false);
 });
+
+test('18','Five-platform dashboard, saved mode and dated calendar links',async({p,c,get,open,fits})=>{
+  await open('codex-reset/');
+  await get('.all-monitors').click();
+  await get('[data-platform=codex]').waitFor();
+  assert.equal(await p.locator('[data-platform]').count(),5);
+  assert.equal(await p.locator('.activity-strip > *').count(),70);
+  await get('#monitor-sync').click();
+  await get('#monitor-sync:enabled').waitFor();
+  assert.match(await get('#monitor-state').innerText(),/0 \/ 5/);
+  await p.setViewportSize({width:320,height:730});
+  await fits();
+  await get('[data-platform=claude] h2 a').click();
+  await get('#days button').waitFor();
+  assert.match(p.url(),/claude-reset\//);
+});

@@ -42,7 +42,7 @@ function layout() {
           <details class="original"><summary aria-controls="original">${t('查看原帖','Source posts')}${icon('down',14)}</summary></details>
         </div>
       </div>
-      <div class="metrics"><h2>${icon('stats',17)}${recent()}<button class="trend-open" aria-controls="trend-window">${t('查看趋势','Trends')}</button></h2><dl id="stats"></dl></div>
+      <div class="metrics"><h2>${icon('stats',17)}${recent()}<button class="trend-open" aria-controls="trend-window">${t('查看趋势','Trends')}</button><a class="all-monitors" href="${url('monitors')}">${t('全部平台','All platforms')}${icon('right',14)}</a></h2><dl id="stats"></dl></div>
       <div id="original" hidden></div>
     </section>
     <section class="calendar">
