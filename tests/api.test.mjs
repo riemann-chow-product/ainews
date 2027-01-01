@@ -205,3 +205,27 @@ test('price history combines dated catalog evidence with cached live observation
   assert.equal((await call('/api/v1/price-history?model=missing')).status,404);
   assert.equal(requests,1);
 });
+
+test('platform status caches independent official data and never reports a failed request as healthy',async t=>{
+  let down=false,requests=0;
+  t.mock.method(globalThis,'fetch',async url=>{
+    requests++;
+    const host=new URL(url).hostname;
+    if(down||host==='status.deepseek.com')return new Response('unavailable',{status:503});
+    if(host==='status.cloud.google.com')return Response.json([]);
+    return Response.json({status:{indicator:'none'},incidents:[],components:[{name:'Copilot',status:'operational'}]});
+  });
+  const {get,DB}=environment(t);
+  const read=async()=>(await get('/api/v1/platform-status')).services;
+  const all=await read();
+  assert(all.length>=6);
+  assert.equal(all.find(x=>x.id==='openai').state,'normal');
+  assert.equal(all.find(x=>x.id==='deepseek').state,'unknown');
+  const count=requests;await read();assert.equal(requests,count);
+  await DB.prepare("UPDATE feed_cache SET next_try=0 WHERE source='health:openai'").run();
+  down=true;
+  const previous=await read();
+  assert.equal(previous.find(x=>x.id==='openai').state,'unknown');
+  assert.equal(previous.find(x=>x.id==='openai').stale,true);
+  assert.equal(previous.find(x=>x.id==='github').state,'normal');
+});

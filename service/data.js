@@ -7,6 +7,8 @@ import { fetchExchange } from './exchange.js';
 import quote from '../data/exchange.json' with {type:'json'};
 import { priceSeries, ratesFor, utcDay } from '../lib/rates.js';
 import sampleRates from '../data/price-history.json' with {type:'json'};
+import { platforms, loadPlatform } from '../lib/platforms.js';
+import incidents from '../data/incidents.json' with {type:'json'};
 import { refreshRanking } from './rank.js';
 import seed from '../data/news.json' with {type:'json'};
 import archive from '../data/resets.json' with {type:'json'};
@@ -46,7 +48,7 @@ async function single(env,ctx,name,ttl,loader,wait=false) {
   const row=await env.DB.prepare('SELECT * FROM feed_cache WHERE source=?').bind(name).first();
   if (row?.next_try>Date.now()) return row;
   const work=refresh(env.DB,name,row,ttl,loader);
-  if(wait) return await work || row;
+  if(wait) return await work || (row&&{...row,problem:row.problem||'Refresh pending'});
   ctx.waitUntil(work);
   return row;
 }
@@ -173,4 +175,30 @@ export async function priceHistory(env,ctx,id){
   if(!id)return {...response,rates:latest.rates};
   const history=priceSeries([...sampleRates,initial,...samples],id);
   return history.length?{...response,model:id,history}:null;
+}
+
+// Cache each fixed, public status feed separately. A slow or unavailable
+// platform must not change the health label of another provider.
+export async function platformStatus(env,ctx){
+  const services=await Promise.all(platforms.map(async site=>{
+    const saved=incidents.find(r=>r.id===site.id)||{id:site.id,records:[],checkedAt:null};
+    try{
+      const row=await single(env,ctx,'health:'+site.id,3*minute,async(_,old)=>{
+        const data=await loadPlatform(site);
+        if(!data.hasHistory){
+          const prior=old?.checked?JSON.parse(old.payload):saved;
+          const ids=new Set(data.records.map(r=>r.id));
+          data.records.push(...prior.records.filter(r=>!ids.has(r.id)&&r.state==='resolved'));
+        }
+        return {data};
+      },true);
+      if(row?.checked){
+        const data=JSON.parse(row.payload);
+        const stale=!!row.problem||Date.now()-row.checked>15*minute;
+        return {...data,checkedAt:row.checked,stale,state:stale?'unknown':data.state};
+      }
+    }catch{/* History remains available when the cache cannot be read. */}
+    return {...saved,stale:true,state:'unknown'};
+  }));
+  return {services:services.map((row,i)=>({...platforms[i],...row}))};
 }

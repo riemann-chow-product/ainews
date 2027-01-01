@@ -1,0 +1,372 @@
+[
+  {
+    "id": "openai",
+    "checkedAt": 1798801739508,
+    "stale": true,
+    "state": "unknown",
+    "records": [
+      {
+        "id": "01MB7AAGHASVXSPJ2ZP2PPWX8S",
+        "name": "Elevated errors with ChatGPT Work and Projects",
+        "state": "resolved",
+        "start": 1798746660000,
+        "end": 1798747740000,
+        "reported": 1798763266000,
+        "last": 1798763266000,
+        "url": "https://status.openai.com/incidents/01MB7AAGHASVXSPJ2ZP2PPWX8S"
+      },
+      {
+        "id": "01MA8FJX2WRMQ34T4AB3ATABZZ",
+        "name": "Elevated errors and latency across several APIs",
+        "state": "resolved",
+        "start": 1797728597000,
+        "end": 1797738350000,
+        "reported": 1797728597000,
+        "last": 1797738350000,
+        "url": "https://status.openai.com/incidents/01MA8FJX2WRMQ34T4AB3ATABZZ"
+      },
+      {
+        "id": "01MA5BNV2RZZF6BR4WXDGV5ECD",
+        "name": "Issues with Codex reviews, ChatGPT Automations, and API webhooks",
+        "state": "resolved",
+        "start": 1797623835000,
+        "end": 1797626846000,
+        "reported": 1797623835000,
+        "last": 1797626846000,
+        "url": "https://status.openai.com/incidents/01MA5BNV2RZZF6BR4WXDGV5ECD"
+      },
+      {
+        "id": "01MA4ZBEKATQ731FN6HPE08YQ9",
+        "name": "Elevated errors across ChatGPT plans (Plus, Pro, Business, Team)",
+        "state": "resolved",
+        "start": 1797610912000,
+        "end": 1797618554000,
+        "reported": 1797610912000,
+        "last": 1797626292000,
+        "url": "https://status.openai.com/incidents/01MA4ZBEKATQ731FN6HPE08YQ9"
+      },
+      {
+        "id": "01MA37A2APHTRAC9CNQQN6MNJP",
+        "name": "Issue creating new support requests",
+        "state": "resolved",
+        "start": 1797552146000,
+        "end": 1797592085000,
+        "reported": 1797552146000,
+        "last": 1797592085000,
+        "url": "https://status.openai.com/incidents/01MA37A2APHTRAC9CNQQN6MNJP"
+      },
+      {
+        "id": "01MA3JF2R6SXKN7GE5E1319J6Q",
+        "name": "Elevated errors with ChatGPT Work conversations",
+        "state": "resolved",
+        "start": 1797563845000,
+        "end": 1797564503000,
+        "reported": 1797563845000,
+        "last": 1797564503000,
+        "url": "https://status.openai.com/incidents/01MA3JF2R6SXKN7GE5E1319J6Q"
+      },
+      {
+        "id": "01MA2FKGW2GF5JCKBP5WPB5PNC",
+        "name": "Elevated errors with ChatGPT conversations",
+        "state": "resolved",
+        "start": 1797527290000,
+        "end": 1797531941000,
+        "reported": 1797527290000,
+        "last": 1797531941000,
+        "url": "https://status.openai.com/incidents/01MA2FKGW2GF5JCKBP5WPB5PNC"
+      },
+      {
+        "id": "01M9XP3AVEKE64AMNNWTR9T4TC",
+        "name": "Some private plugin skills may not load in ChatGPT",
+        "state": "resolved",
+        "start": 1797366328000,
+        "end": 1797404252000,
+        "reported": 1797366328000,
+        "last": 1797404252000,
+        "url": "https://status.openai.com/incidents/01M9XP3AVEKE64AMNNWTR9T4TC"
+      }
+    ]
+  },
+  {
+    "id": "claude",
+    "checkedAt": 1798801917740,
+    "stale": true,
+    "state": "unknown",
+    "records": [
+      {
+        "id": "69zc2j27fhhf",
+        "name": "Some purchases in the Claude iOS app failed or were delayed",
+        "state": "resolved",
+        "start": 1798738301649,
+        "end": 1798773548496,
+        "reported": 1798738301659,
+        "last": 1798773548517,
+        "url": "https://status.claude.com/incidents/69zc2j27fhhf"
+      },
+      {
+        "id": "vvbkfxvwkx5m",
+        "name": "Some Claude Code on the web and Claude Cowork sessions unresponsive",
+        "state": "resolved",
+        "start": 1798370490507,
+        "end": 1798377256690,
+        "reported": 1798370490516,
+        "last": 1798377256719,
+        "url": "https://status.claude.com/incidents/vvbkfxvwkx5m"
+      },
+      {
+        "id": "km1ylh66ddcx",
+        "name": "Some users unable to sign in with Apple on the Claude iOS app",
+        "state": "resolved",
+        "start": 1797702943002,
+        "end": 1797871067783,
+        "reported": 1797702943013,
+        "last": 1797871067821,
+        "url": "https://status.claude.com/incidents/km1ylh66ddcx"
+      },
+      {
+        "id": "2bh29nlrjdcv",
+        "name": "Elevated errors for Claude Mythos 5.2 and Claude Fable 5.2",
+        "state": "resolved",
+        "start": 1797607666138,
+        "end": 1797609564811,
+        "reported": 1797607666148,
+        "last": 1797609564838,
+        "url": "https://status.claude.com/incidents/2bh29nlrjdcv"
+      },
+      {
+        "id": "ny2cxjf1b0hr",
+        "name": "Elevated errors for Claude Fable 5.2, Claude Mythos 5.2 and Claude Opus 5.5 fast mode",
+        "state": "resolved",
+        "start": 1796950172182,
+        "end": 1796951851795,
+        "reported": 1796950172191,
+        "last": 1796951851820,
+        "url": "https://status.claude.com/incidents/ny2cxjf1b0hr"
+      },
+      {
+        "id": "9hy5kp9hjyd2",
+        "name": "Some users unable to make purchases in the Claude iOS app",
+        "state": "resolved",
+        "start": 1796779030343,
+        "end": 1796782328716,
+        "reported": 1796779030351,
+        "last": 1796782328747,
+        "url": "https://status.claude.com/incidents/9hy5kp9hjyd2"
+      },
+      {
+        "id": "ghh37vs48662",
+        "name": "Elevated errors for multiple models",
+        "state": "resolved",
+        "start": 1796628615938,
+        "end": 1796631695527,
+        "reported": 1796628615950,
+        "last": 1796631695557,
+        "url": "https://status.claude.com/incidents/ghh37vs48662"
+      },
+      {
+        "id": "fm226sc92blq",
+        "name": "Delays in the arrival of purchased Claude credits",
+        "state": "resolved",
+        "start": 1796183817037,
+        "end": 1796188219307,
+        "reported": 1796183817047,
+        "last": 1796188219330,
+        "url": "https://status.claude.com/incidents/fm226sc92blq"
+      }
+    ]
+  },
+  {
+    "id": "google",
+    "checkedAt": 1798801916699,
+    "stale": true,
+    "state": "unknown",
+    "records": [
+      {
+        "id": "41E5S3mkTGDfkZuJZH5k",
+        "name": "Vertex AI Gemini API customers experienced increased error rates when accessing the global endpoint.",
+        "state": "resolved",
+        "start": 1772195820000,
+        "end": 1772202900000,
+        "reported": 1772208750000,
+        "last": 1773033943000,
+        "url": "https://status.cloud.google.com/incidents/41E5S3mkTGDfkZuJZH5k"
+      }
+    ]
+  },
+  {
+    "id": "github",
+    "checkedAt": 1798801738277,
+    "stale": true,
+    "state": "unknown",
+    "records": [
+      {
+        "id": "t1q0vzcsl87y",
+        "name": "Incident with Copilot",
+        "state": "resolved",
+        "start": 1796925710831,
+        "end": 1796929235538,
+        "reported": 1796925710840,
+        "last": 1797016028735,
+        "url": "https://www.githubstatus.com/incidents/t1q0vzcsl87y"
+      },
+      {
+        "id": "1hp0szvgfvx1",
+        "name": "Disruption with some GitHub services",
+        "state": "resolved",
+        "start": 1796297380624,
+        "end": 1796299078987,
+        "reported": 1796297380634,
+        "last": 1796833576388,
+        "url": "https://www.githubstatus.com/incidents/1hp0szvgfvx1"
+      },
+      {
+        "id": "d56dzxzzlw0b",
+        "name": "Degraded Availability for MAI Code 2 in Copilot",
+        "state": "resolved",
+        "start": 1795527847205,
+        "end": 1795529645736,
+        "reported": 1795527847213,
+        "last": 1796704264134,
+        "url": "https://www.githubstatus.com/incidents/d56dzxzzlw0b"
+      },
+      {
+        "id": "4vb3myg6142y",
+        "name": "Disruption with some GitHub services",
+        "state": "resolved",
+        "start": 1796215064458,
+        "end": 1796216004000,
+        "reported": 1796215064462,
+        "last": 1796660528327,
+        "url": "https://www.githubstatus.com/incidents/4vb3myg6142y"
+      },
+      {
+        "id": "q0dkk20h8d4g",
+        "name": "Temporary degradation of Copilot Connectors (Preview)",
+        "state": "resolved",
+        "start": 1796141882285,
+        "end": 1796144344772,
+        "reported": 1796141882293,
+        "last": 1796643575798,
+        "url": "https://www.githubstatus.com/incidents/q0dkk20h8d4g"
+      },
+      {
+        "id": "189rrqcfhc75",
+        "name": "MAI Code 2 Degredation",
+        "state": "resolved",
+        "start": 1795607916144,
+        "end": 1795608235253,
+        "reported": 1795607916151,
+        "last": 1796431330714,
+        "url": "https://www.githubstatus.com/incidents/189rrqcfhc75"
+      },
+      {
+        "id": "6jm5k16vyhfg",
+        "name": "Degraded availability for GPT-5.3 Codex and GPT-5.6 models in Copilot",
+        "state": "resolved",
+        "start": 1794266192224,
+        "end": 1794269152345,
+        "reported": 1794266192233,
+        "last": 1796409634706,
+        "url": "https://www.githubstatus.com/incidents/6jm5k16vyhfg"
+      },
+      {
+        "id": "gp7nhc88bwv9",
+        "name": "Degraded availability for GPT-6 Luna in Copilot",
+        "state": "resolved",
+        "start": 1795103762723,
+        "end": 1795106220866,
+        "reported": 1795103762730,
+        "last": 1795534640121,
+        "url": "https://www.githubstatus.com/incidents/gp7nhc88bwv9"
+      }
+    ]
+  },
+  {
+    "id": "mistral",
+    "checkedAt": 1798801743375,
+    "stale": true,
+    "state": "unknown",
+    "records": [
+      {
+        "id": "36fc1095-8a41-451f-8c84-c7712612414f",
+        "name": "Investigating issue with Workflows Managed Deployments",
+        "state": "resolved",
+        "start": null,
+        "end": 1798344080000,
+        "reported": 1798318142000,
+        "last": 1798344080000,
+        "url": "https://status.mistral.ai/incidents/36fc1095-8a41-451f-8c84-c7712612414f"
+      },
+      {
+        "id": "2ec0fb3d-a4ea-4184-9d28-85d82cf1f413",
+        "name": "Mistral Services Impacted",
+        "state": "resolved",
+        "start": 1798246626000,
+        "end": 1798335676000,
+        "reported": 1798246626000,
+        "last": 1798335676000,
+        "url": "https://status.mistral.ai/incidents/2ec0fb3d-a4ea-4184-9d28-85d82cf1f413"
+      },
+      {
+        "id": "99b360a5-ef77-443e-87cf-8fa240fcda5e",
+        "name": "API Service Degradation",
+        "state": "resolved",
+        "start": 1797951844000,
+        "end": 1797963355000,
+        "reported": 1797951844000,
+        "last": 1797963355000,
+        "url": "https://status.mistral.ai/incidents/99b360a5-ef77-443e-87cf-8fa240fcda5e"
+      },
+      {
+        "id": "75c1fa86-4ae2-41f6-9f69-8b4e3a5520fd",
+        "name": "Vibe Work & Vibe Code Experiencing Service Degradation",
+        "state": "resolved",
+        "start": 1797278190000,
+        "end": 1797283993000,
+        "reported": 1797278190000,
+        "last": 1797283993000,
+        "url": "https://status.mistral.ai/incidents/75c1fa86-4ae2-41f6-9f69-8b4e3a5520fd"
+      },
+      {
+        "id": "1b9de1a8-6911-4d0c-87ec-f4793b04ce9a",
+        "name": "Vibe web is degraded",
+        "state": "resolved",
+        "start": 1797256915000,
+        "end": 1797258888000,
+        "reported": 1797256915000,
+        "last": 1797258888000,
+        "url": "https://status.mistral.ai/incidents/1b9de1a8-6911-4d0c-87ec-f4793b04ce9a"
+      },
+      {
+        "id": "c98f0978-bea6-4f0a-8916-d98c859c0d77",
+        "name": "Latency regression resolved",
+        "state": "resolved",
+        "start": 1796845515000,
+        "end": 1796921657000,
+        "reported": 1796845515000,
+        "last": 1796921657000,
+        "url": "https://status.mistral.ai/incidents/c98f0978-bea6-4f0a-8916-d98c859c0d77"
+      },
+      {
+        "id": "2e92be1b-4f29-4c2c-a21b-b8a33871006e",
+        "name": "ML4 occasional unexpected output in Vibe Work",
+        "state": "resolved",
+        "start": 1796831044000,
+        "end": 1796836414000,
+        "reported": 1796831044000,
+        "last": 1796836414000,
+        "url": "https://status.mistral.ai/incidents/2e92be1b-4f29-4c2c-a21b-b8a33871006e"
+      },
+      {
+        "id": "35a1e285-b1e8-4fff-ad8d-3cfc5ac21ad1",
+        "name": "Elevated errors on Workflows API",
+        "state": "resolved",
+        "start": 1796379451000,
+        "end": 1796380369000,
+        "reported": 1796379451000,
+        "last": 1796380369000,
+        "url": "https://status.mistral.ai/incidents/35a1e285-b1e8-4fff-ad8d-3cfc5ac21ad1"
+      }
+    ]
+  }
+]

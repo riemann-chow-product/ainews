@@ -24,6 +24,18 @@ export function setupNavigation(){
   }
   for(const a of links)a.dataset.group=a.compareDocumentPosition(sections[1])&4?'1':'2';
   arrange();
+  // When the list still needs scrolling (short windows or pinned groups),
+  // reveal the current tool without moving the main reading position.
+  function revealCurrent(){
+    const current=$('.wide-links [aria-current]');
+    if(!current||!current.getClientRects().length)return;
+    const nav=$('.wide-links');
+    const host=nav.clientHeight<nav.scrollHeight?nav:rail;
+    const bounds=host.getBoundingClientRect(),item=current.getBoundingClientRect();
+    if(item.bottom>bounds.bottom)host.scrollTop+=item.bottom-bounds.bottom+3;
+    else if(item.top<bounds.top)host.scrollTop-=bounds.top-item.top+3;
+  }
+  new ResizeObserver(revealCurrent).observe($('.wide-links'));
   function fold(small){
     rail.classList.toggle('folded',small);
     toggle.setAttribute('aria-expanded',String(!small));
@@ -40,7 +52,7 @@ export function setupNavigation(){
       '<label><input type="checkbox" value="'+a.dataset.route+'" '+(selected.has(a.dataset.route)?'checked':'')+'>'+e(a.title)+'</label>').join('')+'</div>');
     $('.pin-options',box).onchange=({target})=>{
       if(target.checked)selected.add(target.value);else selected.delete(target.value);
-      put('nav-pins',[...selected]);arrange();
+      put('nav-pins',[...selected]);arrange();revealCurrent();
     };
   };
   const badge=document.createElement('small');

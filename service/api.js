@@ -6,7 +6,7 @@ import { productById, upcomingEvent } from '../lib/resets.js';
 import { timeline } from '../lib/milestones.js';
 import { summarize } from '../calendar.js';
 import { articleId, lookupArchive, readIssue } from './archive.js';
-import { news, monitor, leaderboard, priceHistory, exchange } from './data.js';
+import { news, monitor, leaderboard, priceHistory, platformStatus, exchange } from './data.js';
 import { selectionPage } from './selection.js';
 import { categories, isoWeek, mondayFromWeek, periods, listItems } from './compat.js';
 import { pagesURL } from './reader.js';
@@ -14,7 +14,7 @@ import offers from '../data/offers.json' with {type:'json'};
 
 const description={featured:'精选',all:'全部 AI 动态',hot:'热点榜',daily:'日报',weekly:'周报',monthly:'月报'};
 const safe = s=>String(s).replace(/[<>&"']/g, c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&apos;'}[c]));
-const apiList=['featured','all','hot','items','stories','daily','weekly','monthly','topics','leaderboard','price-history','free-tokens','sources','codex-resets','claude-resets','antigravity-resets','grok-bot-resets','minimax-resets','hot-topics','selected',...Object.keys(periods)];
+const apiList=['featured','all','hot','items','stories','daily','weekly','monthly','topics','leaderboard','price-history','platform-status','free-tokens','sources','codex-resets','claude-resets','antigravity-resets','grok-bot-resets','minimax-resets','hot-topics','selected',...Object.keys(periods)];
 const named = row=>({...row,publisher:sourcesById[row.source]?.name,page:pagesURL+'items/?id='+row.id});
 export function feedXML(channel,rows,name=description[channel]) {
   const title='AINEWS · '+safe(name);
@@ -40,6 +40,7 @@ export async function api(path,params,env,ctx) {
     const selected=sub==='recent'?events.filter(e=>e.date>=dayOf(Date.now()-6*DAY)):events;
     return {...info,today,stats,events:params.has('date')?selected.filter(e=>e.date===params.get('date')):selected};
   }
+  if(kind==='platform-status')return platformStatus(env,ctx);
   if(kind==='price-history')return priceHistory(env,ctx,params.get('model'));
   if(kind==='leaderboard') return leaderboard(env,ctx);
   if(kind==='free-tokens') return {offers,exchange:await exchange(env,ctx)};

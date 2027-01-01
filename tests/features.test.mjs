@@ -11,6 +11,7 @@ import { summarize } from '../calendar.js';
 import archive from '../data/resets.json' with {type:'json'};
 import { weekOf } from '../lib/time.js';
 import {parseFeed} from '../service/sources.js';
+import { normalizeStatus, publicSummary, platforms } from '../lib/platforms.js';
 import { recommend } from '../lib/advisor.js';
 import {price as matchPrice} from '../service/rank.js';
 
@@ -162,4 +163,28 @@ test('model recommendations enforce workload budgets, actual task coverage and u
   assert.equal(recommend(models,{...o,task:'reasoning',budget:5}).length,0);
   assert.equal(recommend(models,{...o,budget:7})[0].provider,'second');
   assert.equal(recommend(models,{...o,input:0,output:0}).length,0);
+});
+
+test('status normalization isolates Copilot and Gemini and uses official incident times',()=>{
+  const site=id=>platforms.find(s=>s.id===id);
+  const data={status:{indicator:'major'},components:[{name:'Copilot',status:'operational'},{name:'Actions',status:'major_outage'}]};
+  const record={id:'incident',created_at:'2027-01-01T12:00Z',name:'Actions issue',status:'resolved',
+    resolved_at:'2027-01-01T11:00Z',incident_updates:[{display_at:'2027-01-01T10:45Z'}]};
+  const github=normalizeStatus(site('github'),data,{incidents:[record]});
+  assert.equal(github.state,'normal');
+  assert.equal(github.records.length,0);
+  const openai=normalizeStatus(site('openai'),null,{incidents:[record]});
+  assert.equal(openai.state,'unknown');
+  assert.equal(openai.records[0].end-openai.records[0].start,900000);
+  const active={...record,id:'live',status:'monitoring',resolved_at:null};
+  const issue=normalizeStatus(site('claude'),{status:{indicator:'none'},incidents:[active]},{incidents:[active,record]});
+  assert.equal(issue.state,'disruption');
+  assert.equal(issue.records.length,2);
+  assert.equal(issue.records[0].state,'monitoring');
+  const g={id:'g',begin:'2026-12-01T01:30Z',service_name:'Cloud Run',external_desc:'Server errors'};
+  assert.equal(normalizeStatus(site('google'),null,[g]).state,'unreported');
+  assert.equal(normalizeStatus(site('google'),null,[{...g,service_name:'Vertex AI'}]).state,'disruption');
+  assert.throws(()=>normalizeStatus(site('google'),null,{}));
+  assert.throws(()=>publicSummary('DeepSeek <script>All systems operational</script>'));
+  assert.equal(publicSummary('DeepSeek · Everything is running smoothly').status.indicator,'none');
 });
