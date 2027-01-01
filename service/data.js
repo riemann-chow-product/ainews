@@ -5,6 +5,8 @@ import { storeArchive } from './archive.js';
 import { parseFeed } from './sources.js';
 import { fetchExchange } from './exchange.js';
 import quote from '../data/exchange.json' with {type:'json'};
+import { priceSeries, ratesFor, utcDay } from '../lib/rates.js';
+import sampleRates from '../data/price-history.json' with {type:'json'};
 import { refreshRanking } from './rank.js';
 import seed from '../data/news.json' with {type:'json'};
 import archive from '../data/resets.json' with {type:'json'};
@@ -130,7 +132,45 @@ export async function exchange(env,ctx) {
 }
 
 export async function leaderboard(env,ctx) {
-  const row=await single(env,ctx,'ranks',12*60*minute,async()=>({data:await refreshRanking()}));
+  const row=await single(env,ctx,'ranks',12*60*minute,async()=>{
+    const data=await refreshRanking();
+    await recentRates(env,ctx,data.models);
+    return {data};
+  });
   const data=row?.checked ? JSON.parse(row.payload) : ranking;
   return {...data,checkedAt:row?.checked||null,stale:!!row?.problem};
+}
+
+// Keep one real observation per UTC day in the existing cache. The lease
+// prevents visitors and background refreshes from racing to replace history.
+async function recentRates(env,ctx,liveModels){
+  return single(env,ctx,'model-prices',6*60*minute,async(_,old)=>{
+    let rates;
+    if(liveModels)rates=ratesFor(liveModels);
+    else {
+      const rank=await env.DB.prepare("SELECT payload FROM feed_cache WHERE source='ranks' AND checked>0").first();
+      const models=rank?JSON.parse(rank.payload).models:[];
+      const response=await fetch(ranking.pricingSource,{signal:AbortSignal.timeout(13000)});
+      if(!response.ok)throw Error('Prices HTTP '+response.status);
+      rates=ratesFor([...ranking.models,...models],await response.json());
+    }
+    if(!Object.keys(rates).length)throw Error('No verified model prices');
+    const day=utcDay(Date.now());
+    const previous=old?.checked?JSON.parse(old.payload):[];
+    const data=previous.filter(row=>row.day!==day).slice(-179);
+    data.push({day,rates});
+    while(data.length>1&&JSON.stringify(data).length>600000)data.splice(0,10);
+    return {data};
+  },!!liveModels);
+}
+
+export async function priceHistory(env,ctx,id){
+  const row=await recentRates(env,ctx);
+  const samples=row?.checked?JSON.parse(row.payload):[];
+  const initial={day:ranking.asOf,rates:ratesFor(ranking.models)};
+  const latest=samples.at(-1)||initial;
+  const response={source:ranking.pricingSource,unit:'USD/1M',day:latest.day,checkedAt:row?.checked||null,stale:!row?.checked||!!row.problem};
+  if(!id)return {...response,rates:latest.rates};
+  const history=priceSeries([...sampleRates,initial,...samples],id);
+  return history.length?{...response,model:id,history}:null;
 }

@@ -2,6 +2,8 @@ import { $, get, put, file, url, t, toast, api, serviceURL, e, modal, icon, copy
 import { productById } from '../lib/resets.js';
 import { alertEvents, alertID, alertLabel } from '../lib/alerts.js';
 import { DAY, stamp } from '../lib/time.js';
+import { changedRates } from '../lib/rates.js';
+import { price } from '../lib/cost.js';
 import { offerDue } from '../lib/credit-alerts.js';
 import { selection } from '../lib/state.js';
 
@@ -99,10 +101,12 @@ export function startAlerts(){
     running=true;last=Date.now();
     try{
       const ids=Object.keys(get('reset-alerts',{})).filter(id=>Object.hasOwn(productById,id));
-      await Promise.allSettled(ids.map(async id=>{
+      const checks=ids.map(async id=>{
         const result=await api('/api/v1/'+productById[id].route+'s',14000);
         if(!result.stale&&result.product===id)observeReset(id,result.events);
-      }));
+      });
+      if(Object.keys(get('price-alerts',{})).length)checks.push(checkPrices());
+      await Promise.allSettled(checks);
     }finally{running=false;}
   }
   window.addEventListener('online',poll);
@@ -135,4 +139,17 @@ export function scheduleOffers(){
   checkOffers();
   setInterval(()=>checkOffers(),60000);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkOffers();});
+}
+
+async function checkPrices(){
+  const latest=await api('/api/v1/price-history');
+  const watches=get('price-alerts',{});
+  const changes=changedRates(watches,latest);
+  if(!changes.length)return;
+  for(const {id,prior,pair} of changes)watches[id]={name:prior.name,pair,time:latest.checkedAt};
+  if(!put('price-alerts',watches))return;
+  for(const {id,prior,pair} of changes){
+    const delta=pair.map((v,i)=>v===prior.pair[i]?'':(i?t('输出 ','Output '):t('输入 ','Input '))+price(prior.pair[i])+' → '+price(v)).filter(Boolean).join(' · ');
+    void notifyReader('price-'+id,prior.name+' · '+t('价格变动','Price change'),delta+' / 1M',url('leaderboard',{prices:id}));
+  }
 }

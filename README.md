@@ -68,3 +68,9 @@ For a fork, update the frontend URLs in `lib/routes.js`, the trusted Pages origi
 ### Reset subscriptions
 
 Use the bell on a reset calendar for device alerts while AINEWS is open. Browser notification access is requested only after the user enables the feature. Unsupported or denied permission falls back to the in-page notice. The site does not receive an email address or a chat identifier. To receive updates while the page is closed, subscribe to `/feed/resets/{id}.xml` on the public service with a reader such as [Blogtrottr](https://blogtrottr.com/) or [RustRssBot](https://github.com/iovxw/rssbot). Confirm and manage delivery in the reader. Supported feed IDs are `codex`, `antigravity`, `claude`, `grok` and `minimax`. Events are public observations, never checks of the visitor's own account.
+
+### Model prices
+
+The price view and individual model dialogs compare observed USD rates per million tokens, keyed by exact provider and model ID. The [Models.dev](https://models.dev/) samples are covered by the [included MIT license](data/MODELS-DEV-LICENSE). Each historical import records its upstream commit. To inspect a date, use `python3 scripts/sample-prices.py 2026-12-15` with Python 3.11 or newer and curl. The tool only reads the matching data entries from the public archive.
+
+`GET /api/v1/price-history` returns the latest prices. Pass `?model=deepseek%2Fdeepseek-v4-pro` for dated observations. A read may refresh the shared cache in the background at most once every six hours after a successful check. AINEWS keeps up to 180 UTC daily samples in addition to the historical import. Missing observations are never treated as a zero rate. Local notification preferences stay in the browser. Credit reminders can also be exported as one-time calendar files.
