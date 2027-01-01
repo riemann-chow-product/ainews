@@ -111,6 +111,7 @@ steps('[data-menu],[data-switch-theme],[data-close],[data-mode],[data-language],
   if(a.language&&put('language',a.language))location.reload();
 });
 document.addEventListener('change',ev=>{
+  if(ev.target.matches('[data-news-lang]')&&put(english?'translate-en':'translate-zh',ev.target.value==='auto'))location.reload();
   if(ev.target.matches('[data-font]')){put('font',ev.target.value);appearance();}
 });
 document.addEventListener('click',ev=>{

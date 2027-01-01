@@ -14,6 +14,8 @@ export function preferences(content=false) {
     </div>
     <label class="pref-line"><span>Aa　${t('字体','Font')}</span>
       <select data-font>${fonts.map(([key,label])=>option(key,label,get('font','normal'))).join('')}</select></label>
+    <label class="pref-line"><span>${t('资讯语言','Reading language')}</span>
+      <select data-news-lang>${option('auto',t('优先中文','Prefer English'),get(english?'translate-en':'translate-zh',!english)?'auto':'source')}${option('source',t('保留原文','Original'),get(english?'translate-en':'translate-zh',!english)?'auto':'source')}</select></label>
     <div class="pref-line"><span>${t('语言','Language')}</span><div class="segment">
       <button data-language="zh" aria-pressed="${!english}">中文</button>
       <button data-language="en" aria-pressed="${english}">English</button></div></div>
@@ -143,6 +145,7 @@ function prose() {
       [t('本机数据','On this device'),t('浏览偏好、收藏、已读、关注、模型星标、提示词常用、领取记录和回执保存在浏览器中。提示词里填入的文字不上传。分享链接可能包含你正在使用的搜索词和筛选条件。','Preferences, bookmarks, reading state, follows, models, prompts, claim dates and receipts are stored in the browser. Prompt inputs stay in the current page. Shared URLs may contain active filters and search terms.')],
       [t('登录同步','Account sync'),t('点击登录同步后，在独立窗口使用 ChatGPT 登录。确认同步会将条目标识、修改时间和状态与服务端合并，每个账户保留最近 4,000 条变更。同步服务按站点用户标识隔离数据。清除本机记录不会删除云端记录。','Confirm sync in a ChatGPT sign-in window to merge item identifiers, timestamps and status. Up to 4,000 changes are stored under the Site-specific user ID. Clearing this device leaves cloud data intact.')],
       [t('反馈','Feedback'),t('反馈内容和自选联系方式由本站后端私下保存，用于核查问题。浏览器只保存回执。服务采用短期轮换的请求标识控制提交频率。需要删除反馈时请提供回执编号。','Messages and optional contact details are stored privately to investigate reports. Only receipts are kept in the browser. Short-lived request identifiers limit submissions. Include the receipt when requesting removal.')],
+      [t('资讯翻译','Reading translations'),t('中文界面优先采用站内中文译文和设备已安装的翻译语言包。可随时切回原文。未覆盖的内容保留原文，浏览器可能提示下载语言包。译文可能有误，请以发布者原文为准。','Published translations and installed language packs run alongside original text. You can switch back at any time. Some languages may require a download. Verify translations with the publisher.')],
       [t('外部请求','Network requests'),t('页面由 GitHub Pages 提供，数据和同步由 Sites 后端提供。监控页可能读取 X 头像，后端故障时可直接查询 Tooloy。恢复旧收藏时，浏览器按文章编号向公开存档查询摘要。访问发布者或服务商网站受其隐私政策约束。','GitHub Pages hosts the site. Sites handles data and sync. Trackers can load a public X avatar and use Tooloy as an outage fallback. Older bookmarks are retrieved by their public article IDs. Publisher and provider links are subject to their own policies.')]
     ],
     terms:[

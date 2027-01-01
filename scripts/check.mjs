@@ -11,6 +11,7 @@ import {timeline,historicalNotes} from '../lib/milestones.js';
 import {promptCatalog} from '../lib/prompts.js';
 import {cleanURL} from '../lib/news.js';
 import {isDate} from '../lib/time.js';
+import chinese from '../data/news-zh.json' with {type:'json'};
 import news from '../data/news.json' with {type:'json'};
 import events from '../data/resets.json' with {type:'json'};
 import offers from '../data/offers.json' with {type:'json'};
@@ -53,6 +54,11 @@ for(const product of products) {
 }
 const unique=arr=>assert.equal(new Set(arr.map(r=>r.id)).size,arr.length);
 for(const list of [news.items,sources,topics,promptCatalog,offers,ranking.axes])unique(list);
+for(const [key,text] of Object.entries(chinese)){
+  assert.match(key,/^[a-z0-9]{1,7}-[a-z0-9]{1,7}$/);
+  assert.equal(typeof text,'string');
+  assert.ok(text.trim()&&!text.includes('<'));
+}
 for(const item of news.items) {
   assert(isDate(item.day)&&Object.hasOwn(sourcesById,item.source)&&cleanURL(item.url),item.id);
   assert(item.tags.every(k=>Object.hasOwn(topicsById,k)));

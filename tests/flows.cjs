@@ -151,10 +151,13 @@ async function exercise(browser,phone){
     await click('[data-bookmark]');await q('.nothing').waitFor();
     pass('filter, search, article details, reading state, bookmark, Markdown export');
     if(mock){
+      // Exercise the download-required path even when a translation has since been published.
+      await context.route('**/data/news-zh.json',r=>r.fulfill({json:{}}));
       const source=require('../data/news.json').items.find(row=>/^[a-zA-Z]+ [A-Za-z]/.test(row.title)&&!/[\u4e00-\u9fff]/.test(row.title));
       await goto('items/?id='+source.id);await click('[data-translate]');
       await p.waitForFunction(()=>document.querySelector('h1').textContent.startsWith('模拟翻译 '));
       await click('[data-translate]');assert.equal(await text('h1'),source.title);
+      await context.unroute('**/data/news-zh.json');
       pass('local browser translator adapter and restore original');
     }
     await goto('hot/');assert((await p.locator('.hot-card').count())>0);

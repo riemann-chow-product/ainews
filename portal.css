@@ -801,3 +801,13 @@ tbody tr:hover td { background-color:color-mix(in srgb,var(--accent) 4%,var(--su
   .mobile-actions > :is(button,a) { min-width:38px; min-height:44px; display:grid; place-content:center; }
   .reading-tools { justify-content:space-between; }
 }
+
+[data-translated] { text-autospace:normal; }
+.translate-controls [data-pack] { font-size:13px; color:var(--quiet); }
+@container feed (max-width:700px) {
+  .reading-tools { gap:0 8px; }
+  .reading-tools .translate-controls { gap:5px; }
+  .reading-tools .translate-controls .muted-link { min-height:40px; }
+  .reading-tools .translate-controls [data-pack] { font-size:0; width:28px; justify-content:center; }
+  .reading-tools .translate-controls [data-translate] { gap:3px; }
+}

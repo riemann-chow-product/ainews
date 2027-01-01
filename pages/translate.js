@@ -1,111 +1,128 @@
-import { $, $$, t, english, toast, icon } from '../lib/ui.js';
+import { $, $$, t, english, get, put, icon, seed } from '../lib/ui.js';
+import { itemKey } from '../lib/news.js';
 
-// Use a browser-supplied language pack only after the reader explicitly requests it.
-// Do not send any article, query, draft or account data to a translation service.
-const languages = english ? {sourceLanguage:'zh',targetLanguage:'en'} : {sourceLanguage:'en',targetLanguage:'zh'};
-const selectors = [
-  '.news-card h3 a', '.news-card .summary', '.hot-content h2 a', '.reading-page h1',
-  '.article-summary:not(.quiet)', '.lead-story p', '.item-line a', '.issue-item h4 a',
-  '.issue-item p', '.issue-highlights a', '.historical h3'
+// Only translate publisher text. Keep original records intact for attribution,
+// exports, bookmark resolution and switching back without another fetch.
+const pair=english?{sourceLanguage:'zh',targetLanguage:'en'}:{sourceLanguage:'en',targetLanguage:'zh'};
+const preference='translate-'+pair.targetLanguage;
+const selectors=[
+  '.news-card h3 a','.news-card .summary','.hot-content h2 a','.reading-page h1',
+  '.article-summary:not(.quiet)','.lead-story p','.item-line a','.issue-item h4 a',
+  '.issue-item p','.issue-highlights a','.historical h3','.mini-hot strong',
+  '.periods-list a > span','[data-localize]'
 ].join(',');
-const isSource = text => english ? /[\u4e00-\u9fff]/.test(text)
-  : /[A-Za-z]{3,}\s+[A-Za-z]/.test(text)&&!/[\u4e00-\u9fff]/.test(text);
-const offered = t('翻译成中文','Translate to English');
-const restored = t('查看原文','Show original');
-
-export async function offerTranslations() {
-  if(!globalThis.Translator?.availability||!globalThis.Translator?.create)return;
-  const anchor=$('.reading-page .meta, .issue .meta, #view > .heading, .feed-tools');
-  if(!anchor)return;
+const isSource=text=>english?/[\u4e00-\u9fff]/.test(text):
+  /[a-z]{2,}/i.test(text)&&!/[\u4e00-\u9fff]/.test(text);
+async function availability(){
+  try{return await globalThis.Translator?.availability(pair);}catch{return null;}
+}
+export async function offerTranslations(){
   const view=$('#view');
-  let status;
-  try {status=await Translator.availability(languages);}catch{return;}
-  if(!['available','downloadable','downloading'].includes(status))return;
+  const anchor=$('.reading-page .meta, .issue .meta, #view > .heading, .feed-tools, .reading-tools');
+  if(!anchor||(!view.querySelector(selectors)&&!$('#feed-list')))return;
+  const [published,status]=await Promise.all([english?{}:seed('news-zh').catch(()=>({})),availability()]);
+  const native=['available','downloadable','downloading'].includes(status)&&globalThis.Translator?.create;
+  const local=new Map(),originals=new WeakMap(),failed=new Set();
+  let active=get(preference,!english)===true,translator,working=false,version=0,loading=false;
   const box=document.createElement('div');
   box.className='translate-controls';
-  const button=document.createElement('button');
-  button.className='muted-link';
-  button.dataset.translate='';
-  const label=document.createElement('span');
-  label.textContent=offered;
-  button.innerHTML=icon('translate',17);
-  button.append(label);
-  button.setAttribute('aria-pressed','false');
-  const hint=document.createElement('small');
-  hint.className='meta';
-  hint.setAttribute('role','status');
-  const explanation=status==='available'?t('使用浏览器本机翻译','On-device translation'):
-    t('首次使用可能需要下载语言包','A language pack may download on first use');
-  hint.textContent=explanation;
-  button.title=explanation;
-  hint.classList.add('sr-only');
-  box.append(button,hint);
+  box.innerHTML='<button class="muted-link" data-translate>'+icon('translate',16)+'<span></span></button>'+
+    '<button class="muted-link" data-pack>'+icon('download',15)+t('语言包','Language pack')+'</button>'+
+    '<small class="meta sr-only" role="status"></small>';
+  const button=$('[data-translate]',box),pack=$('[data-pack]',box),hint=$('small',box);
   const tools=$('.reading-tools');
-  if(tools)tools.append(box);
-  else anchor.after(box);
-  let active=false, translator, run=0;
-  const originals=new WeakMap(),dictionary=new Map();
-  const pending=()=> $$(selectors,view).filter(node=>node.childElementCount===0&&!originals.has(node)&&isSource(node.textContent));
-  function reset() {
-    run++;active=false;label.textContent=offered;hint.classList.add('sr-only');button.title=explanation;button.setAttribute('aria-pressed','false');
-    for(const node of $$(selectors,view))if(originals.has(node)){
-      node.textContent=originals.get(node);originals.delete(node);
-    }
-    hint.textContent=explanation;
+  if(tools)tools.append(box);else anchor.after(box);
+  const nodes=()=> $$(selectors,view).filter(el=>!el.childElementCount&&(originals.has(el)||isSource(el.textContent)));
+  const lookup=src=>local.get(src)||published[itemKey(src)];
+  function show(el,source,text){
+    if(!el.isConnected||!text||el.textContent!==source)return;
+    originals.set(el,source);el.textContent=text;
+    el.dataset.translated=pair.targetLanguage;
   }
-  let busy=false;
-  async function translate() {
-    if(busy||!active||!translator)return;
-    const generation=run;
-    busy=true;
+  function preferenceChanged(value){
+    put(preference,value);
+    $$('[data-news-lang]').forEach(el=>el.value=value?'auto':'source');
+  }
+  function original(){
+    version++;active=false;
+    for(const el of nodes())if(originals.has(el)){
+      el.textContent=originals.get(el);originals.delete(el);delete el.dataset.translated;
+    }
+    preferenceChanged(false);refresh();
+  }
+  async function fill(list){
+    if(working||!translator)return;
+    const generation=version;
+    working=true;
     try{
-      let nodes=pending();
-      while(nodes.length&&active&&generation===run) {
-        for(const node of nodes){
-          if(!active||generation!==run)return;
-          if(!node.isConnected)continue;
-          const original=node.textContent;
-          hint.textContent=t('正在本机翻译…','Translating on this device…');
-          const output=dictionary.get(original)||await translator.translate(original);
-          if(!active||generation!==run)return;
-          if(!node.isConnected||node.textContent!==original)continue;
-          if(dictionary.size<600)dictionary.set(original,output);
-          originals.set(node,original);node.textContent=output;
-        }
-        nodes=pending();
+      for(const el of list){
+        if(!active||generation!==version)return;
+        if(!el.isConnected||originals.has(el))continue;
+        const source=el.textContent;
+        if(failed.has(source)||!isSource(source))continue;
+        try{
+          const text=lookup(source)||await translator.translate(source);
+          if(!text||text===source){failed.add(source);continue;}
+          local.set(source,text);
+          if(active&&generation===version)show(el,source,text);
+        }catch{failed.add(source);}
       }
-      if(active)hint.textContent=t('本机翻译 · 请以原文为准','On-device translation · Check the source');
-    }catch{
-      reset();
-      toast(t('此设备暂时无法翻译，已恢复原文。','Translation unavailable. Original text restored.'));
     }finally{
-      busy=false;
-      if(active&&generation!==run)void translate();
+      working=false;
+      if(active)refresh();
     }
   }
-  const refresh=()=>{box.hidden=!active&&!button.disabled&&!pending().length;if(active)void translate();};
+  function refresh(){
+    const all=nodes(),pending=[];
+    let any=false;
+    for(const el of all){
+      if(originals.has(el)){any=true;continue;}
+      const source=el.textContent,value=lookup(source);
+      if(value){any=true;if(active)show(el,source,value);}
+      else if(!failed.has(source))pending.push(el);
+    }
+    const translating=active&&(any||!!translator);
+    box.hidden=!all.length||(!any&&!native);
+    button.disabled=loading&&!any;
+    button.setAttribute('aria-pressed',String(translating));
+    $('span',button).textContent=translating?t('查看原文','Show original'):t('翻译成中文','Translate to English');
+    button.title=translating?t('译文仅供参考，未译内容保留原文','Translations may be incomplete. Check the original.'):
+      t('优先使用站内译文或本机翻译','Use available translations or translate on device');
+    pack.hidden=!native||!!translator||!pending.length||!any||!active;
+    pack.title=t('下载本机语言包，翻译其余内容','Download the device language pack for remaining stories');
+    pack.disabled=loading;
+    if(active&&translator&&pending.length)void fill(pending);
+  }
+  async function enable(explicit){
+    active=true;version++;
+    if(explicit)preferenceChanged(true);
+    if(native&&!translator&&!loading&&(explicit||status==='available')){
+      loading=true;
+      try{
+        hint.classList.toggle('sr-only',!explicit);
+        hint.textContent=t('准备翻译…','Preparing translation…');
+        translator=await Translator.create({...pair,monitor(m){
+          m.addEventListener('downloadprogress',ev=>{
+            hint.textContent=t('下载语言包 ','Language pack ')+Math.round(ev.loaded*100)+'%';
+          });
+        }});
+        hint.classList.add('sr-only');
+      }catch{
+        hint.textContent=t('语言包暂不可用，未译内容保留原文','Language pack unavailable. Untranslated text stays original.');
+        hint.classList.toggle('sr-only',!explicit);
+      }finally{loading=false;}
+    }
+    refresh();
+  }
+  button.onclick=()=>button.getAttribute('aria-pressed')==='true'?original():enable(true);
+  pack.onclick=()=>enable(true);
   const observer=new MutationObserver(records=>{
-    if(records.some(r=>!box.contains(r.target)&&r.addedNodes.length&&[...r.addedNodes].some(n=>n.nodeType===1)))refresh();
+    if(records.some(r=>!box.contains(r.target)&&Array.from(r.addedNodes).some(n=>n.nodeType===1)))refresh();
   });
   observer.observe(view,{childList:true,subtree:true});
-  button.onclick=async()=>{
-    if(active){reset();refresh();return;}
-    button.disabled=true;hint.classList.remove('sr-only');
-    try {
-      hint.textContent=t('准备语言包…','Preparing language pack…');
-      translator??=await Translator.create({...languages,monitor(monitor){
-        monitor.addEventListener('downloadprogress',e=>{
-          hint.textContent=t('下载语言包 ','Language pack ')+Math.round(e.loaded*100)+'%';
-        });
-      }});
-      active=true;run++;label.textContent=restored;button.title=restored;hint.classList.add('sr-only');button.setAttribute('aria-pressed','true');
-      void translate();
-    }catch{
-      hint.textContent=t('语言包不可用，稍后可重试','Language pack unavailable. Try again later.');
-    }finally{button.disabled=false;}
-  };
   refresh();
+  if(active&&status==='available')void enable(false);
   window.addEventListener('pagehide',event=>{
-    if(!event.persisted){observer.disconnect();translator?.destroy?.();}
+    if(!event.persisted){version++;observer.disconnect();translator?.destroy?.();}
   });
 }
