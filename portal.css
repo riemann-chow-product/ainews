@@ -840,3 +840,16 @@ tbody tr:hover td { background-color:color-mix(in srgb,var(--accent) 4%,var(--su
 @container feed (min-width:1040px) {
   #feed-list:not(.compact) .coverage-links { grid-column:2/-1; }
 }
+
+.insight-panel { padding:clamp(16px,2vw,26px); margin-block:22px; }
+.insight-panel h2,.brief-context summary { color:var(--accent); font-weight:600; font-size:15px; }
+.brief-context summary { display:inline-flex; align-items:center; gap:4px; min-height:36px; }
+.insight { display:grid; gap:7px; margin:15px 0; }
+.insight dt { font-size:14px; font-weight:600; color:var(--ink); }
+.insight dd,.insight .article-summary { color:var(--secondary); font-size:var(--read-size); line-height:1.8; margin:0; font-weight:400; }
+.insight dd+dt { margin-top:6px; }
+.insight-note { display:block; font-size:13px; line-height:1.6; color:var(--quiet); }
+@container workspace (min-width:920px){
+ .insight-panel .insight { grid-template-columns:max-content minmax(0,1fr); gap:14px 18px; }
+ .insight-panel .insight dt { margin:0; padding-top:4px; }
+}
