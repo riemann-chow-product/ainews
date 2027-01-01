@@ -12,6 +12,7 @@
   --well: #f2f5fa;
   --inset: #f4f6fa;
   --raised: #fff;
+  --brand: #4167e9;
   --accent: #365bd8;
   --active: #ecf1ff;
   --ok: #107957;
@@ -39,6 +40,7 @@
   --well: #232e42;
   --inset: #222c3e;
   --raised: #303f58;
+  --brand: #92acff;
   --accent: #9bb4ff;
   --active: #283b63;
   --ok: #7adfbc;
@@ -91,7 +93,7 @@ time, dd, .latest p, #month, #totals, .day, .receipt, #refresh { font-variant-nu
   display: flex; align-items: center; gap: 10px; height: 40px; padding-left: 14px; flex: none; margin-bottom: 8px;
 }
 .wordmark { flex-shrink: 1; min-width: 0; height: auto; }
-[data-theme="dark"] .wordmark .initials { fill: #92acff; }
+.wordmark .initials { fill: var(--brand); }
 .wordmark .news { fill: currentColor; }
 @media (forced-colors: active) {
   .logo .wordmark path { fill: LinkText; }
@@ -106,6 +108,11 @@ time, dd, .latest p, #month, #totals, .day, .receipt, #refresh { font-variant-nu
 .sidebar nav a + a, .secondary-links button { margin-top: 3px; }
 .sidebar nav a[aria-current], .actions a[aria-current] { color: var(--accent); font-weight: 600; background: var(--active); }
 .sidebar a[aria-current] svg { stroke-width: 2; }
+.sidebar nav a[aria-current] > span, .dock a[aria-current] > span { position: relative; }
+.sidebar nav a[aria-current] > span::after, .dock a[aria-current] > span::after {
+  content: ""; position: absolute; right: -3px; top: -1px;
+  width: 5px; height: 5px; border-radius: 50%; background: var(--brand); box-shadow: 0 0 0 2px var(--active);
+}
 .sidebar-footer { padding-top: 12px; }
 .actions { display: flex; align-items: center; gap: 3px; border-top-width: 1px; margin-top: 15px; padding-top: 14px; }
 .actions > * { height: 40px; }
@@ -132,7 +139,7 @@ h1 { font-size: 28px; font-weight: 680; line-height: 1.38; letter-spacing: -.02e
   height: 44px; font-size: 15px; font-weight: 500; color: var(--secondary); white-space: nowrap; outline-offset: -2px;
 }
 .tabs a[aria-current] { color: var(--accent); font-weight: 600; }
-.tabs a[aria-current]::after { content: ""; position: absolute; inset: auto 0 0; height: 3px; background: currentColor; border-radius: 4px; }
+.tabs a[aria-current]::after { content: ""; position: absolute; inset: auto 0 0; height: 3px; background: var(--brand); clip-path: polygon(2px 0,100% 0,calc(100% - 2px) 100%,0 100%); }
 summary svg { transition: transform .18s; }
 details[open] > summary svg { transform: rotate(90deg); }
 dt { font-size: 13px; color: var(--quiet); }
@@ -206,7 +213,7 @@ button.return { width: auto; font-size: 13px; font-weight: 500; color: var(--acc
 }
 .day.outside { opacity: .42; }
 .day[aria-current] .day-num { color: var(--accent); background: var(--active); font-weight: 650; }
-.day[aria-selected="true"] .day-num { color: #fff; background: #4165e7; font-weight: 650; }
+.day[aria-selected="true"] .day-num { color: #fff; background: var(--brand); font-weight: 650; }
 [data-theme="dark"] .day[aria-selected="true"] .day-num { background: var(--accent); color: var(--bg); }
 .markers { position: absolute; top: calc(50% + 18px); display: flex; gap: 4px; align-items: center; }
 .reset { --tone: var(--ok); --mark: var(--green-dot); }
