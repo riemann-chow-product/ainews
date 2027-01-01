@@ -404,3 +404,25 @@ test('20','Dated historical rates, one notification per change and removal',asyn
   await p.setViewportSize({width:320,height:700});
   assert(await get('#modal').evaluate(el=>el.scrollWidth<=el.clientWidth+1));
 });
+
+test('21','Task profiles, cost limits, rankings and price details',async({p,c,get,open,fits})=>{
+  await open('leaderboard/');
+  await get('.finder-link').click();
+  await get('.advisor-row').waitFor();
+  await get('[data-task=writing]').click();
+  assert.match(await get('.advisor-row').innerText(),/创意写作 #/);
+  await get('[data-task=reasoning]').click();
+  assert.match(await get('.advisor-row').innerText(),/数学 #.*高难度问题 #/);
+  await get('input[name=budget]').fill('0.000001');
+  assert.equal(await p.locator('.advisor-row').count(),0);
+  assert.match(await get('.advisor-results').innerText(),/最低/);
+  await get('input[name=budget]').fill('25');
+  await get('select[name=priority]').selectOption('cost');
+  const costs=await p.locator('.advisor-cost strong').evaluateAll(nodes=>nodes.map(x=>Number(x.innerText.slice(1))));
+  assert(costs.length>1&&costs.every((x,i)=>x<=25&&(!i||x>=costs[i-1])));
+  assert.match(p.url(),/task=reasoning/);
+  await p.reload();await get('.advisor-row').waitFor();
+  assert.equal(await get('[data-task=reasoning]').getAttribute('aria-pressed'),'true');
+  await p.setViewportSize({width:320,height:720});await fits();
+  await get('[data-result]').click();await get('.rate-chart').waitFor();
+});

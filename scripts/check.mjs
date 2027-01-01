@@ -15,6 +15,8 @@ import chinese from '../data/news-zh.json' with {type:'json'};
 import news from '../data/news.json' with {type:'json'};
 import events from '../data/resets.json' with {type:'json'};
 import offers from '../data/offers.json' with {type:'json'};
+import tasks from '../data/task-ranks.json' with {type:'json'};
+import { auxiliaryAxes } from '../lib/advisor.js';
 import ranking from '../data/leaderboard.json' with {type:'json'};
 import {build} from 'esbuild';
 
@@ -74,6 +76,7 @@ for(const offer of offers){
   if(offer.usd!==null)assert(offer.conversion&&Number.isFinite(offer.usd)&&offer.usd>=0);
   if(offer.resetUtc)assert(/^([01]\d|2[0-3]):[0-5]\d$/.test(offer.resetUtc));
 }
+for(const key of auxiliaryAxes)assert(Object.values(tasks.tasks).filter(v=>v[key]>0).length>10);
 for(const axis of ranking.axes)assert(ranking.models.filter(m=>m.scores[axis.id]).length>=50);
 assert.equal(pagesURL,projectURL);
 assert((await file('agent/SKILL.md')).includes(serviceURL+'/api/mcp'));

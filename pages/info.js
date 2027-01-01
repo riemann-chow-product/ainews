@@ -41,7 +41,7 @@ function more() {
       </div>
       <div>
         <h2>${t('工具','Tools')}</h2>
-        <section class="linked-list paper"><button class="btn wide" data-jump>${icon('search',16)}${t('全站搜索','Quick search')}</button>${[16,15,7,17,8,9,4,10].map(byIndex).join('')}${entry('search','search',t('搜索全部动态','Search all news'))}</section>
+        <section class="linked-list paper"><button class="btn wide" data-jump>${icon('search',16)}${t('全站搜索','Quick search')}</button>${[16,15,7,17,18,8,9,4,10].map(byIndex).join('')}${entry('search','search',t('搜索全部动态','Search all news'))}</section>
       </div>
       <div class="device">
         <h2>${t('本机记录','This device')}</h2>
