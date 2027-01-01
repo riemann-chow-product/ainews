@@ -64,3 +64,7 @@ The layout suite uses the bundled archive, a fixed Beijing date and twelve scree
 3. To refresh the public seed files, run `npm run seed` with network access. Use `npm run seed -- --news-only` for news alone. Inspect sources and licenses before committing data updates. Keep credentials and hosted project control files out of this repository.
 
 For a fork, update the frontend URLs in `lib/routes.js`, the trusted Pages origin and project path in `service/reader.js` and the links in `agent/SKILL.md`. Use a fresh database and a host that authenticates identity headers.
+
+### Reset subscriptions
+
+Use the bell on a reset calendar for device alerts while AINEWS is open. Browser notification access is requested only after the user enables the feature. Unsupported or denied permission falls back to the in-page notice. The site does not receive an email address or a chat identifier. To receive updates while the page is closed, subscribe to `/feed/resets/{id}.xml` on the public service with a reader such as [Blogtrottr](https://blogtrottr.com/) or [RustRssBot](https://github.com/iovxw/rssbot). Confirm and manage delivery in the reader. Supported feed IDs are `codex`, `antigravity`, `claude`, `grok` and `minimax`. Events are public observations, never checks of the visitor's own account.

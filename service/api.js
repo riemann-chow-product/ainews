@@ -1,6 +1,7 @@
 import { sources, sourcesById, topics } from '../lib/catalog.js';
 import { filterNews, digest, stories, storyArchive } from '../lib/news.js';
 import { dayOf, periodOf, DAY } from '../lib/time.js';
+import { alertEvents, alertID, alertLabel } from '../lib/alerts.js';
 import { productById, upcomingEvent } from '../lib/resets.js';
 import { timeline } from '../lib/milestones.js';
 import { summarize } from '../calendar.js';
@@ -15,8 +16,8 @@ const description={featured:'精选',all:'全部 AI 动态',hot:'热点榜',dail
 const safe = s=>String(s).replace(/[<>&"']/g, c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&apos;'}[c]));
 const apiList=['featured','all','hot','items','stories','daily','weekly','monthly','topics','leaderboard','free-tokens','sources','codex-resets','claude-resets','antigravity-resets','grok-bot-resets','minimax-resets','hot-topics','selected',...Object.keys(periods)];
 const named = row=>({...row,publisher:sourcesById[row.source]?.name,page:pagesURL+'items/?id='+row.id});
-export function feedXML(channel,rows) {
-  const title='AINEWS · '+description[channel];
+export function feedXML(channel,rows,name=description[channel]) {
+  const title='AINEWS · '+safe(name);
   const list=rows.map(row=>`<item><title>${safe(row.title)}</title><link>${safe(row.link)}</link><guid isPermaLink="false">${safe(row.id)}</guid><pubDate>${new Date(row.time).toUTCString()}</pubDate><description>${safe(row.text)}</description></item>`).join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>${title}</title><link>${pagesURL}${channel}/</link><description>AI 新闻、模型和工具进展</description><language>zh-CN</language><ttl>20</ttl>${list}</channel></rss>`;
 }
@@ -194,4 +195,22 @@ export async function mcp(req,env,ctx) {
     const data=await call(name,args,env,ctx);
     return reply({result:{content:[{type:'text',text:JSON.stringify(data)}]}});
   }catch{return reply({result:{isError:true,content:[{type:'text',text:'Record not available. Check the query and retry later.'}]}});}
+}
+
+export async function resetFeed(id,env,ctx){
+  if(!Object.hasOwn(productById,id))return null;
+  const product=productById[id];
+  const {events}=await monitor(id,env,ctx);
+  const rows=alertEvents(events).map(row=>{
+    const posted=row.sources?.find(s=>/^\d{4}-\d\d-\d\d \d\d:\d\d$/.test(s.posted))?.posted;
+    const when=(row.kind==='forecast'&&posted?posted:row.date+' '+(row.time||'00:00')).replace(' ','T');
+    return {
+      id:id+'-'+alertID(row),
+      title:product.name+' · '+alertLabel(row)+' · '+row.date,
+      link:pagesURL+product.route+'/?date='+row.date,
+      time:Math.min(Date.parse(when+':00+08:00'),Date.parse(row.date+'T'+(row.time||'00:00')+':00+08:00')),
+      text:[row.undated?'尚未公布到账时间':row.date+' '+(row.time||'')+' GMT+8',row.scope,row.note].filter(Boolean).join(' · ')
+    };
+  }).sort((a,b)=>b.time-a.time);
+  return feedXML(product.route,rows,product.name+' 额度更新');
 }

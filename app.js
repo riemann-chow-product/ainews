@@ -9,6 +9,7 @@ import { offersPage } from './pages/offers.js';
 import { promptsPage } from './pages/prompts.js';
 import { infoPage, preferences } from './pages/info.js';
 
+import { startAlerts } from './pages/alerts.js';
 import { quickSearch } from './pages/quick-search.js';
 import { setupNavigation } from './pages/navigation.js';
 
@@ -155,6 +156,7 @@ async function start() {
     ['foryou','brief','featured','all','hot','daily','weekly','monthly','items','stories','story','topic','topics','starred','search','sources'].includes(page)?newsPage:
     page==='leaderboard'?rankingPage:page==='free-tokens'?offersPage:
     ['prompt','prompts'].includes(page)?promptsPage:infoPage;
+  startAlerts();
   try {await render();}
   catch(err) {
     console.error('Unable to open view',err);

@@ -904,3 +904,21 @@ tbody tr:hover td { background-color:color-mix(in srgb,var(--accent) 4%,var(--su
   .issue-cover aside { padding:14px; }
   .issue-mix { display:none; }
 }
+
+@keyframes spin { to { transform:rotate(1turn); } }
+[data-reset-alerts][aria-pressed=true],.alert-dialog [aria-pressed=true] { color:var(--accent); background:var(--active); }
+.alert-dialog .subscription-options { border-top:1px solid var(--line); margin-top:8px; padding-top:18px; }
+.alert-dialog .subscription-options :is(button,a) { color:var(--accent); padding:9px 0; font-size:14px; }
+.alert-dialog p { font-size:15px; line-height:1.75; }
+.alert-dialog input { width:100%; font-size:14px; border-radius:9px; padding:9px; }
+@media(width<700px){
+  .checked { gap:2px; }
+  #refresh { font-size:12px; gap:5px; }
+  .reset-heading { gap:4px; }
+  .checked .round { width:32px; height:40px; }
+  .reset-heading h1 { white-space:nowrap; }
+}
+@media(width<400px){
+  .checked #refresh span { max-width:82px; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+  html:lang(en) .checked #refresh span { display:none; }
+}

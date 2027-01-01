@@ -28,7 +28,7 @@ assert.equal(hash(expected.outputFiles[0].contents),checksums.get('assets/app.js
 assert.equal((await file('assets/wordmark.svg')).trim(),wordmark,'Run npm run build to refresh the wordmark');
 assert.deepEqual(JSON.parse(await file('openapi-v1.json')),openAPI);
 assert.equal(await file('llms.txt'),agentGuide);
-const runtime=[...required,...products.map(p=>'assets/products/'+p.id+'.svg'),'llms.txt','openapi-v1.json','mark.svg','agent/SKILL.md',...(await readdir('data')).filter(name=>name.endsWith('.json')).map(name=>'data/'+name)];
+const runtime=[...required,'notify.js',...products.map(p=>'assets/products/'+p.id+'.svg'),'llms.txt','openapi-v1.json','mark.svg','agent/SKILL.md',...(await readdir('data')).filter(name=>name.endsWith('.json')).map(name=>'data/'+name)];
 for(const asset of runtime){
   const text=await file(asset);
   assert.doesNotMatch(text,/aihot\.news/i,asset+' must not depend on the reference host');

@@ -164,3 +164,21 @@ test('UTC signals convert to Beijing dates and upcoming grants are not counted y
   assert.equal(rows[0].time,'01:30');
   assert.equal(rows[1].kind,'forecast');
 });
+
+test('Reset RSS has dated Pages links, scoped event IDs and a bounded product list',async t=>{
+  t.mock.method(globalThis,'fetch',async()=>new Response('offline',{status:503}));
+  const {call,drain}=environment(t);
+  for(const id of ['codex','claude','antigravity','minimax','grok']){
+    const res=await call('/feed/resets/'+id+'.xml');
+    assert.equal(res.status,200);
+    assert.match(res.headers.get('content-type'),/rss\+xml/);
+    const xml=await res.text();
+    assert.match(xml,/<rss version="2.0">/);
+    assert(xml.includes('github.io/ainews/'+(id==='grok'?'grok-bot':id)+'-reset/?date='));
+    const keys=[...xml.matchAll(/<guid[^>]*>([^<]+)<\/guid>/g)].map(x=>x[1]);
+    assert(keys.length>0&&keys.every(key=>key.startsWith(id+'-')));
+    assert.equal(new Set(keys).size,keys.length);
+  }
+  assert.equal((await call('/feed/resets/other.xml')).status,404);
+  await drain();
+});

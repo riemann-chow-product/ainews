@@ -1,4 +1,5 @@
 import { $, $$, e, t, english, title, url, page, icon, mount, external, params, stateURL, shareButton, tabbar, reduced, api, seed, toast, file } from '../lib/ui.js';
+import { resetAlerts, observeReset } from './alerts.js';
 import { swipe } from '../lib/swipe.js';
 import { shareData } from '../lib/share.js';
 import { dayOf, stamp, isDate, weekday } from '../lib/time.js';
@@ -27,6 +28,7 @@ function layout() {
       <div class="checked">
         <span>${t('北京时间','GMT+8')}</span>
         <button id="refresh" title="${t('刷新重置数据','Refresh data')}"><span></span>${icon('refresh',15)}</button>
+        <button class="round" data-reset-alerts title="${t('重置提醒','Reset alerts')}" aria-label="${t('重置提醒','Reset alerts')}">${icon('bell',18)}</button>
       </div>${shareButton()}
     </header>
     <div class="product-tabs">
@@ -203,6 +205,7 @@ function render(data) {
     [t('间隔中位数','Median gap'),stats.median?Number(stats.median):'—',stats.median?t('天','days'):''],
     [t('上次自动重置','Last reset'),stats.latest?stats.latest.slice(5).replace('-','/'):'—','']];
   $('#stats').innerHTML=summaries.map(([key,value,suffix])=>`<div><dt>${key}</dt><dd>${value}${suffix?`<small> ${suffix}</small>`:''}</dd></div>`).join('');
+  if(sourceState==='online')observeReset(product.id,records);
   setStatus();renderCalendar();
   for(const selector of expanded) {const target=$(selector);if(target)target.open=true;}
   if(focus)$('#days [aria-selected=true]').focus({preventScroll:true});
@@ -242,6 +245,7 @@ export async function resetPage() {
   try {archive=await seed('resets');}catch{}
   if(archive) render({events:combineEvents(product.id,archive.entries[product.id]),checkedAt:archive.checkedAt,state:'loading'});
   else {const remote=await api('/api/v1/'+product.route+'s');render({...remote,state:remote.stale?'archive':'online'});}
+  resetAlerts(product,()=>records);
   $('#detail').onclick=ev=>{if(latest&&ev.target.closest('[data-latest]'))select(latest.date);};
   $('#prev').onclick=()=>select(moveMonth(selected,-1));
   $('#next').onclick=()=>select(moveMonth(selected,1));
