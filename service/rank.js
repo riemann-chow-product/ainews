@@ -2,6 +2,8 @@ import { parquetReadObjects } from 'hyparquet';
 import { decompress } from 'fzstd';
 import initial from '../data/leaderboard.json' with { type:'json' };
 
+import { auxiliaryAxes } from '../lib/advisor.js';
+
 export const axes = initial.axes;
 const configs = [...new Set(axes.map(a=>a.config))];
 const names = Object.fromEntries(initial.models.map(m=>[m.organization,m.company]));
@@ -21,6 +23,7 @@ export function price(name, org, providers) {
 
 export async function readRanks(file, config) {
   const selected=axes.filter(a=>a.config===config);
+  if(config==='text_style_control')selected.push(...auxiliaryAxes.map(id=>({id,category:id})));
   if(!selected.length || file.byteLength>4_000_000) throw Error('Invalid ranking dataset');
   const rows = await parquetReadObjects({file,compressors:{ZSTD:decompress},
     columns:['model_name','organization','license','category','rank','rating','rating_lower','rating_upper','vote_count','leaderboard_publish_date']});
@@ -36,7 +39,7 @@ export async function readRanks(file, config) {
 
 export async function refreshRanking(fetcher=fetch) {
   const rows=[], models=new Map();
-  const dates={};
+  const dates={},tasks=new Map();
   for (const config of configs) {
     const res=await fetcher(initial.source+'/resolve/main/'+config+'/latest-00000-of-00001.parquet',{signal:AbortSignal.timeout(12000)});
     if (!res.ok) throw Error('Arena HTTP '+res.status);
@@ -47,11 +50,19 @@ export async function refreshRanking(fetcher=fetch) {
   const providers=await prices.json();
   for(const row of rows) {
     const key=row.name+':'+row.org;
+    if(auxiliaryAxes.includes(row.id)){
+      if(!tasks.has(key))tasks.set(key,{});
+      const ranks=tasks.get(key);
+      ranks[row.id]=Math.min(ranks[row.id]||Infinity,row.score.rank);
+      dates[row.id]=row.date;
+      continue;
+    }
     if (!models.has(key)) models.set(key,{name:row.name,organization:row.org,license:row.license,company:names[row.org]||row.org,
       scores:{},...price(row.name,row.org,providers)});
     const scores=models.get(key).scores;
     if(!scores[row.id] || scores[row.id].votes<row.score.votes) scores[row.id]=row.score;
     dates[row.id]=row.date;
   }
-  return {...initial,axes:axes.map(axis=>({...axis,date:dates[axis.id]})),asOf:new Date().toISOString().slice(0,10),models:[...models.values()]};
+  for(const [key,model] of models)model.taskRanks=tasks.get(key)||{};
+  return {...initial,taskDate:dates.creative_writing,axes:axes.map(axis=>({...axis,date:dates[axis.id]})),asOf:new Date().toISOString().slice(0,10),models:[...models.values()]};
 }

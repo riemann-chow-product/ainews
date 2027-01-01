@@ -1,0 +1,397 @@
+{
+  "date": "2026-12-28",
+  "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+  "credit": "© LMArena • CC BY 4.0 • filtered, joined and rounded",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "tasks": {
+    "[\"openai\",\"GPT-6.3 Astra (Max)\"]": {
+      "creative_writing": 1,
+      "math": 1,
+      "hard_prompts": 1
+    },
+    "[\"google\",\"Gemini 4 Carbon (High)\"]": {
+      "creative_writing": 2,
+      "math": 5,
+      "hard_prompts": 2
+    },
+    "[\"google\",\"Gemini 4 Argon (High)\"]": {
+      "creative_writing": 3,
+      "math": 3,
+      "hard_prompts": 3
+    },
+    "[\"anthropic\",\"Claude Fable 5.2 (Max)\"]": {
+      "creative_writing": 4,
+      "math": 13,
+      "hard_prompts": 12
+    },
+    "[\"google\",\"Gemini 4 Neon (xHigh)\"]": {
+      "creative_writing": 5,
+      "math": 4,
+      "hard_prompts": 4
+    },
+    "[\"anthropic\",\"Claude Opus 5.5 (High)\"]": {
+      "creative_writing": 6,
+      "math": 16,
+      "hard_prompts": 8
+    },
+    "[\"anthropic\",\"Claude Opus 5.6 (Medium)\"]": {
+      "creative_writing": 7,
+      "hard_prompts": 11
+    },
+    "[\"google\",\"Gemini Helium (xHigh)\"]": {
+      "creative_writing": 8,
+      "math": 17,
+      "hard_prompts": 20
+    },
+    "[\"anthropic\",\"Claude Fable 5 (High)\"]": {
+      "creative_writing": 9,
+      "math": 7,
+      "hard_prompts": 7
+    },
+    "[\"google\",\"Gemini 4 Hydrogen (xHigh)\"]": {
+      "creative_writing": 10,
+      "math": 9,
+      "hard_prompts": 16
+    },
+    "[\"anthropic\",\"Claude Sonnet 5.6 (Medium)\"]": {
+      "creative_writing": 11,
+      "math": 2,
+      "hard_prompts": 27
+    },
+    "[\"anthropic\",\"Claude Opus 4.6 (High)\"]": {
+      "creative_writing": 12,
+      "math": 10,
+      "hard_prompts": 6
+    },
+    "[\"google\",\"Gemini 3.8 Flash (High)\"]": {
+      "creative_writing": 13,
+      "math": 11,
+      "hard_prompts": 13
+    },
+    "[\"anthropic\",\"Claude Fable 5.1 (Max)\"]": {
+      "creative_writing": 14,
+      "math": 6,
+      "hard_prompts": 15
+    },
+    "[\"anthropic\",\"Claude Opus 4.7 (High)\"]": {
+      "creative_writing": 15,
+      "math": 22,
+      "hard_prompts": 10
+    },
+    "[\"meta\",\"Muse Wonder (Max)\"]": {
+      "creative_writing": 16,
+      "math": 14,
+      "hard_prompts": 5
+    },
+    "[\"google\",\"Gemini 3.7 Flash (High)\"]": {
+      "creative_writing": 17,
+      "math": 23,
+      "hard_prompts": 25
+    },
+    "[\"google\",\"Gemini 3 Pro\"]": {
+      "creative_writing": 18,
+      "math": 55,
+      "hard_prompts": 38
+    },
+    "[\"anthropic\",\"Claude Opus 4.7\"]": {
+      "creative_writing": 19,
+      "math": 35,
+      "hard_prompts": 14
+    },
+    "[\"google\",\"Gemini 3.1 Pro Preview\"]": {
+      "creative_writing": 20,
+      "math": 37,
+      "hard_prompts": 28
+    },
+    "[\"anthropic\",\"Claude Opus 4.6\"]": {
+      "creative_writing": 21,
+      "math": 19,
+      "hard_prompts": 9
+    },
+    "[\"alibaba\",\"Qwen3.8-Max\"]": {
+      "creative_writing": 22,
+      "math": 20,
+      "hard_prompts": 29
+    },
+    "[\"anthropic\",\"Claude Opus 5 (Max)\"]": {
+      "creative_writing": 23,
+      "math": 12,
+      "hard_prompts": 23
+    },
+    "[\"meta\",\"Muse Spark 1.3 (Max)\"]": {
+      "creative_writing": 24,
+      "math": 25,
+      "hard_prompts": 17
+    },
+    "[\"anthropic\",\"Claude Opus 5 (High)\"]": {
+      "creative_writing": 25,
+      "math": 8,
+      "hard_prompts": 21
+    },
+    "[\"openai\",\"GPT-5.6 Sol (xHigh)\"]": {
+      "creative_writing": 26,
+      "math": 30,
+      "hard_prompts": 26
+    },
+    "[\"google\",\"Gemini 3.6 Flash (High)\"]": {
+      "creative_writing": 27,
+      "math": 26,
+      "hard_prompts": 39
+    },
+    "[\"anthropic\",\"Claude Opus 4.8 (High)\"]": {
+      "creative_writing": 28,
+      "math": 32,
+      "hard_prompts": 22
+    },
+    "[\"anthropic\",\"Claude Opus 4.5 (High, 32K, 20251101)\"]": {
+      "creative_writing": 29,
+      "math": 59,
+      "hard_prompts": 42
+    },
+    "[\"google\",\"Gemini 3.5 Flash (Medium)\"]": {
+      "creative_writing": 30,
+      "math": 44,
+      "hard_prompts": 51
+    },
+    "[\"moonshot\",\"Kimi K3 (Max)\"]": {
+      "creative_writing": 31,
+      "math": 18,
+      "hard_prompts": 18
+    },
+    "[\"google\",\"Gemini 3.5 Flash (High)\"]": {
+      "creative_writing": 32,
+      "math": 29,
+      "hard_prompts": 50
+    },
+    "[\"xai\",\"Grok 4.20 Beta 1\"]": {
+      "creative_writing": 33,
+      "hard_prompts": 63
+    },
+    "[\"meta\",\"Muse Spark\"]": {
+      "creative_writing": 34,
+      "math": 70,
+      "hard_prompts": 31
+    },
+    "[\"anthropic\",\"Claude Opus 4.8\"]": {
+      "creative_writing": 35,
+      "math": 57,
+      "hard_prompts": 34
+    },
+    "[\"anthropic\",\"Claude Sonnet 5.5 (xHigh)\"]": {
+      "creative_writing": 36,
+      "math": 36,
+      "hard_prompts": 48
+    },
+    "[\"anthropic\",\"Claude Opus 4.5 (20251101)\"]": {
+      "creative_writing": 37,
+      "hard_prompts": 44
+    },
+    "[\"google\",\"Gemini 3 Flash\"]": {
+      "creative_writing": 38,
+      "math": 56,
+      "hard_prompts": 55
+    },
+    "[\"anthropic\",\"Claude Sonnet 4.5 (20250929)\"]": {
+      "creative_writing": 39
+    },
+    "[\"openai\",\"GPT-5.5 Instant\"]": {
+      "creative_writing": 40,
+      "hard_prompts": 57
+    },
+    "[\"openai\",\"GPT-6 Astra (Max)\"]": {
+      "creative_writing": 41,
+      "math": 41,
+      "hard_prompts": 35
+    },
+    "[\"moonshot\",\"Kimi K3.1 Pro (Max)\"]": {
+      "creative_writing": 42,
+      "math": 24,
+      "hard_prompts": 36
+    },
+    "[\"openai\",\"GPT-6.1 Terra (Max)\"]": {
+      "creative_writing": 43,
+      "hard_prompts": 47
+    },
+    "[\"openai\",\"GPT-6.2 Astra (Max)\"]": {
+      "creative_writing": 44,
+      "math": 62
+    },
+    "[\"zai\",\"GLM-5.3 (Max)\"]": {
+      "creative_writing": 45,
+      "math": 28,
+      "hard_prompts": 30
+    },
+    "[\"xiaomi\",\"MiMo-V2.6-Pro\"]": {
+      "creative_writing": 46,
+      "math": 40,
+      "hard_prompts": 33
+    },
+    "[\"zai\",\"GLM-5.2 (Max)\"]": {
+      "creative_writing": 47,
+      "math": 38,
+      "hard_prompts": 45
+    },
+    "[\"openai\",\"GPT-5.5 (High)\"]": {
+      "creative_writing": 48,
+      "math": 34,
+      "hard_prompts": 41
+    },
+    "[\"xai\",\"Grok 4.5\"]": {
+      "creative_writing": 49,
+      "math": 65,
+      "hard_prompts": 62
+    },
+    "[\"anthropic\",\"Claude Sonnet 4.5 (High, 32K, 20250929)\"]": {
+      "creative_writing": 50,
+      "hard_prompts": 67
+    },
+    "[\"meta\",\"Muse Spark 1.2 (xHigh)\"]": {
+      "creative_writing": 51,
+      "math": 42,
+      "hard_prompts": 19
+    },
+    "[\"openai\",\"GPT-6.1 Sol (Max)\"]": {
+      "creative_writing": 52,
+      "math": 21,
+      "hard_prompts": 32
+    },
+    "[\"anthropic\",\"Claude Sonnet 4.6\"]": {
+      "creative_writing": 53,
+      "hard_prompts": 37
+    },
+    "[\"openai\",\"GPT-5.5\"]": {
+      "creative_writing": 54,
+      "math": 27,
+      "hard_prompts": 43
+    },
+    "[\"alibaba\",\"Qwen3.5-Max-Preview\"]": {
+      "creative_writing": 55,
+      "math": 67,
+      "hard_prompts": 56
+    },
+    "[\"xai\",\"Grok 4.20 Multi-Agent Beta (0309)\"]": {
+      "creative_writing": 56,
+      "hard_prompts": 69
+    },
+    "[\"deepseek\",\"DeepSeek-V4-Pro\"]": {
+      "creative_writing": 57
+    },
+    "[\"zai\",\"GLM-5.1\"]": {
+      "creative_writing": 58,
+      "math": 58,
+      "hard_prompts": 60
+    },
+    "[\"zai\",\"GLM-5\"]": {
+      "creative_writing": 59
+    },
+    "[\"google\",\"Gemini 3 Flash (Minimal)\"]": {
+      "creative_writing": 60
+    },
+    "[\"xai\",\"Grok 4.20 Beta (Reasoning, 0309)\"]": {
+      "creative_writing": 61,
+      "hard_prompts": 61
+    },
+    "[\"anthropic\",\"Claude Opus 4.1 (Thinking 16K, 20250805)\"]": {
+      "creative_writing": 62
+    },
+    "[\"deepseek\",\"DeepSeek-V4-Pro (High, 20260813)\"]": {
+      "creative_writing": 63
+    },
+    "[\"meta\",\"Muse Spark 1.1\"]": {
+      "creative_writing": 64,
+      "math": 31,
+      "hard_prompts": 24
+    },
+    "[\"google\",\"Gemini 2.5 Pro\"]": {
+      "creative_writing": 65
+    },
+    "[\"xai\",\"Grok 4.6 (High)\"]": {
+      "creative_writing": 66
+    },
+    "[\"deepseek\",\"DeepSeek-V4-Pro Preview (High)\"]": {
+      "creative_writing": 68
+    },
+    "[\"openai\",\"GPT-5.4 (High)\"]": {
+      "creative_writing": 69,
+      "math": 33,
+      "hard_prompts": 49
+    },
+    "[\"google\",\"Gemini 3.5 Flash-Lite\"]": {
+      "creative_writing": 70
+    },
+    "[\"zai\",\"GLM-5.3-Flash\"]": {
+      "math": 15,
+      "hard_prompts": 40
+    },
+    "[\"openai\",\"GPT-6.2 Sol (Max)\"]": {
+      "math": 39,
+      "hard_prompts": 66
+    },
+    "[\"minimax\",\"MiniMax-M4\"]": {
+      "math": 45
+    },
+    "[\"alibaba\",\"Qwen3.7-Max-Preview\"]": {
+      "math": 46,
+      "hard_prompts": 53
+    },
+    "[\"openai\",\"GPT-5.6 Terra (xHigh)\"]": {
+      "math": 47,
+      "hard_prompts": 58
+    },
+    "[\"xiaomi\",\"MiMo-V2.5-Pro\"]": {
+      "math": 48,
+      "hard_prompts": 54
+    },
+    "[\"baidu\",\"ERNIE 5.1\"]": {
+      "math": 49,
+      "hard_prompts": 64
+    },
+    "[\"mistral\",\"Mistral 5 Flash (max)\"]": {
+      "math": 50
+    },
+    "[\"moonshot\",\"Kimi K2.6\"]": {
+      "math": 51,
+      "hard_prompts": 68
+    },
+    "[\"tencent\",\"Hy3\"]": {
+      "math": 52
+    },
+    "[\"openai\",\"GPT-5.6 Luna (xHigh)\"]": {
+      "math": 53
+    },
+    "[\"stepfun\",\"Step 5 Preview\"]": {
+      "math": 54
+    },
+    "[\"alibaba\",\"Qwen3.6-Max-Preview\"]": {
+      "math": 61
+    },
+    "[\"anthropic\",\"Claude Sonnet 5 (High)\"]": {
+      "math": 63,
+      "hard_prompts": 59
+    },
+    "[\"google\",\"Gemma 4 26B A4B\"]": {
+      "math": 64
+    },
+    "[\"moonshot\",\"Kimi K2.5 (Thinking)\"]": {
+      "math": 66
+    },
+    "[\"google\",\"Gemma 4 31B\"]": {
+      "math": 68
+    },
+    "[\"xiaomi\",\"MiMo-V2.6-Flash\"]": {
+      "math": 69
+    },
+    "[\"openai\",\"GPT-5.2 Chat (20260210)\"]": {
+      "hard_prompts": 46
+    },
+    "[\"meta\",\"Muse Ember 1.0 (Max)\"]": {
+      "hard_prompts": 52
+    },
+    "[\"openai\",\"GPT-5.4\"]": {
+      "hard_prompts": 65
+    },
+    "[\"openai\",\"GPT-6 Sol (Max)\"]": {
+      "hard_prompts": 70
+    }
+  }
+}

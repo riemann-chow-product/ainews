@@ -75,7 +75,8 @@ export async function rankingPage() {
   const filters=[['',t('全部','All')],['cn',t('国产','China')],['weights',t('开放权重','Open weights')],['priced',t('有价格','Priced')],['saved',t('已收藏','Saved')]];
   mount(heading(title(page),'',`<div class="flex"><button class="muted-link" data-method>${icon('info',14)}${t('排序怎么算','Method')}</button>${shareButton()}</div>`)+
   tabbar(tabs,axis.id,t('评测维度','Benchmark'))+
-  `<p class="rank-lead">${e(lead)}</p>
+  `<div class="finder-intro"><p class="rank-lead">${e(lead)}</p>
+    <a class="muted-link finder-link" href="${url('advisor',{task:axis.id==='coding'?'coding':null})}">${icon('spark',15)}${t('按预算选模型','Find a model')}${icon('right',14)}</a></div>
   <p class="meta">${data.axes.length} ${t('项评测','benchmarks')} · ${vendors.length} ${t('家机构','organizations')} · ${e(data.asOf)} ${data.checkedAt&&!data.stale?t('更新','updated'):t('存档','archive')}</p>
   <div class="between block-head rank-title"><h2>${e(axisLabel(axis))}${t('榜',' rankings')} <small>${ranked.length} ${t('个模型','models')}</small></h2>
     <div id="modes" class="pills"></div></div>

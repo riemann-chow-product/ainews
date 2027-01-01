@@ -11,6 +11,7 @@ import { summarize } from '../calendar.js';
 import archive from '../data/resets.json' with {type:'json'};
 import { weekOf } from '../lib/time.js';
 import {parseFeed} from '../service/sources.js';
+import { recommend } from '../lib/advisor.js';
 import {price as matchPrice} from '../service/rank.js';
 
 test('reset calculations survive dates without times and keep unconfirmed events separate',()=>{
@@ -147,4 +148,18 @@ test('price changes never infer missing, zero-base or cross-provider amounts',()
   assert.equal(changedRates(watch,{checkedAt:2,stale:true,rates}).length,0);
   assert.equal(changedRates(watch,{checkedAt:1,rates}).length,0);
   assert.equal(changedRates(watch,{checkedAt:3,rates:{[id]:[3,4]}}).length,0);
+});
+
+test('model recommendations enforce workload budgets, actual task coverage and unique providers',()=>{
+  const base={input:2,output:4,provider:'demo',modelId:'a',scores:{coding:{rank:2}},taskRanks:{creative_writing:1,math:2,hard_prompts:4}};
+  const models=[base,{...base,scores:{coding:{rank:6}}},{...base,modelId:'b',input:1,taskRanks:{math:1},scores:{coding:{rank:3}}},
+    {...base,provider:'second',output:5,scores:{coding:{rank:1}}},{...base,modelId:'c',input:null}];
+  const o={task:'coding',input:1000000,output:1000000,budget:6};
+  assert.deepEqual(recommend(models,o).map(r=>r.rank),[2,3]);
+  assert.equal(recommend(models,{...o,priority:'cost'})[0].id,'demo/b');
+  assert.equal(recommend(models,{...o,task:'reasoning'})[0].rank,3);
+  assert.equal(recommend(models,{...o,task:'writing'})[0].rank,1);
+  assert.equal(recommend(models,{...o,task:'reasoning',budget:5}).length,0);
+  assert.equal(recommend(models,{...o,budget:7})[0].provider,'second');
+  assert.equal(recommend(models,{...o,input:0,output:0}).length,0);
 });
