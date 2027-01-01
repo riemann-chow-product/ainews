@@ -865,3 +865,16 @@ tbody tr:hover td { background-color:color-mix(in srgb,var(--accent) 4%,var(--su
 .new-arrivals.btn { display:flex; margin:6px auto 12px; background:var(--active); color:var(--accent);
   border-color:var(--edge); position:sticky; z-index:2; top:14px; border-radius:20px; box-shadow:var(--shadow); }
 @media(width<700px){.new-arrivals.btn { top:62px; }}
+
+[data-jump] kbd { margin-left:auto; font:500 12px/1.6 system-ui; padding:0 6px; border:1px solid var(--edge); border-radius:5px; }
+.folded [data-jump] kbd { display:none; }
+#modal.jump-search { width:min(94vw,650px); }
+.jump-search .search-box { margin:16px 0 10px; width:100%; }
+#jump-query { font-size:16px; }
+#matches { overflow:auto; max-height:min(52dvh,440px); overscroll-behavior:contain; }
+#matches a { display:flex; justify-content:space-between; gap:14px; min-height:44px; font-size:15px; }
+#matches a[aria-selected=true], #matches a:hover { color:var(--accent); background:var(--active); }
+#matches span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+#matches small { flex:none; font-size:13px; max-width:36%; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; color:var(--quiet); }
+.jump-hint { padding-top:12px; border-top:1px solid var(--line); margin-top:12px; }
+@media(width<700px) { #modal.jump-search { margin-top:clamp(14px,5dvh,42px); padding:14px; } }

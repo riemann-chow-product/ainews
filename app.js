@@ -9,6 +9,7 @@ import { offersPage } from './pages/offers.js';
 import { promptsPage } from './pages/prompts.js';
 import { infoPage, preferences } from './pages/info.js';
 
+import { quickSearch } from './pages/quick-search.js';
 import { setupNavigation } from './pages/navigation.js';
 
 const here=navPage(page);
@@ -38,6 +39,7 @@ document.body.innerHTML=`
     <nav class="rail-links" aria-label="${t('快捷导航','Shortcuts')}">${compact.map(i=>navLink(i,20,compact)).join('')}</nav>
     <div class="sidebar-footer">
       <nav class="secondary-links" aria-label="${t('更多导航','More navigation')}">
+        <button data-jump aria-keyshortcuts="Control+K Meta+K" aria-label="${t('全站搜索','Quick search')}">${icon('search',18)}${t('全站搜索','Search')}<kbd>${/Mac|iPhone|iPad/.test(navigator.platform)?'⌘':'Ctrl+'}K</kbd></button>
         ${navLink(13)}
         <button data-menu aria-label="${t('更多','More')}" aria-haspopup="dialog">${icon('more',19)}${t('更多','More')}</button>
       </nav>
@@ -130,7 +132,13 @@ document.addEventListener('click',ev=>{
 });
 window.addEventListener('sync-complete',()=>toast(t('已同步阅读记录','Reading data synced')));
 window.addEventListener('storage-full',()=>toast(t('无法写入本机存储，请检查剩余空间。','Local storage unavailable.')));
+steps('[data-jump]',quickSearch);
 document.addEventListener('keydown',ev=>{
+  if(!ev.isComposing&&!ev.altKey&&(ev.metaKey||ev.ctrlKey)&&ev.key.toLowerCase()==='k'){
+    ev.preventDefault();
+    if($('#jump-query')?.closest('dialog[open]'))$('#modal').close();else quickSearch();
+    return;
+  }
   if(ev.key!=='/'||ev.ctrlKey||ev.altKey||ev.metaKey||ev.target.closest('input,textarea,select,dialog,[contenteditable]'))return;
   ev.preventDefault();
   const input=$('input[type=search]');
