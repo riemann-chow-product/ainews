@@ -1,4 +1,5 @@
 import { $, $$, e, t, english, url, icon, has, external, groupLabel, steps, saveAction, page, get, seed, api } from '../lib/ui.js';
+import { contextFor } from '../lib/context.js';
 import { sourcesById, topicsById } from '../lib/catalog.js';
 import { setMany, selection, cacheBookmarks } from '../lib/state.js';
 import { isOfficial, cleanURL } from '../lib/news.js';
@@ -122,4 +123,16 @@ export async function getFeed() {
 }
 export function markdown(rows) {
   return rows.map(row=>`- [${row.title.replace(/[[\]]/g,' ')}](${row.url}) · ${publisher(row)} · ${stamp(row.time)}${row.summary?'\n  '+row.summary:''}`).join('\n');
+}
+
+export function readingContext(row,compact=false){
+  const {what,why,who}=contextFor(row,english);
+  const details=`<dl class="insight">
+    ${compact?'':`<dt>${t('发生了什么','What happened')}</dt>
+      <dd><p class="article-summary">${e(row.summary||what)}</p></dd>`}
+    <dt>${t('为什么重要','Why it matters')}</dt><dd>${e(why)}</dd>
+    <dt>${t('影响谁','Who is affected')}</dt><dd>${e(who)}</dd></dl>
+    <small class="insight-note">${t('根据标题与栏目匹配阅读提示，事实以来源为准。','Reading prompts matched by headline and category. Check the source for facts.')}</small>`;
+  return compact?`<details class="brief-context"><summary>${icon('right',14)}${t('一句话解读','Quick context')}</summary>${details}</details>`:
+    `<section class="insight-panel paper"><h2>${t('一句话解读','Quick context')}</h2>${details}</section>`;
 }

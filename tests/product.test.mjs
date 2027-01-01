@@ -32,3 +32,11 @@ test('Bilingual stories require corroborating evidence, close dates and compatib
   assert.deepEqual(groups.map(g=>g.map(r=>r.id)),[[0,1],[2],[3],[4],[5,6],[7]]);
   assert.equal(groups.flat().length,rows.length);
 });
+
+import {contextFor} from '../lib/context.js';
+test('Separate roundups from single-event articles and label reading prompts',()=>{
+  const row={title:'Google releases Gemini 4.1',time:1000,category:'模型'};
+  assert.equal(groupCoverage([row,{...row,title:'早报 谷歌发布 Gemini 4.1；其他消息'}]).length,2);
+  assert.match(contextFor(row).why,/提示词/);
+  assert.match(contextFor({...row,title:'Costs for the new API'},true).who,/budget/);
+});

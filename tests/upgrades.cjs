@@ -207,3 +207,13 @@ test('10','Open individual sources on a bilingual story without losing filters',
   await get('[data-unread]').click();
   assert.equal(await p.locator('.feed-group [data-row]').count(),3);
 });
+
+test('11','Reading prompts stay distinct from the publication',async({p,c,get,open,fits})=>{
+  await open('brief/');
+  await get('.brief-context summary').click();
+  assert.equal(await get('.brief-context').locator('dt').count(),2);
+  await open('items/?id=s1vri5-1qx8q4');
+  assert.equal(await p.locator('.insight-panel dt').count(),3);
+  assert.match(await get('.insight-note').textContent(),/标题与栏目/);
+  await p.setViewportSize({width:320,height:680});
+});

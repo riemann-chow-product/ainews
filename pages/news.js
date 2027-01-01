@@ -9,7 +9,7 @@ import { feed } from './feed.js';
 import { offerTranslations } from './translate.js';
 import { brief } from './brief.js';
 import { reports } from './reports.js';
-import { getFeed, loadArchive, restoreSaved, withSaved, listenArticles, publisher, topicName, itemCard, itemLine, rowActions, tagLinks, avatar, storyURL, searchBox, feedState, segment, attribution } from './articles.js';
+import { readingContext, getFeed, loadArchive, restoreSaved, withSaved, listenArticles, publisher, topicName, itemCard, itemLine, rowActions, tagLinks, avatar, storyURL, searchBox, feedState, segment, attribution } from './articles.js';
 
 const id=params.get('id');
 function unavailable(route) {
@@ -119,7 +119,7 @@ function item(data) {
           <div class="kicker">${groupLabel(row.category)} · ${t('推荐分','Score')} ${row.score}${isOfficial(row)?' · '+t('一手消息','First party'):''}</div>
           <h1>${e(row.title)}</h1>
           <div class="between meta">${attribution(row)}<button class="muted-link" data-read>${t('标为未读','Mark unread')}</button></div>
-          ${row.summary?`<p class="article-summary">${e(row.summary)}</p>`:`<p class="article-summary quiet">${t('该来源只提供标题，全文见发布者原文。','This feed offers a headline only. Read the full article at the source.')}</p>`}
+          ${row.score>=68?readingContext(row):row.summary?`<p class="article-summary">${e(row.summary)}</p>`:`<p class="article-summary quiet">${t('该来源只提供标题，全文见发布者原文。','This feed offers a headline only. Read the full article at the source.')}</p>`}
           <div class="tags">${tagLinks(row)}</div>
           <div class="article-actions">${external(row.url,t('阅读原文','Read original'),16)}
             ${cluster?`<a class="btn" href="${storyURL(cluster)}">${icon('fire',15)}${t('追踪热点','Follow story')}</a>`:''}

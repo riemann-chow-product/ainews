@@ -2,7 +2,7 @@ import { $, $$, t, e, url, icon, heading, mount, empty, has, steps, groupLabel }
 import { setMany } from '../lib/state.js';
 import { dailyBrief } from '../lib/brief.js';
 import { shareData } from '../lib/share.js';
-import { itemURL, attribution, rowActions, feedState } from './articles.js';
+import { readingContext, itemURL, attribution, rowActions, feedState } from './articles.js';
 
 export function brief(data){
   const {picks,rolling,day,stale,publishers}=dailyBrief(data.items);
@@ -13,6 +13,7 @@ export function brief(data){
     <div class="between"><span class="brief-section">${icon('book',16)} ${groupLabel(row.category)}</span>${rowActions(row)}</div>
     <h2><a data-localize data-open="${e(row.id)}" href="${itemURL(row)}">${e(row.title)}</a></h2>
     ${row.summary?`<p data-localize>${e(row.summary)}</p>`:''}
+    ${readingContext(row,true)}
     <footer class="between">${attribution(row)}<button class="muted-link" data-finish="${i}"></button></footer>
   </article>`).join('');
   mount(heading(title,meta)+(picks.length?`<div class="between brief-progress">
