@@ -3,6 +3,7 @@ import { resetAlerts, observeReset } from './alerts.js';
 import { swipe } from '../lib/swipe.js';
 import { shareData } from '../lib/share.js';
 import { dayOf, stamp, isDate, weekday } from '../lib/time.js';
+import { trendSection, drawTrends } from './trends.js';
 import { products, combineEvents, currentEvents, upcomingEvent } from '../lib/resets.js';
 import { posts } from '../records.js';
 import { addDays, dateLabel, grid, monthOf, moveMonth, summarize } from '../calendar.js';
@@ -41,7 +42,7 @@ function layout() {
           <details class="original"><summary aria-controls="original">${t('查看原帖','Source posts')}${icon('down',14)}</summary></details>
         </div>
       </div>
-      <div class="metrics"><h2>${icon('stats',17)}${recent()}</h2><dl id="stats"></dl></div>
+      <div class="metrics"><h2>${icon('stats',17)}${recent()}<button class="trend-open" aria-controls="trend-window">${t('查看趋势','Trends')}</button></h2><dl id="stats"></dl></div>
       <div id="original" hidden></div>
     </section>
     <section class="calendar">
@@ -62,6 +63,7 @@ function layout() {
         <aside id="detail" aria-labelledby="day-title"></aside>
       </div>
     </section>
+    ${trendSection()}
     <details class="guide">
       <summary>${icon('right',16)}${t('怎样看重置记录？','How to read these records')}</summary>
       <div>
@@ -182,7 +184,7 @@ function setStatus() {
 }
 function render(data) {
   const focus=$('#days')?.contains(document.activeElement);
-  const expanded=$$('#view details[open]').map(el=>el.closest('#detail')?'#detail .'+el.className:'.'+el.className);
+  const expanded=$$('#view details[open]').map(el=>(el.closest('#detail')?'#detail .':'.')+[...el.classList].join('.'));
   records=data.events;checked=data.checkedAt;sourceState=data.state;
   const confirmed=records.filter(r=>r.date<=today&&['reset','credit'].includes(r.kind));
   latest=confirmed[0]||records[0];
@@ -197,7 +199,7 @@ function render(data) {
     latest?.scope||(latest?.kind==='credit'?t('需手动使用','Redeem manually'):latest?.time?t(latest.time+' 记录','Logged at '+latest.time):'');
   $('#latest').innerHTML=`<h2>${icon('confirmed',18)}${labels[latest?.kind]||labels.reset}</h2><p>${latest?display(latest.date):'—'}</p>`;
   $('#arrival').textContent=comment;
-  $('#upcoming').innerHTML=`<h2>${icon('clock',17)}${t('下一轮','Next')}</h2><p>${next?(next.undated?labels.forecast:display(next.date)):t('暂无预告','No forecast')}</p>${next?.scope?`<p class="comment">${e(next.scope)}</p>`:''}`;
+  $('#upcoming').innerHTML=`<h2>${icon('clock',17)}${t('下一轮','Next')}</h2><p>${next?(next.undated?labels.forecast:display(next.date)+(next.time&&!['day','unknown'].includes(next.precision)?' <small>'+e(next.time)+'</small>':'')):t('暂无预告','No forecast')}</p>${next?.scope?`<p class="comment">${e(next.scope)}</p>`:''}`;
   $('#original').innerHTML=sources(latest,true)+sources(next,true);
   $('.original').hidden=!$('#original').innerHTML;
   const unit=english?'':'次';
@@ -206,6 +208,7 @@ function render(data) {
     [t('上次自动重置','Last reset'),stats.latest?stats.latest.slice(5).replace('-','/'):'—','']];
   $('#stats').innerHTML=summaries.map(([key,value,suffix])=>`<div><dt>${key}</dt><dd>${value}${suffix?`<small> ${suffix}</small>`:''}</dd></div>`).join('');
   if(sourceState==='online')observeReset(product.id,records);
+  drawTrends(records,today);
   setStatus();renderCalendar();
   for(const selector of expanded) {const target=$(selector);if(target)target.open=true;}
   if(focus)$('#days [aria-selected=true]').focus({preventScroll:true});
@@ -251,6 +254,11 @@ export async function resetPage() {
   $('#next').onclick=()=>select(moveMonth(selected,1));
   $$('.return').forEach(b=>b.onclick=()=>select(today));
   $('#refresh').onclick=()=>refresh(true);
+  $('.trend-open').onclick=()=>{
+    $('.trends').open=true;
+    $('.trends').scrollIntoView({behavior:reduced()?'instant':'smooth'});
+    $('#trend-window').focus({preventScroll:true});
+  };
   swipe($('.picker'),step=>$(step<0?'#prev':'#next').click());
   $('#days').onclick=ev=>{
     const button=ev.target.closest('[data-day]');if(!button)return;

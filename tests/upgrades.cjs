@@ -318,3 +318,18 @@ test('16','Consent, unsubscribe, RSS and one alert per confirmed event',async({p
   await get('[data-alert-toggle]').click();
   assert.equal(await get('[data-reset-alerts]').getAttribute('aria-pressed'),'false');
 });
+
+test('17','Reset interval and hour distributions across time windows',async({p,c,get,open,fits})=>{
+  await open('codex-reset/');
+  await get('.trend-open').click();
+  assert.equal(await get('#trend-window').inputValue(),'90');
+  await get('#trend-window').selectOption('0');
+  assert.equal(await p.locator('#trend-results meter').count(),11);
+  const n=await get('.trend-deck b').innerText();
+  assert(+n>0);
+  await p.setViewportSize({width:340,height:780});
+  await get('#trend-window').selectOption('30');
+  assert(+await get('.trend-deck b').innerText()<=+n);
+  await get('.trends summary').click();
+  assert.equal(await get('#trend-results').isVisible(),false);
+});

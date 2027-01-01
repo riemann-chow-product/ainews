@@ -38,3 +38,26 @@ export function summarize(events) {
     median: gaps.length ? median.toFixed(1) : null
   };
 }
+// Civil-day gaps are distinct from elapsed hours. A date-only event belongs
+// to the interval distribution but never to the midnight time bucket.
+export function resetPatterns(records,today,windowDays=90) {
+  const byDay=new Map();
+  const cutoff=windowDays?addDays(today,1-windowDays):'';
+  for(const row of records){
+    if(row.kind!=='reset'||row.date>today||row.date<cutoff||row.phase==='in_progress')continue;
+    const time=/^([01]\d|2[0-3]):[0-5]\d$/.test(row.time)&&!['day','unknown'].includes(row.precision)?row.time:null;
+    const known=byDay.get(row.date);
+    if(!known||time&&time<known)byDay.set(row.date,time);
+  }
+  const dates=[...byDay.keys()].sort();
+  const intervals=[0,0,0,0,0],hours=[0,0,0,0,0,0];
+  for(const [i,day] of dates.entries()){
+    if(i){
+      const diff=(Date.parse(day)-Date.parse(dates[i-1]))/DAY;
+      intervals[diff===1?0:diff<=3?1:diff<=7?2:diff<=14?3:4]++;
+    }
+    const time=byDay.get(day);
+    if(time)hours[Math.floor(Number(time.slice(0,2))/4)]++;
+  }
+  return {intervals,hours,total:dates.length,timed:hours.reduce((sum,n)=>sum+n,0)};
+}
