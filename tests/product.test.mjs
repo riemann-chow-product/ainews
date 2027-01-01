@@ -16,3 +16,19 @@ test('Briefs use a dated fallback without future or duplicate articles',()=>{
   assert.equal(saved.stale,true);
   assert.equal(dailyBrief([],now).picks.length,0);
 });
+import { groupCoverage } from '../lib/news.js';
+test('Bilingual stories require corroborating evidence, close dates and compatible versions',()=>{
+  const rows=[
+    'Google releases Gemini 4.1',
+    '谷歌正式发布 Gemini 4.1 模型',
+    '谷歌发布 Gemini 4.2',
+    'Google starts a privacy review',
+    'Google buys a new data center',
+    'SpaceX used Anthropic AI to train Grok',
+    'SpaceX 被曝使用 Anthropic 模型训练 Grok',
+    'Google releases Gemini 4.1'
+  ].map((title,id)=>({id,title,time:id===7?7*86400000:id*4000}));
+  const groups=groupCoverage(rows);
+  assert.deepEqual(groups.map(g=>g.map(r=>r.id)),[[0,1],[2],[3],[4],[5,6],[7]]);
+  assert.equal(groups.flat().length,rows.length);
+});

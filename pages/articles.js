@@ -28,7 +28,17 @@ export const rowActions=row=>`<span class="row-actions">
   <button data-bookmark="${e(row.id)}" aria-pressed="${has('saved',row.id)}" aria-label="${t('收藏','Save')}" title="${t('收藏','Save')}">${icon('bookmark',18)}</button>
   <button data-share-item="${e(row.id)}" aria-label="${t('分享动态','Share item')}">${icon('share',17)}</button></span>`;
 export const score=row=>`<span class="score ${row.score>=68?'high':''}" title="${t('推荐分','Relevance')}">${row.score}</span>`;
-export function itemCard(row,style='') {
+function otherCoverage(rows){
+  if(!rows.length)return '';
+  const count=t('另有 '+rows.length+' 条报道',rows.length+' more report'+(rows.length>1?'s':''));
+  return `<details class="coverage-links"><summary>${icon('right',14)}${count}</summary>
+    ${rows.map(row=>`<div>
+      <span class="meta">${e(publisher(row))} · ${stamp(row.time)}</span>
+      <a data-localize href="${itemURL(row)}" data-open="${e(row.id)}">${e(row.title)}</a>
+      ${row.summary?`<p data-localize>${e(row.summary)}</p>`:''}
+    </div>`).join('')}</details>`;
+}
+export function itemCard(row,style='',coverage=[]) {
   return `<article data-row="${e(row.id)}" class="news-card ${style} ${has('read',row.id)?'viewed':''}">
     <div class="between">${attribution(row,style!=='timeline')}<span class="row-attributes">${score(row)}${rowActions(row)}</span></div>
     <h3>${style==='lead'?`<span class="lead-label" title="${t('当日推荐分最高，至少 80 分','Daily top score of 80 or more')}">${t('重点','Top pick')}</span>`:''}<a href="${itemURL(row)}" data-open="${e(row.id)}">${e(row.title)}</a></h3>
@@ -36,6 +46,7 @@ export function itemCard(row,style='') {
     <div class="row-foot"><span class="row-tags"><span>${e(groupLabel(row.category))}</span>${tagLinks(row)}</span>
       <span class="source-action" data-open="${e(row.id)}">${external(row.url,t('原文','Source'))}</span>
     </div>
+    ${otherCoverage(coverage)}
   </article>`;
 }
 export const itemLine=row=>`<div class="item-line"><time>${stamp(row.time)}</time>

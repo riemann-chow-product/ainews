@@ -193,3 +193,17 @@ test('09','Daily picks, reading progress and offline issue dates',async({p,c,get
   assert.equal(await get('.brief-progress progress').evaluate(el=>el.value),0);
   await p.setViewportSize({width:320,height:680});
 });
+
+test('10','Open individual sources on a bilingual story without losing filters',async({p,c,get,open,fits})=>{
+  const feed=require('../data/news.json');
+  const items=['Google releases Gemini 4.1','谷歌正式发布 Gemini 4.1 模型','Google releases Gemini 4.2'].map((title,index)=>({
+    ...feed.items[index],title,id:'post-'+index,score:84,source:index?'aws':'deepmind'
+  }));
+  await c.route('**/data/news.json',r=>r.fulfill({json:{...feed,items}}));
+  await open('all/');
+  assert.equal(await p.locator('.feed-group [data-row]').count(),2);
+  await get('.coverage-links summary').click();
+  assert.match(await get('.coverage-links a').textContent(),/4.1/);
+  await get('[data-unread]').click();
+  assert.equal(await p.locator('.feed-group [data-row]').count(),3);
+});
