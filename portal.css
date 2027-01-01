@@ -707,3 +707,36 @@ tbody tr:hover td { background-color:color-mix(in srgb,var(--accent) 4%,var(--su
 .translate-controls .meta:not(.sr-only) { font-size:12px; }
 .translate-controls[hidden]{display:none}
 .translate-controls [aria-pressed=true]{color:var(--accent)}
+
+/* Compact stories keep the original article, source and save/share controls. */
+.reading-tools .density { gap:5px; min-height:36px; }
+#feed-list.compact .news-card { padding-block:10px 14px; }
+#feed-list.compact .news-card :is(.summary,.row-tags,.score) { display:none; }
+#feed-list.compact .news-card h3 { margin:3px 0 0; font-size:var(--read-size); line-height:1.55; }
+#feed-list.compact .row-foot { display:flex; padding-top:0; }
+#feed-list.compact .source-action { padding:0; }
+@container feed (min-width:800px) {
+  #feed-list.compact .news-card {
+    display:grid; align-items:center;
+    grid-template-columns:minmax(150px,20%) minmax(0,1fr) auto auto; gap:16px; padding-block:12px;
+  }
+  #feed-list.compact .news-card > .between { display:contents; }
+  #feed-list.compact .attribution { grid-area:1/1; display:flex; margin:0; }
+  #feed-list.compact .attribution a { white-space:nowrap; }
+  #feed-list.compact .attribution .monogram { display:none; }
+  #feed-list.compact h3 { grid-area:1/2; margin:0; }
+  #feed-list.compact .row-foot { grid-area:1/3; margin:0; }
+  #feed-list.compact .row-attributes { grid-area:1/4; }
+}
+@container feed (width < 800px) {
+  #feed-list.compact .news-card { display:grid; grid-template-columns:minmax(0,1fr) auto auto; align-items:center; column-gap:10px; }
+  #feed-list.compact .news-card > .between { display:contents; }
+  #feed-list.compact .row-attributes { grid-area:1/3; }
+  #feed-list.compact .row-foot { grid-area:1/2; margin:0; }
+  #feed-list.compact h3 { grid-area:2/1/3/-1; }
+  .reading-tools .density { width:34px; justify-content:center; }
+  .reading-tools .density span { display:none; }
+}
+@media(hover:hover) and (pointer:fine) {
+  .feed-group .news-card:not(:hover,:focus-within) .row-actions button:not([aria-pressed=true]) { opacity:0; }
+}
