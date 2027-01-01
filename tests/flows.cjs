@@ -91,8 +91,12 @@ async function exercise(browser,phone){
     await p.waitForFunction(()=>!!document.body.dataset.source,{},{timeout:30000});
     assert.equal(await attr('#days [aria-selected=true]','data-day'),'2026-12-30');
     await click('.original > summary');
-    await click('#original .english summary');assert(await q('#original [lang=en]').isVisible());
+    // The overview follows the latest public event, which can be newer
+    // than the historical date selected through this URL.
+    assert(await q('#original .post').isVisible());
     await click('.original > summary');
+    await click('#detail .english summary');assert(await q('#detail [lang=en]').isVisible());
+    await click('#detail .english summary');
     await click('#detail .related summary');assert(await q('#detail .related article').isVisible());
     await click('#prev');await click('[data-day="2026-11-26"]');
     assert.match(await text('#detail'),/重置卡发放/);
