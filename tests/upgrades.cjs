@@ -217,3 +217,20 @@ test('11','Reading prompts stay distinct from the publication',async({p,c,get,op
   assert.match(await get('.insight-note').textContent(),/标题与栏目/);
   await p.setViewportSize({width:320,height:680});
 });
+
+test('12','Follow interests, select a home page and preserve deep links',async({p,c,get,open,fits})=>{
+  await open('foryou/');
+  await get('[data-interest]').click();
+  assert(await get('#personal-feed [data-row]').isVisible());
+  assert.match(await get('.why-recommended').textContent(),/关注/);
+  await get('[data-home]').click();
+  await open('');
+  await p.waitForURL('**/foryou/');
+  await get('#personal-feed [data-row]').waitFor();
+  await open('?date=2026-12-30');
+  assert.equal(await get('[data-day][aria-selected=true]').getAttribute('data-day'),'2026-12-30');
+  await open('more/');
+  await get('#view [data-home-page]').selectOption('featured');
+  await open('');
+  await p.waitForURL('**/featured/');
+});

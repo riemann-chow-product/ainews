@@ -1,5 +1,5 @@
 import { $, $$, e, t, english, title, url, file, page, icon, get, put, toast, mount, waitBox, empty, steps, reduced, closeButton, accountAction } from './lib/ui.js';
-import { nav, navPage, repository } from './lib/routes.js';
+import { nav, homePages, navPage, repository } from './lib/routes.js';
 import { share } from './lib/share.js';
 import { wordmark } from './lib/wordmark.js';
 import { resetPage } from './pages/reset.js';
@@ -32,7 +32,7 @@ document.body.innerHTML=`
     <div class="brand-row"><a class="logo" href="${url('featured')}" aria-label="AINEWS">${logo}</a>
     <button class="rail-toggle" aria-controls="primary-nav">${icon('panel',18)}</button></div>
     <nav id="primary-nav" class="wide-links" aria-label="${t('主导航','Main navigation')}">
-      <h2 class="nav-heading">${t('资讯','News')}<button data-edit-nav aria-label="${t('管理置顶','Manage pins')}" title="${t('管理置顶','Manage pins')}">${icon('pin',16)}</button></h2>${navLink(0)}${navLink(15)}${list(1,6)}
+      <h2 class="nav-heading">${t('资讯','News')}<button data-edit-nav aria-label="${t('管理置顶','Manage pins')}" title="${t('管理置顶','Manage pins')}">${icon('pin',16)}</button></h2>${navLink(0)}${navLink(16)}${navLink(15)}${list(1,6)}
       <h2>${t('工具','Tools')}</h2>${list(6,11)}
     </nav>
     <nav class="rail-links" aria-label="${t('快捷导航','Shortcuts')}">${compact.map(i=>navLink(i,20,compact)).join('')}</nav>
@@ -111,6 +111,14 @@ steps('[data-menu],[data-switch-theme],[data-close],[data-mode],[data-language],
   if(a.language&&put('language',a.language))location.reload();
 });
 document.addEventListener('change',ev=>{
+  if(ev.target.matches('[data-home-page]')){
+    const route=ev.target.value;
+    if(homePages.includes(route)){
+      put('home',route);$$('[data-home-page]').forEach(el=>el.value=route);
+      toast(t('已更新默认首页','Home page updated'));
+      if(page==='foryou')location.reload();
+    }
+  }
   if(ev.target.matches('[data-news-lang]')&&put(english?'translate-en':'translate-zh',ev.target.value==='auto'))location.reload();
   if(ev.target.matches('[data-font]')){put('font',ev.target.value);appearance();}
 });
@@ -130,8 +138,13 @@ document.addEventListener('keydown',ev=>{
   else location.href=url('search');
 });
 async function start() {
+  const home=get('home');
+  if($('meta[name="app-base"]').content==='./'&&homePages.includes(home)&&home!=='codex-reset'&&
+      !location.hash&&[...new URLSearchParams(location.search).keys()].every(k=>k==='v')){
+    location.replace(url(home));return;
+  }
   const render=page.endsWith('-reset')?resetPage:
-    ['brief','featured','all','hot','daily','weekly','monthly','items','stories','story','topic','topics','starred','search','sources'].includes(page)?newsPage:
+    ['foryou','brief','featured','all','hot','daily','weekly','monthly','items','stories','story','topic','topics','starred','search','sources'].includes(page)?newsPage:
     page==='leaderboard'?rankingPage:page==='free-tokens'?offersPage:
     ['prompt','prompts'].includes(page)?promptsPage:infoPage;
   try {await render();}

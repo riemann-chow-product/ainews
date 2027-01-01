@@ -40,3 +40,12 @@ test('Separate roundups from single-event articles and label reading prompts',()
   assert.match(contextFor(row).why,/提示词/);
   assert.match(contextFor({...row,title:'Costs for the new API'},true).who,/budget/);
 });
+
+import { personalFeed } from '../lib/personal.js';
+test('Recommendations use explicit interests and keep unread matches ahead of read ones',()=>{
+  const rows=news.items.slice(0,4).map((r,i)=>({...r,tags:i===1?['ignored']:['chosen'],score:90-i}));
+  const ranked=personalFeed(rows,['chosen'],new Set([rows[0].id]),rows[0].time+100);
+  assert.equal(ranked.length,3);
+  assert.equal(ranked.at(-1).item.id,rows[0].id);
+  assert.equal(personalFeed(rows,[],new Set()).length,0);
+});
