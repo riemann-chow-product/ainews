@@ -7,6 +7,7 @@ import { stamp, beijing, dayOf } from '../lib/time.js';
 import { timeline } from '../lib/milestones.js';
 import { feed } from './feed.js';
 import { offerTranslations } from './translate.js';
+import { brief } from './brief.js';
 import { reports } from './reports.js';
 import { getFeed, loadArchive, restoreSaved, withSaved, listenArticles, publisher, topicName, itemCard, itemLine, rowActions, tagLinks, avatar, storyURL, searchBox, feedState, segment, attribution } from './articles.js';
 
@@ -236,7 +237,7 @@ export async function newsPage() {
       if(issue?.picks?.length&&issue.archive?.length)data.issue=issue;
     }catch{}
   }
-  const render=({hot,stories:archive,story,topics:topicBrowser,topic,items:item,daily:reports,weekly:reports,monthly:reports,sources:sourceList})[page]||feed;
+  const render=({brief,hot,stories:archive,story,topics:topicBrowser,topic,items:item,daily:reports,weekly:reports,monthly:reports,sources:sourceList})[page]||feed;
   render(data);
   void offerTranslations();
   listenArticles(withSaved(data.issue?[...data.items,...data.issue.picks]:data.items));

@@ -811,3 +811,21 @@ tbody tr:hover td { background-color:color-mix(in srgb,var(--accent) 4%,var(--su
   .reading-tools .translate-controls [data-pack] { font-size:0; width:28px; justify-content:center; }
   .reading-tools .translate-controls [data-translate] { gap:3px; }
 }
+
+.brief-link { display:flex; align-items:center; gap:6px; color:var(--accent); font-size:14px; font-weight:550; min-height:36px; }
+.brief-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr)); gap:var(--gap); }
+.brief-entry { padding:20px 24px; display:flex; flex-direction:column; gap:10px; overflow-wrap:anywhere; }
+.brief-entry h2 { font-size:calc(var(--head-size) + 1px); line-height:1.55; }
+.brief-entry p { font-size:var(--read-size); color:var(--secondary); line-height:1.8; }
+.brief-entry footer { padding-top:12px; margin-top:auto; border-top:1px solid var(--line); flex-wrap:wrap; }
+.brief-entry footer button { white-space:nowrap; }
+.brief-entry [aria-pressed=true], .brief-entry h2 a:hover, .brief-section { color:var(--accent); }
+.brief-entry:has([data-finish][aria-pressed=true]) h2 { color:var(--quiet); }
+.brief-section,.brief-progress label { display:inline-flex; align-items:center; gap:8px; font-size:14px; }
+.brief-progress { margin:0 0 16px; flex-wrap:wrap; }
+.brief-progress progress { accent-color:var(--accent); width:clamp(64px,14vw,180px); height:8px; }
+@media(width < 700px) {
+ .brief-entry { padding:14px 16px; }
+ .brief-link { font-size:13px; }
+ .brief-link svg { display:none; }
+}

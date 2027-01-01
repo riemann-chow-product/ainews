@@ -39,7 +39,7 @@ function more() {
       </div>
       <div>
         <h2>${t('工具','Tools')}</h2>
-        <section class="linked-list paper">${[7,8,9,4,10].map(byIndex).join('')}${entry('search','search',t('搜索全部动态','Search all news'))}</section>
+        <section class="linked-list paper">${[15,7,8,9,4,10].map(byIndex).join('')}${entry('search','search',t('搜索全部动态','Search all news'))}</section>
       </div>
       <div class="device">
         <h2>${t('本机记录','This device')}</h2>
