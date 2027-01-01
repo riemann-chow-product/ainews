@@ -978,3 +978,12 @@ tbody tr:hover td { background-color:color-mix(in srgb,var(--accent) 4%,var(--su
   .monitor-row[data-platform] { padding:14px; font-size:13px; }
   .monitor-row span,.monitor-row small,.all-monitors,.trend-open { font-size:12px; }
 }
+
+.offer-bell { color:var(--secondary); border:1px solid var(--line); width:36px; height:36px; }
+.offer-bell[aria-pressed=true] { color:var(--accent); background:var(--active); border-color:transparent; }
+#offer-reminder label.reminder-check { display:flex; align-items:center; flex-direction:row; gap:10px; cursor:pointer; }
+#offer-reminder input[type=checkbox] { width:18px; height:18px; flex:none; accent-color:var(--brand); }
+#offer-reminder input[type=datetime-local] { width:100%; min-width:0; }
+#offer-reminder .flex { flex-wrap:wrap; }
+#offer-reminder .meta:empty { display:none; }
+@media(max-width:440px){ .offer footer .flex { gap:7px; } .offer footer .flex:last-child { margin-left:auto; } }

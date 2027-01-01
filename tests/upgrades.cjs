@@ -349,3 +349,29 @@ test('18','Five-platform dashboard, saved mode and dated calendar links',async({
   await get('#days button').waitFor();
   assert.match(p.url(),/claude-reset\//);
 });
+
+test('19','Opt-in credit reminders, calendar export, expiry and removal',async({p,c,get,open,fits})=>{
+  await c.addInitScript(()=>{Object.defineProperty(window,'Notification',{value:{permission:'denied'}});});
+  await open('free-tokens/');
+  const bell=get('[data-offer-bell=workers-ai]');
+  await bell.click();
+  const calendar=p.waitForEvent('download');
+  await get('[data-ical]').click();
+  assert.equal((await calendar).suggestedFilename(),'ainews-workers-ai.ics');
+  await get('#offer-reminder button[type=submit]').click();
+  await get('[data-offer-bell=workers-ai][aria-pressed=true]').waitFor();
+  await get('#collection-view').selectOption('watch');
+  assert.equal(await p.locator('.offer[data-id]').count(),1);
+  await p.evaluate(()=>{
+    const pref=JSON.parse(localStorage['ainews:offer-alerts']);
+    pref['workers-ai'].expiry=Date.now()+600000;
+    localStorage['ainews:offer-alerts']=JSON.stringify(pref);
+  });
+  await open('about/');
+  assert.match(await get('#toast').innerText(),/到期/);
+  await open('free-tokens/');
+  await p.setViewportSize({width:340,height:760});
+  await bell.click();await fits();
+  await get('[data-unwatch]').click();
+  assert.equal(await bell.getAttribute('aria-pressed'),'false');
+});

@@ -1,5 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
+import { claimKey, offerDue, offerCalendar } from '../lib/credit-alerts.js';
 import { modelCost, cycleDay, nextCycle, claimed, price, frontier, csv } from '../lib/cost.js';
 import { validUpdate, snapshot, mergeUpdates } from '../lib/sync.js';
 import { filterNews, stories, digest, cleanURL, tidySummary } from '../lib/news.js';
@@ -107,4 +108,27 @@ test('editable prompts keep input literal without recursive expansion',()=>{
   for(const item of promptCatalog)assert(promptFields(item.body).length>0);
   assert.equal(fillPrompt('【a】【b】',{a:'【b】',b:'ok'}),'【b】ok');
   assert.equal(fillPrompt('【a】',{a:'  '}),'【a】');
+});
+
+test('credit reminders observe the claim ledger and separate actual expiry from rollover',()=>{
+  const now=Date.parse('2027-01-01T23:30:00Z');
+  const w={id:'demo',cycle:'daily',resetUtc:'00:00',lead:60,closing:true,renewal:true,expiry:now+1200000};
+  const claims=new Map([[claimKey(w,now),'2027-01-01']]);
+  const due=watch=>offerDue(watch,claims,now);
+  const first=due(w);
+  assert.deepEqual(first.due.map(x=>x.type),['expiry']);
+  assert.equal(due(first.updated).due.length,0);
+  claims.clear();
+  const second=due(first.updated);
+  assert.deepEqual(second.due.map(x=>x.type),['closing']);
+  assert.equal(due(second.updated).due.length,0);
+  const next=offerDue(second.updated,claims,now+1800000);
+  assert.deepEqual(next.due.map(x=>x.type),['renewal']);
+  assert.equal(offerDue(next.updated,claims,now+3600000).due.length,0);
+  const once={...w,cycle:'once',expiry:null};
+  assert.deepEqual(due(once).due,[]);
+  const cal=offerCalendar('test','A,B',[{type:'expiry',label:'Credit',time:w.expiry,lead:15}],'https://example.org/',now);
+  assert(cal.includes('DTSTART:20270101T235000Z\r\n'));
+  assert(cal.includes('TRIGGER:-PT15M'));
+  assert(cal.includes('SUMMARY:A\\,B'));
 });

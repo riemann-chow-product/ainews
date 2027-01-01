@@ -1,7 +1,9 @@
 import { $, get, put, file, url, t, toast, api, serviceURL, e, modal, icon, copy } from '../lib/ui.js';
 import { productById } from '../lib/resets.js';
 import { alertEvents, alertID, alertLabel } from '../lib/alerts.js';
-import { DAY } from '../lib/time.js';
+import { DAY, stamp } from '../lib/time.js';
+import { offerDue } from '../lib/credit-alerts.js';
+import { selection } from '../lib/state.js';
 
 export async function askNotifications(){
   if(!('Notification' in window)||!isSecureContext)return false;
@@ -90,6 +92,7 @@ export function resetAlerts(product,records){
 }
 
 export function startAlerts(){
+  scheduleOffers();
   let running=false,last=0;
   async function poll(){
     if(running||document.hidden||Date.now()-last<60_000)return;
@@ -106,4 +109,30 @@ export function startAlerts(){
   document.addEventListener('visibilitychange',poll);
   setInterval(poll,900000);
   void poll();
+}
+const creditLabels={
+  expiry:t('个人额度即将到期','Personal credits expiring'),
+  closing:t('本期还未记录领取','Claim window closing'),
+  renewal:t('已进入新周期，可再次查看领取资格','New cycle. Check eligibility again')
+};
+export function checkOffers(now=Date.now()){
+  const prefs=get('offer-alerts',{});
+  const notices=[];
+  let changed=false;
+  for(const [id,watch] of Object.entries(prefs)){
+    const {due,updated}=offerDue(watch,selection('claims'),now);
+    if(updated.nextAt!==watch.nextAt||due.length)changed=true;
+    prefs[id]=updated;
+    for(const event of due)notices.push({...event,id,name:watch.name});
+  }
+  if(!changed||!put('offer-alerts',prefs))return;
+  for(const event of notices){
+    void notifyReader('offer-'+event.id+'-'+event.type,event.name,creditLabels[event.type]+
+      (event.type==='renewal'?'':' · '+stamp(event.time)+' GMT+8'),url('free-tokens',{id:event.id}));
+  }
+}
+export function scheduleOffers(){
+  checkOffers();
+  setInterval(()=>checkOffers(),60000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkOffers();});
 }
