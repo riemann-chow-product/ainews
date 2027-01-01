@@ -39,9 +39,8 @@ button, a { touch-action: manipulation; }
 .kicker { color: var(--accent); font-weight: 600; }
 .wait-box, .nothing { display: flex; align-items: center; justify-content: center; color: var(--quiet); padding: 64px 20px; gap: 14px; text-align: center; }
 .nothing { flex-direction: column; grid-column: 1 / -1; }
-.wait-box i { border: 2px solid var(--line); border-top-color: var(--accent); border-radius: 100%; width: 18px; height: 18px; animation: spin 1s linear infinite; }
-@keyframes spin { to {transform:rotate(1turn);} }
-@media (prefers-reduced-motion:reduce){.wait-box i {animation:none;}}
+.wait-box img { animation: brand-pulse 1.35s ease-in-out infinite; }
+@keyframes brand-pulse { 50% { opacity: .65; transform: translateY(-3px); } }
 @media (hover:hover) {
   .round:enabled:hover, a.round:hover, .btn:hover, .pill:hover, .linked-list > a:hover, .row-actions button:hover, .mini-hot a:hover, .periods-list a:hover, .date-head:hover, .history-strip button:hover { background-color: var(--inset); color: var(--ink); }
   .primary:hover { filter: brightness(1.08); }

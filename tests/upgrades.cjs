@@ -1,0 +1,51 @@
+// Run individual browser regressions with node tests/upgrades.cjs 01 02 ...
+const {chromium}=require('playwright');
+const fs=require('node:fs');
+const assert=require('node:assert/strict');
+const home=process.env.SITE_URL||'http://127.0.0.1:48081/ainews/';
+const checks=[];
+const test=(number,name,run)=>checks.push({number,name,run});
+
+async function main() {
+  const chrome=process.env.CHROME||'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+  const browser=await chromium.launch({executablePath:fs.existsSync(chrome)?chrome:undefined});
+  const chosen=process.argv.slice(2);
+  try{
+    assert(chosen.every(n=>checks.some(test=>test.number===n)),'Unknown test');
+    for(const {number,name,run} of checks){
+      if(chosen.length&&!chosen.includes(number))continue;
+      const c=await browser.newContext({viewport:{width:1440,height:960},colorScheme:'light',reducedMotion:'reduce',timezoneId:'Asia/Shanghai'});
+      await c.route('**/*',route=>new URL(route.request().url()).origin===new URL(home).origin?route.continue():route.abort());
+      const p=await c.newPage(),errors=[];
+      p.on('pageerror',err=>errors.push(err.message));
+      p.setDefaultTimeout(7000);
+      const get=s=>p.locator(s).first();
+      const open=async path=>{
+        await p.goto(home+path,{waitUntil:'domcontentloaded'});
+        await p.locator('body[data-ready=true]').waitFor({state:'attached'});
+        assert.equal(await get('#retry').count(),0,path);
+      };
+      const fits=async()=>assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Overflow '+p.url());
+      try {
+        await run({p,c,get,open,fits});
+        await fits();
+        assert.deepEqual(errors,[]);
+        console.log('PASS',number,name);
+      }catch(error){console.error('FAIL',number,name,errors);throw error;}
+      finally{await c.close();}
+    }
+  }finally{await browser.close();}
+}
+setImmediate(()=>main().catch(e=>{console.error(e);process.exitCode=1;}));
+
+test('01','Shared identity and downloadable poster',async({get,open})=>{
+  await open('daily/');
+  assert.equal(await get('.wordmark .initials').evaluate(el=>getComputedStyle(el).fill),'rgb(65, 103, 233)');
+  await get('.report-header .share').click();
+  await get('#poster').click();
+  const colors=await get('#posterview canvas').evaluate(el=>{
+    const pixel=(x,y)=>[...el.getContext('2d').getImageData(x,y,1,1).data].slice(0,3);
+    return [pixel(130,82),pixel(133,134),pixel(248,99)];
+  });
+  assert.deepEqual(colors,[[65,103,233],[255,255,255],[65,103,233]]);
+});

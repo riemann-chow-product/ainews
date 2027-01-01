@@ -43,7 +43,7 @@ const shapes = {
 };
 
 export function icon(name, size = 17) {
-  const stroke = size === 25 ? 2.1 : 1.7;
+  const stroke = size >= 24 ? 2 : size <= 14 ? 1.9 : 1.75;
   return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor"
     stroke-width="${stroke}" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${shapes[name]}"/></svg>`;
 }

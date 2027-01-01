@@ -12,6 +12,7 @@
     "check": "node scripts/check.mjs",
     "test:routes": "node tests/browse.cjs",
     "test:layout": "node tests/layout.cjs",
+    "test:upgrades": "node tests/upgrades.cjs",
     "test:flows": "node tests/flows.cjs",
     "build:service": "node scripts/service.mjs",
     "seed": "node scripts/seed.mjs"
