@@ -1,4 +1,5 @@
 import { $, $$, e, t, file, page, params, stateURL, url, title, icon, groupLabel, steps, get, put, drop, modal, toast, mount, empty, heading, shareButton, option, has, download, tabbar } from '../lib/ui.js';
+import { readingProgress } from './progress.js';
 import { swipe } from '../lib/swipe.js';
 import { shareData } from '../lib/share.js';
 import { filterNews, stories, groupCoverage } from '../lib/news.js';
@@ -84,6 +85,7 @@ export function feed(data) {
     const compact=!list.classList.contains('compact');
     setCompact(compact);put('density',compact?'compact':'comfortable');
   };
+  const progress=readingProgress(list);
   const collapsed=new Set();
   const bookmarkOrder=()=>new Map([...selection('saved').keys()].map((token,i)=>[token,i]));
   function refreshHistory() {
@@ -117,6 +119,7 @@ export function feed(data) {
         return lead;
       });
     }
+    if(restart&&progress)limit=progress.begin(results,limit);
     $('#hotbox').hidden=!featured||!!filtered||!$('.mini-hot');
     $('#channels').innerHTML=tabbar(groups.map(([id,label])=>[id,label,url(page,{...filters,channel:id})]),chan,t('栏目','Categories'));
     const nav=$('#channels .tabs'),picked=$('[aria-current]',nav);
@@ -158,7 +161,7 @@ export function feed(data) {
   function writeURL() {
     stateURL(Object.fromEntries([...displayFilters,'q','channel'].map(k=>[k,filters[k]])));
   }
-  function update() {writeURL();apply();}
+  function update() {progress?.checkpoint();writeURL();apply();}
   function drawer() {
     const group=filters.tags?.split(',')||[];
     const dlg=modal(filterLabel,`<form id="filter-form" class="form">

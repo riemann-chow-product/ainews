@@ -234,3 +234,22 @@ test('12','Follow interests, select a home page and preserve deep links',async({
   await open('');
   await p.waitForURL('**/featured/');
 });
+
+test('13','Resume at the same article after new stories arrive',async({p,c,get,open,fits})=>{
+  const feed=require('../data/news.json');
+  let changed=false;
+  const newer={...feed.items[0],id:'new-a',time:feed.items[0].time+30000,title:'Extra independent report on commodity exchanges'};
+  await c.route('**/data/news.json',r=>r.fulfill({json:changed?{...feed,items:[newer,...feed.items]}:feed}));
+  await open('all/');
+  const anchor=p.locator('#feed-list [data-row]').nth(15);
+  await anchor.evaluate(el=>el.scrollIntoView({block:'start'}));
+  const id=await anchor.getAttribute('data-row');
+  await open('about/');
+  changed=true;
+  await open('all/');
+  await get('.new-arrivals').waitFor();
+  await p.waitForFunction(id=>Math.abs(document.querySelector('[data-row="'+id+'"]').getBoundingClientRect().top-20)<36,id);
+  assert.match(await get('.new-arrivals').textContent(),/新增 1 条/);
+  await get('.new-arrivals').click();
+  await p.waitForFunction(()=>scrollY===0);
+});
