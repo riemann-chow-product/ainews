@@ -782,3 +782,22 @@ tbody tr:hover td { background-color:color-mix(in srgb,var(--accent) 4%,var(--su
 [data-theme=dark] ::selection { color:var(--ink); background:#355387; }
 [data-theme=dark] input::placeholder { color:var(--quiet); opacity:1; }
 [data-theme=dark] :focus-visible { outline-color:#c6d5ff; }
+
+@media (width < 700px) {
+  .dock a { position:relative; font-size:12px; font-weight:500; gap:2px; }
+  .dock a[aria-current] > span:first-child { display:grid; place-items:center; width:44px; height:29px; border-radius:14px; background:var(--active); }
+  .dock a:not([aria-current]) > span:first-child { height:29px; display:grid; place-items:center; }
+  .dock a[aria-current] > span:first-child::after { content:none; }
+  .dock a:active { background:var(--well); }
+  #modal.filter-dialog { margin:auto 0 0; width:100%; max-width:none; max-height:88dvh;
+    padding:0 18px; border-radius:20px 20px 0 0; overscroll-behavior:contain; }
+  #modal.filter-dialog header { position:sticky; top:0; z-index:1; background:var(--surface); padding-block:12px; border-bottom-width:1px; }
+  #filter-form > .between { position:sticky; bottom:0; gap:12px; background:var(--surface); padding:12px 0 max(14px,env(safe-area-inset-bottom)); border-top-width:1px; }
+  #filter-form > .between button { min-height:46px; }
+  #filter-form .primary { flex:1; }
+  #filter-form .check { min-height:40px; }
+  #filter-form select,#filter-form input:not([type=checkbox]) { min-height:44px; font-size:16px; }
+  body:has(dialog[open]) { overflow:hidden; }
+  .mobile-actions > :is(button,a) { min-width:38px; min-height:44px; display:grid; place-content:center; }
+  .reading-tools { justify-content:space-between; }
+}

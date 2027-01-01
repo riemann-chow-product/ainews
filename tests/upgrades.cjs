@@ -126,3 +126,27 @@ test('06','Keep night typography legible on surfaces and active states',async({p
   await get('.actions [data-switch-theme]').click();
   assert.equal(await get('html').getAttribute('data-theme'),'light');
 });
+
+test('07','Bottom sheet, calendar swipes and guarded category gestures',async({p,c,get,open,fits})=>{
+  await p.setViewportSize({width:375,height:812});
+  const swipe=(selector,x,y,dx,dy)=>get(selector).evaluate((el,[x,y,dx,dy])=>{
+    const touch=(clientX,clientY)=>new Touch({identifier:1,target:el,clientX,clientY});
+    el.dispatchEvent(new TouchEvent('touchstart',{touches:[touch(x,y)],bubbles:true}));
+    el.dispatchEvent(new TouchEvent('touchend',{changedTouches:[touch(x+dx,y+dy)],bubbles:true}));
+  },[x,y,dx,dy]);
+  await open('all/');
+  await get('.mobile-actions [data-filter]').click();
+  const sheet=await get('.filter-dialog').boundingBox();
+  assert(Math.abs(sheet.y+sheet.height-812)<2);
+  await p.keyboard.press('Escape');
+  await swipe('#feed-list',10,180,120,0);
+  await swipe('#feed-list',245,180,-140,200);
+  assert.equal(new URL(p.url()).searchParams.get('channel'),null);
+  await swipe('#feed-list',245,180,-140,2);
+  assert.equal(new URL(p.url()).searchParams.get('channel'),'first');
+  await open('codex-reset/?date=2026-12-30');
+  await swipe('.picker',90,450,140,6);
+  assert.equal(new URL(p.url()).searchParams.get('date'),'2026-11-30');
+  await swipe('.picker',260,450,-130,-8);
+  assert.equal(new URL(p.url()).searchParams.get('date'),'2026-12-30');
+});

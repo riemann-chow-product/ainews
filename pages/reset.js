@@ -1,4 +1,5 @@
 import { $, $$, e, t, english, title, url, page, icon, mount, external, params, stateURL, shareButton, tabbar, reduced, api, seed, toast, file } from '../lib/ui.js';
+import { swipe } from '../lib/swipe.js';
 import { shareData } from '../lib/share.js';
 import { dayOf, stamp, isDate, weekday } from '../lib/time.js';
 import { products, combineEvents, currentEvents, upcomingEvent } from '../lib/resets.js';
@@ -246,6 +247,7 @@ export async function resetPage() {
   $('#next').onclick=()=>select(moveMonth(selected,1));
   $$('.return').forEach(b=>b.onclick=()=>select(today));
   $('#refresh').onclick=()=>refresh(true);
+  swipe($('.picker'),step=>$(step<0?'#prev':'#next').click());
   $('#days').onclick=ev=>{
     const button=ev.target.closest('[data-day]');if(!button)return;
     select(button.dataset.day,ev.detail===0);

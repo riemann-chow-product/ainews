@@ -1,4 +1,5 @@
 import { $, $$, e, t, file, page, params, stateURL, url, title, icon, groupLabel, steps, get, put, drop, modal, toast, mount, empty, heading, shareButton, option, has, download, tabbar } from '../lib/ui.js';
+import { swipe } from '../lib/swipe.js';
 import { shareData } from '../lib/share.js';
 import { filterNews, stories } from '../lib/news.js';
 import { sources, channels, topics, topicsById } from '../lib/catalog.js';
@@ -185,6 +186,12 @@ export function feed(data) {
   $('#query').onchange=remember;
   if(searching&&!filters.q)$('#query').focus();
   steps('[data-filter]',drawer);
+  swipe(list,step=>{
+    const next=groups[groups.findIndex(([id])=>id===filters.channel)+step];
+    if(!next)return;
+    filters.channel=next[0];update();
+    $('#channels').scrollIntoView({block:'start'});
+  });
   steps('.peek-hot',b=>{
     const expanded=b.getAttribute('aria-expanded')==='true';
     b.setAttribute('aria-expanded',String(!expanded));
