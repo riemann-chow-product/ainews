@@ -150,3 +150,31 @@ test('07','Bottom sheet, calendar swipes and guarded category gestures',async({p
   await swipe('.picker',260,450,-130,-8);
   assert.equal(new URL(p.url()).searchParams.get('date'),'2026-12-30');
 });
+
+test('08','Chinese by default, immediate originals and local translation',async({p,c,get,open,fits})=>{
+  const sample=require('../data/news.json').items.find(r=>r.id==='s1vri5-1qx8q4');
+  await c.addInitScript(()=>{
+    Object.defineProperty(window,'Translator',{configurable:true,value:{
+      availability:async()=>localStorage.nativeTest?'available':'unavailable',
+      create:async()=>({translate:async text=>'译文 '+text})
+    }});
+  });
+  const path='items/?id='+sample.id;
+  await open(path);
+  await get('h1[data-translated]').waitFor();
+  assert.match(await get('h1').textContent(),/智能体/);
+  assert.match(await get('.article-summary').textContent(),/0.25 美元/);
+  await get('[data-translate]').click();
+  assert.equal(await get('h1').textContent(),sample.title);
+  await open(path);
+  await get('[data-translate]').waitFor();
+  assert.equal(await get('h1').textContent(),sample.title);
+  await get('[data-translate]').click();
+  await p.evaluate(()=>localStorage.nativeTest='1');
+  await c.route('**/data/news-zh.json',r=>r.fulfill({json:{}}));
+  await open(path);
+  await get('h1[data-translated]').waitFor();
+  assert.match(await get('h1').textContent(),/^译文 /);
+  await get('[data-translate]').click();
+  assert.equal(await get('h1').textContent(),sample.title);
+});
