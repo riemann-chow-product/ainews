@@ -1,6 +1,7 @@
 import { $, t, e, get, put, page, title, url, heading, steps, mount, toggle, has, icon, empty } from '../lib/ui.js';
 import { selection } from '../lib/state.js';
 import { topics, topicsById } from '../lib/catalog.js';
+import { readingProgress } from './progress.js';
 import { personalFeed } from '../lib/personal.js';
 import { itemCard, feedState } from './articles.js';
 
@@ -27,6 +28,7 @@ export function personalPage(data){
     document.querySelectorAll('[data-home-page]').forEach(s=>s.value=get('home'));
   };
   showHome();
+  const progress=readingProgress($('#personal-feed'));
   function draw(){
     const followed=[...selection('follows').keys()].filter(k=>Object.hasOwn(topicsById,k));
     const choices=new Set([...followed,...suggestions.map(k=>k.id)]);
@@ -35,6 +37,7 @@ export function personalPage(data){
       `<button class="pill" data-interest="${e(id)}" aria-pressed="${has('follows',id)}">${icon(has('follows',id)?'check':'plus',14)}${e(topicsById[id].name)}</button>`).join('');
     const results=personalFeed(data.items,followed,selection('read'));
     const list=$('#personal-feed');
+    limit=progress.begin(results.map(r=>r.item),limit);
     if(!results.length){
       list.innerHTML=empty(followed.length?t('已关注的主题暂无更新','No matches for these topics yet'):t('选中主题后，这里会出现相关资讯。','Stories appear here as you select topics.'),
         `<a href="${url('featured')}" class="btn">${title('featured')}</a>`);

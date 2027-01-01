@@ -861,3 +861,7 @@ tbody tr:hover td { background-color:color-mix(in srgb,var(--accent) 4%,var(--su
 [data-home][aria-pressed=true] { background:var(--active); color:var(--accent); }
 #personal-feed .nothing { background:var(--surface); border-radius:var(--radius); }
 .prefs [data-home-page] { max-width:56%; }
+
+.new-arrivals.btn { display:flex; margin:6px auto 12px; background:var(--active); color:var(--accent);
+  border-color:var(--edge); position:sticky; z-index:2; top:14px; border-radius:20px; box-shadow:var(--shadow); }
+@media(width<700px){.new-arrivals.btn { top:62px; }}
