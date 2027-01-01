@@ -67,15 +67,18 @@ export async function drawPricePanel(panel,model,data){
   const remote=api('/api/v1/price-history?model='+encodeURIComponent(id),7000).catch(()=>null);
   const archive=await seed('price-history').catch(()=>[]);
   checkedAt=data.checkedAt;
-  const base=priceSeries([...archive,{day:data.asOf,rates:{[id]:[model.input,model.output]}}],id);
+  const current={day:data.asOf,rates:{[id]:[model.input,model.output]}};
+  const base=priceSeries([...archive,current],id);
   draw(base,true);
   const result=await remote;
-  if(result?.model!==id||!result.history?.length||result.stale||result.checkedAt<(checkedAt||0))return;
-  const rows=priceSeries(result.history.map(p=>({day:p.day,sha:p.sha,rates:{[id]:[p.input,p.output]}})),id);
-  if(rows.at(-1)?.day>=base.at(-1)?.day){
-    checkedAt=result.checkedAt;
-    draw(rows,false);
-  }
+  if(result?.model!==id||!Array.isArray(result.history)||!result.history.length)return;
+  // The leaderboard and price feed refresh independently. A fresher
+  // leaderboard can override the same day, never the rest of the series.
+  const history=result.history.map(p=>({day:p.day,sha:p.sha,rates:{[id]:[p.input,p.output]}}));
+  const preferRank=!!result.stale||(checkedAt||0)>(result.checkedAt||0);
+  const rows=priceSeries([...archive,...(preferRank?[...history,current]:[current,...history])],id);
+  checkedAt=Math.max(checkedAt||0,result.checkedAt||0);
+  draw(rows,!!result.stale);
 }
 
 export function priceDialog(row,data){

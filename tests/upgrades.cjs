@@ -492,3 +492,31 @@ test('23','Keep historical sources independent and recover from interrupted tran
   await get('h1[data-translated]').waitFor();
   assert.equal(await get('h1').innerText(),'重试成功');
 });
+
+test('24','Preserve earlier observations when the leaderboard refreshed more recently',async({p,c,get,open,fits})=>{
+  const data=require('../data/leaderboard.json');
+  const id='deepseek/deepseek-v4-pro';
+  const stamp=Date.parse('2027-01-01T10:30:00Z');
+  const quote=data.models.find(m=>m.provider+'/'+m.modelId===id);
+  let checkedAt=stamp-22*60000;
+  const observed=[{day:'2026-12-30',input:0.33,output:1.45},{day:'2027-01-01',input:0.22,output:0.88}];
+  await c.route('**/api/v1/leaderboard',r=>r.fulfill({json:{...data,asOf:'2027-01-01',checkedAt:stamp,stale:false}}));
+  await c.route('**/api/v1/price-history?*',r=>r.fulfill({json:{checkedAt,history:observed,model:id,stale:false}}));
+  const path='leaderboard/?prices='+encodeURIComponent(id);
+  await open(path);
+  await p.waitForFunction(()=>document.querySelector('.rate-log')?.textContent.includes('2026-12-30'));
+  const cells=p.locator('.rate-log tr td:first-child');
+  const days=await cells.allTextContents();
+  assert.equal(days[0],'2027-01-01');
+  assert.equal(days[1],'2026-12-30');
+  assert.equal(new Set(days).size,days.length);
+  assert.equal(await p.locator('.rate-chart').first().locator('circle').count(),days.length);
+  await get('[data-rate-series] summary').click();
+  assert.equal(await get('.rate-log tbody td:nth-child(2)').innerText(),'$'+quote.input);
+  checkedAt=stamp+60000;
+  await open(path);
+  await p.waitForFunction(()=>document.querySelector('.rate-log tbody td:nth-child(2)')?.textContent==='$0.22');
+  await get('[data-rate-series] summary').click();
+  assert.equal(await get('.rate-log tbody td:nth-child(2)').innerText(),'$0.22');
+  assert.equal(await cells.count(),days.length);
+});
