@@ -66,3 +66,23 @@ test('02','Pin, collapse and track unread news',async({p,c,get,open,fits})=>{
   assert(await get('.wordmark').isVisible());
   assert.equal(await p.locator('#primary-nav [aria-current]').count(),1);
 });
+
+test('03','Remember density and keep headline actions available',async({p,c,get,open,fits})=>{
+  await open('all/');
+  const story=get('.feed-group .news-card:has(.summary)');
+  const height=async()=>(await story.boundingBox()).height;
+  const before=await height();
+  await get('[data-density]').click();
+  assert(await height()<before);
+  assert(!await story.locator('.summary').isVisible());
+  await open('featured/');
+  assert.equal(await get('[data-density]').getAttribute('aria-pressed'),'true');
+  for(const width of [320,390,1024,2259]){
+    await p.setViewportSize({width,height:844});
+    await fits();
+    assert(await get('.feed-group [data-bookmark]').isVisible());
+    assert(await get('.feed-group .source-action').isVisible());
+  }
+  await get('[data-density]').click();
+  assert(await get('.feed-group .summary').isVisible());
+});

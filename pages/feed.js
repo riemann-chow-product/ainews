@@ -64,11 +64,25 @@ export function feed(data) {
     <div class="feed-layout">
       <aside id="hotbox">${featured?miniHot(data):''}</aside>
       <div class="feed-column">
-        <div class="reading-tools"><div id="result-actions"></div></div>
+        <div class="reading-tools"><div id="result-actions"></div><button class="muted-link density" data-density aria-controls="feed-list"></button></div>
         <div id="feed-list"></div>${feedState(data)}
       </div>
     </div>`);
   const list=$('#feed-list');
+  const density=$('[data-density]');
+  function setCompact(compact){
+    list.classList.toggle('compact',compact);
+    density.setAttribute('aria-pressed',String(compact));
+    const label=compact?t('切换到舒适模式','Comfortable view'):t('切换到紧凑模式','Compact view');
+    density.title=label;
+    density.setAttribute('aria-label',label);
+    density.innerHTML=icon(compact?'daily':'list',16)+'<span>'+(compact?t('舒适','Expand'):t('紧凑','Compact'))+'</span>';
+  }
+  setCompact(get('density')==='compact');
+  density.onclick=()=>{
+    const compact=!list.classList.contains('compact');
+    setCompact(compact);put('density',compact?'compact':'comfortable');
+  };
   const collapsed=new Set();
   const bookmarkOrder=()=>new Map([...selection('saved').keys()].map((token,i)=>[token,i]));
   function refreshHistory() {
